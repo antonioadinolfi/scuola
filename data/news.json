@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-11-29T16:49:25+00:00",
+  "updatedAt": "2026-11-29T23:49:54+00:00",
   "feeds": [
     {
       "source": "Liceo Cortese",
       "items": [
+        {
+          "title": "Giornata dedicata all’arrampicata",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/11/29/giornata-dedicata-allarrampicata/",
+          "pubDate": "Sun, 29 Nov 2026 22:59:03 +0000",
+          "description": "Il liceo Cortese, diretto dal Dirigente scolastico dott. prof. Marcellino Falcone, ha aperto eccezionalmente le porte della scuola per ospitare gli istruttori d…"
+        },
         {
           "title": "Gli alunni del Cortese Partecipano alle Giornate FAI d’Autunno",
           "link": "https://www.liceoscientificocortese.edu.it/2026/11/28/gli-alunni-del-cortese-partecipano-alle-giornate-fai-dautunno/",
@@ -33,12 +39,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/11/22/diritto-di-crescere-infanzia-adolescenza-e-tutela-dei-minori-tra-diritti-violenza-e-responsabilita/",
           "pubDate": "Sun, 22 Nov 2026 09:41:28 +0000",
           "description": "Il 20 novembre, nella giornata internazionale per i diritti dell&#8217;infanzia e dell&#8217;adolescenza, si è svolto il Convegno &#8220;Il diritto di crescere&…"
-        },
-        {
-          "title": "Un rumore che rompe il silenzio: le classi terze alla visione di “Se domani non torno”",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/11/20/un-rumore-che-rompe-il-silenzio-le-classi-terze-alla-visione-di-se-domani-non-torno/",
-          "pubDate": "Fri, 20 Nov 2026 16:00:05 +0000",
-          "description": "Ci sono film che non si limitano a raccontare una storia, ma chiedono a chi guarda di prendere posizione. È ciò che è accaduto durante la proiezione di “Se doma…"
         }
       ]
     },
@@ -46,40 +46,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Oltre 800 mila alunni in meno: come ripensare la didattica. Le riflessioni di Matteo Saudino",
-          "link": "https://www.orizzontescuola.it/oltre-800-mila-alunni-in-meno-come-ripensare-la-didattica-le-riflessioni-di-matteo-saudino/",
-          "pubDate": "Sun, 29 Nov 2026 16:00:30 +0000",
-          "description": "Il calo demografico in Italia sta ridisegnando la geografia delle aule: in dieci anni il sistema scolastico ha perso oltre 800.000 studenti e studentesse. Di fr…"
+          "title": "Licei tecnologici e professionali, “Come chiamare villa con piscina una casa che cade a pezzi”: il duro commento di Galiano sul Decreto Scuola",
+          "link": "https://www.orizzontescuola.it/licei-tecnologici-e-professionali-come-chiamare-villa-con-piscina-una-casa-che-cade-a-pezzi-il-duro-commento-di-enrico-galiano-sul-decreto-scuola/",
+          "pubDate": "Sun, 29 Nov 2026 20:00:35 +0000",
+          "description": "Il cambio di denominazione introdotto dal Decreto Scuola — in base al quale, pur restando ferma la specificità dei rispettivi ordinamenti, gli istituti tecnici…"
         },
         {
-          "title": "Titoli di studio e attestati di frequenza scolastica disponibili sull’app IO: al via il portafoglio digitale IT-Wallet per tutti",
-          "link": "https://www.orizzontescuola.it/titoli-di-studio-e-attestati-di-frequenza-scolastica-disponibili-sullapp-io-al-via-il-portafoglio-digitale-it-wallet-per-tutti/",
-          "pubDate": "Sun, 29 Nov 2026 14:52:26 +0000",
-          "description": "Dal 23 novembre il portafoglio digitale pubblico IT-Wallet, integrato nell’app IO, è disponibile per tutti i cittadini e residenti. L'articolo Titoli di studio…"
+          "title": "Studente espulso da scuola tramite voto online del Consiglio d’Istituto. Il TAR, però, blocca tutto: votazione a distanza non garantisce segretezza",
+          "link": "https://www.orizzontescuola.it/studente-espulso-da-scuola-tramite-voto-online-del-consiglio-distituto-il-tar-pero-blocca-tutto-votazione-a-distanza-non-garantisce-segretezza/",
+          "pubDate": "Sun, 29 Nov 2026 18:46:31 +0000",
+          "description": "Con l’ordinanza n. 00630/2026 pubblicata il 27 novembre scorso, Il TAR Piemonte ha accolto il ricorso cautelare presentato da uno studente contro il Ministero d…"
         },
         {
-          "title": "Dal Senato alle aule: il Rotary di Lina Ricciardello rilancia l’educazione al rispetto. Una proposta per insegnare i valori nelle scuole italiane",
-          "link": "https://www.orizzontescuola.it/dal-senato-alle-aule-il-rotary-di-lina-ricciardello-rilancia-leducazione-al-rispetto-una-proposta-per-insegnare-i-valori-nelle-scuole-italiane/",
-          "pubDate": "Sun, 29 Nov 2026 14:00:30 +0000",
-          "description": "Il 20 novembre 2026, mentre in tutto il mondo si richiamava l’attenzione sui diritti dell’infanzia e dell’adolescenza, nella Sala Koch del Senato della Repubbli…"
+          "title": "Stipendi personale ATA, mansioni, orario e tutele. QUESTION TIME con Mileto (Gilda Sinatas) LIVE Lunedì 30 novembre alle 14:30",
+          "link": "https://www.orizzontescuola.it/stipendi-personale-ata-mansioni-orario-e-tutele-question-time-con-mileto-gilda-sinatas-live-lunedi-30-novembre-alle-1430/",
+          "pubDate": "Sun, 29 Nov 2026 18:31:56 +0000",
+          "description": "Nuovo appuntamento con Question Time, il format di approfondimento e consulenza in diretta dedicato al mondo della scuola, in onda sui canali social di Orizzont…"
         },
         {
-          "title": "Webinar gratuito per chi gestisce la scuola: “Lavorare in team nell’era digitale”",
-          "link": "https://www.orizzontescuola.it/i-webinar-gratuiti-per-chi-gestisce-la-scuola-profili-ata-il-contratto-integrativo-di-istituto-la-gestione-del-patrimonio-e-degli-inventari-lavorare-in-team-nellera-digitale/",
-          "pubDate": "Sun, 29 Nov 2026 13:53:24 +0000",
-          "description": "Lavorare in team nell’era digitale – Webinar gratuito giovedì 18 marzo 2027, dalle 15:00 alle 17:00, dedicato alla gestione delle risorse umane, alla leadership…"
+          "title": "“Perché non passi su posto comune?”: la risposta di una maestra dopo 17 anni sul sostegno",
+          "link": "https://www.orizzontescuola.it/perche-non-passi-su-posto-comune-la-risposta-di-una-maestra-dopo-17-anni-sul-sostegno/",
+          "pubDate": "Sun, 29 Nov 2026 17:57:26 +0000",
+          "description": "\"Ma perché non passi su posto comune? Perché non diventi insegnante di classe?”, è una domanda che molti docenti specializzati si sentono rivolgere con regolari…"
         },
         {
-          "title": "Compensi accessori docenti e ATA, la contrattazione integrativa d’istituto può prevedere un tetto massimo individuale. Il chiarimento ARAN",
-          "link": "https://www.orizzontescuola.it/compensi-accessori-docenti-e-ata-la-contrattazione-integrativa-distituto-puo-prevedere-un-tetto-massimo-individuale-il-chiarimento-aran/",
-          "pubDate": "Sun, 29 Nov 2026 13:31:33 +0000",
-          "description": "È possibile stabilire, in sede di contrattazione integrativa d’istituto, un limite massimo individuale ai compensi accessori percepibili dal personale scolastic…"
+          "title": "Effetto Pigmalione, “Il bambino diventa ciò che l’adulto vede in lui”: una responsabilità quotidiana",
+          "link": "https://www.orizzontescuola.it/effetto-pigmalione-il-bambino-diventa-cio-che-ladulto-vede-in-lui-una-responsabilita-quotidiana/",
+          "pubDate": "Sun, 29 Nov 2026 17:32:05 +0000",
+          "description": "Le aspettative degli adulti hanno un impatto profondo e spesso silenzioso sul percorso di crescita e di apprendimento dei più piccoli. A richiamare l’attenzione…"
         },
         {
-          "title": "Insegnamento della lingua arbëreshë come materia curricolare nelle scuole primarie e medie, con docenti qualificati e risorse stabili: Governo accoglie ODG come raccomandazione",
-          "link": "https://www.orizzontescuola.it/insegnamento-della-lingua-arbereshe-come-materia-curricolare-nelle-scuole-primarie-e-medie-con-docenti-qualificati-e-risorse-stabili-governo-accoglie-odg-come-raccomandazione/",
-          "pubDate": "Sun, 29 Nov 2026 12:00:08 +0000",
-          "description": "È quanto propone l'ordine del giorno 9/3189/86, a prima firma della deputata del Movimento 5 Stelle Anna Laura Orrico, sottoscritto anche da Amato e Caso, accol…"
+          "title": "Disturbare una lezione o uno scrutinio è reato? La Cassazione chiarisce quando si configura l’interruzione di pubblico servizio",
+          "link": "https://www.orizzontescuola.it/disturbare-una-lezione-o-uno-scrutinio-e-reato-la-cassazione-chiarisce-quando-si-configura-linterruzione-di-pubblico-servizio/",
+          "pubDate": "Sun, 29 Nov 2026 17:00:29 +0000",
+          "description": "Il caso in commento riguarda un procedimento penale avviato verso un carabiniere per un comportamento assunto in servizio e la Cassazione nel trattare la questi…"
         }
       ]
     },
@@ -87,16 +87,16 @@
       "source": "Il Sole 24 Ore",
       "items": [
         {
-          "title": "L’Iran ha usato Starlink per attaccare basi Usa. Ira di Musk",
-          "link": "https://www.ilsole24ore.com/art/iran-ha-usato-starlink-attaccare-basi-usa-l-ira-musk-AJLpsMWC",
-          "pubDate": "Sun, 29 Nov 2026 11:16:00 GMT",
-          "description": "L’Iran ha utilizzato i servizi di internet satellitare Starlink di SpaceX in attacchi contro le forze statunitensi, come risposta ai raid condotti da Stati Unit…"
+          "title": "Spagna, partito popolare vince le elezioni, Fejoo avrà maggioranza assoluta con l’appoggio di Vox",
+          "link": "https://www.ilsole24ore.com/art/spagna-alta-affluenza-voto-sanchez-spera-recupero-AJM7iWWC",
+          "pubDate": "Sun, 29 Nov 2026 17:03:00 GMT",
+          "description": "Dal nostro inviato - Madrid Una mattinata di luce e sole dopo un sabato notte di movida madrileña. La Spagna tiene il fiato sospeso; si tratta delle elezioni po…"
         },
         {
-          "title": "Dalla pianura padana alla Val d’Agri: il petrolio che potremmo ancora estrarre",
-          "link": "https://www.ilsole24ore.com/art/dalla-pianura-padana-val-d-agri-petrolio-che-potremmo-ancora-estrarre-AJcDgKWC",
-          "pubDate": "Sun, 29 Nov 2026 10:47:00 GMT",
-          "description": "Il prezzo del greggio Brent è debole in questi giorni sotto i 100 dollari, circa il 20 in meno dei picchi di un mese fa, ma 30 in più di..."
+          "title": "Ucraina, Zelensky: pronti a cessate il fuoco lungo linea di contatto",
+          "link": "https://www.ilsole24ore.com/art/ucraina-zelensky-pronti-cessate-fuoco-linea-contatto-AJs3WbWC",
+          "pubDate": "Sun, 29 Nov 2026 18:57:00 GMT",
+          "description": "L’Ucraina è pronta a cessare il fuoco lungo l’attuale linea del fronte per avviare i negoziati di pace con la Russia, ma Kiev non riconoscerà formalmente l’anne…"
         },
         {
           "title": "Auto europea, crolla il valore nonostante dazi e aiuti",
@@ -111,16 +111,16 @@
           "description": "Recessione e instabilità politica pesano sul debito pubblico della Francia, che ora anche S&amp;P Global Ratings pone sotto outlook negativo. Resta confermato i…"
         },
         {
-          "title": "I gadget tech più strani da regalare a Natale sotto i 50 euro",
-          "link": "https://www.ilsole24ore.com/art/i-gadget-tech-piu-strani-regalare-natale-sotto-50-euro-AJUgKcGC",
-          "pubDate": "Sun, 29 Nov 2026 14:58:00 GMT",
-          "description": "Dal personaggio Nintendo che chiacchiera da solo al lecca-lecca che fa ascoltare la musica attraverso i denti, ecco una selezione di gadget originali da mettere…"
+          "title": "Svezia, premier uscente Kristersson ha il sostegno per un governo di minoranza",
+          "link": "https://www.ilsole24ore.com/art/svezia-premier-uscente-kristersson-ha-sostegno-un-governo-minoranza-AJffycWC",
+          "pubDate": "Sun, 29 Nov 2026 20:02:00 GMT",
+          "description": "Il premier svedese uscente, il conservatore Ulf Kristersson, ha incassato i sostegni necessari per guidare una nuova coalizione di minoranza, a quasi tre mesi d…"
         },
         {
-          "title": "Spopolamento, ecco come la fibra favorisce la «restanza» nei piccoli borghi",
-          "link": "https://www.ilsole24ore.com/art/spopolamento-ecco-come-fibra-favorisce-restanza-piccoli-borghi-AJKPI2TC",
-          "pubDate": "Sun, 29 Nov 2026 13:35:37 GMT",
-          "description": "Aree interne"
+          "title": "Italia vince la quarta Coppa Davis di fila",
+          "link": "https://www.ilsole24ore.com/art/coppa-davis-italia-avanti-1-0-spagna-musetti-adesso-cobolli-alcaraz-AJvavYWC",
+          "pubDate": "Sun, 29 Nov 2026 17:48:00 GMT",
+          "description": "Dopo oltre tre ore di partita, Lorenzo Musetti in rimonta supera Rafael Jodar per 6-7, 6-2, 6-1: è il punto dell’1-0 per l’ Italia contro la Spagna nella finale…"
         }
       ]
     }
