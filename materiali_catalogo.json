@@ -485,6 +485,17 @@
     "categoria": "Laboratorio Interattivo"
   },
   {
+    "classe": "Quarta",
+    "titolo": "Esercitazione OOP di novembre · 30 tracce",
+    "descrizione": "Tutte le 30 tracce della verifica di novembre, con suggerimenti, spazio per strategia e codice Python ed esportazione in PDF. Esercitazione senza timer.",
+    "tipo": "esercizio",
+    "file_path": "tracce/Quarte/esercitazione_oop_novembre.html",
+    "target_page": "tracce/Quarte/esercitazione_oop_novembre.html",
+    "ordine": 13,
+    "attivo": true,
+    "categoria": "Laboratorio Interattivo"
+  },
+  {
     "classe": "Quinta",
     "titolo": "Introduzione all'intelligenza artificiale",
     "descrizione": "Corso interattivo sul cap. 8: slide del libro, simulazioni (ELIZA, sistema esperto, KNN, naive Bayes, k-means, reti neurali), infografiche, esercizi a correzione automatica e test di fine lezione.",
