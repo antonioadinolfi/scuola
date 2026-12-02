@@ -432,7 +432,7 @@
   {
     "classe": "Seconda",
     "titolo": "Laboratorio Python – Input e decisioni",
-    "descrizione": "18 esercizi interattivi su input, print, if / elif / else e operatori logici, con casi reali, test automatici e riepilogo PDF.",
+    "descrizione": "38 esercizi interattivi su input, print, if / elif / else e operatori logici. Include 20 tracce di livello medio-alto o alto, con suggerimenti, test automatici e riepilogo PDF.",
     "tipo": "esercizio",
     "file_path": "tracce/Seconde/laboratorio_python_input_decisioni.html",
     "target_page": "tracce/Seconde/laboratorio_python_input_decisioni.html",
