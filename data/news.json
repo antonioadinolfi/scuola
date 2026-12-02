@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-01T10:29:18+00:00",
+  "updatedAt": "2026-12-02T10:27:18+00:00",
   "feeds": [
     {
       "source": "Liceo Cortese",
       "items": [
+        {
+          "title": "Questo non è amore – Incontro formativo sul tema del contrasto alla violenza di genere a cura della Polizia di Stato",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/02/questo-non-e-amore-incontro-formativo-sul-tema-del-contrasto-alla-violenza-di-genere-a-cura-della-polizia-di-stato/",
+          "pubDate": "Wed, 02 Dec 2026 06:00:32 +0000",
+          "description": "Il Liceo Scientifico Statale &#8220;Nino Cortese&#8221; di Maddaloni ha ospitato, lo scorso 19 novembre 2026, un incontro formativo dedicato al contrasto alla v…"
+        },
         {
           "title": "Perché studiare il latino oggi? Le domande che fanno pensare✨🏛️",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/01/perche-studiare-il-latino-oggi-le-domande-che-fanno-pensare%e2%9c%a8%f0%9f%8f%9b%ef%b8%8f/",
@@ -33,12 +39,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/11/30/traguardi-che-aprono-orizzonti-certificazioni-b1-e-b2-in-aula-magna-%f0%9f%8e%93%f0%9f%8c%8d/",
           "pubDate": "Mon, 30 Nov 2026 11:45:07 +0000",
           "description": "Al Liceo Scientifico &#8220;Nino Cortese&#8221; la consegna delle certificazioni linguistiche di inglese B1 e B2 non è solo il momento in cui si raccoglie il fr…"
-        },
-        {
-          "title": "Giornata dedicata all’arrampicata",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/11/29/giornata-dedicata-allarrampicata/",
-          "pubDate": "Sun, 29 Nov 2026 22:59:03 +0000",
-          "description": "Il liceo Cortese, diretto dal Dirigente scolastico dott. prof. Marcellino Falcone, ha aperto eccezionalmente le porte della scuola per ospitare gli istruttori d…"
         }
       ]
     },
@@ -46,40 +46,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Occupazioni studentesche contro riarmo e carovita, altri 3 licei occupati: ieri cori e fumogeni contro Valditara",
-          "link": "https://www.orizzontescuola.it/occupazioni-studentesche-contro-riarmo-e-carovita-altri-3-licei-occupati-ieri-cori-e-fumogeni-contro-valditara/",
-          "pubDate": "Tue, 01 Dec 2026 10:27:22 +0000",
-          "description": "Riarmo e carovita: sono questi i motivi che da giorni spingono gli studenti milanesi a occupare le loro scuole, e la protesta non si ferma. Oggi, 1 dicembre, è…"
+          "title": "Lavoro, la disoccupazione sale al 6,5% e tra i giovani arriva al 21,8%, mentre il tasso di occupazione resta fermo al 63%. I dati Istat",
+          "link": "https://www.orizzontescuola.it/lavoro-la-disoccupazione-sale-al-65-e-tra-i-giovani-arriva-al-218-mentre-il-tasso-di-occupazione-resta-fermo-al-63-i-dati-istat/",
+          "pubDate": "Wed, 02 Dec 2026 10:17:57 +0000",
+          "description": "A ottobre il mercato del lavoro italiano ha due facce. Da una parte, le persone che lavorano sono tante come quasi mai prima: 24 milioni 314mila, appena sotto i…"
         },
         {
-          "title": "“Scuole più belle con le opere degli studenti”, la proposta di Valditara: “Donare dipinti e sculture realizzate dei ragazzi”",
-          "link": "https://www.orizzontescuola.it/scuole-piu-belle-con-le-opere-degli-studenti-la-proposta-di-valditara-donare-dipinti-e-sculture-realizzate-dei-ragazzi/",
-          "pubDate": "Tue, 01 Dec 2026 10:24:51 +0000",
-          "description": "Portare l’arte prodotta dagli studenti dentro le aule e gli spazi degli istituti per rendere gli ambienti scolastici più curati e accoglienti. È la proposta ava…"
+          "title": "TFA sostegno, i corsisti dell’XI ciclo scrivono al Ministero: ammissione con riserva al concorso e più tempo, fino all’estate 2027, per sciogliere la riserva",
+          "link": "https://www.orizzontescuola.it/tfa-sostegno-i-corsisti-dellxi-ciclo-scrivono-al-ministero-ammissione-con-riserva-al-concorso-e-piu-tempo-fino-allestate-2027-per-sciogliere-la-riserva/",
+          "pubDate": "Wed, 02 Dec 2026 10:00:36 +0000",
+          "description": "Una lettera al Ministero dell'Istruzione e del Merito ha raccolto in pochi giorni oltre 150 adesioni di futuri insegnanti di sostegno da diversi atenei. L'hanno…"
         },
         {
-          "title": "Diete sane, rapporto FAO: solo il 30,8% dei bambini mangia in modo vario e 2,69 miliardi di persone non possono permettersi un’alimentazione equilibrata",
-          "link": "https://www.orizzontescuola.it/diete-sane-rapporto-fao-solo-il-308-dei-bambini-mangia-in-modo-vario-e-269-miliardi-di-persone-non-possono-permettersi-unalimentazione-equilibrata/",
-          "pubDate": "Tue, 01 Dec 2026 10:21:21 +0000",
-          "description": "La scuola può fare molto per insegnare ai ragazzi a mangiare bene, a patto che nei piatti delle mense finisca cibo davvero nutriente. È uno dei messaggi di Heal…"
+          "title": "Giovani in Italia: solo il 41,6% lavora nel proprio ambito e lo stipendio è inferiore di oltre 1.000 euro alla media UE",
+          "link": "https://www.orizzontescuola.it/giovani-in-italia-solo-il-416-lavora-nel-proprio-ambito-e-lo-stipendio-e-inferiore-di-oltre-1-000-euro-alla-media-ue/",
+          "pubDate": "Wed, 02 Dec 2026 10:00:10 +0000",
+          "description": "Studiare a lungo per poi ritrovarsi a svolgere un’occupazione distante dal proprio percorso formativo e con retribuzioni sensibilmente più basse rispetto ai coe…"
         },
         {
-          "title": "Ascoltare rabbia, paure e tristezza in classe: la ricetta di Matteo Lancini contro la violenza giovanile e come fare prevenzione",
-          "link": "https://www.orizzontescuola.it/ascoltare-rabbia-paure-e-tristezza-in-classe-la-ricetta-di-matteo-lancini-contro-la-violenza-giovanile-e-come-fare-prevenzione/",
-          "pubDate": "Tue, 01 Dec 2026 10:18:50 +0000",
-          "description": "Parlare di emozioni a scuola non è un esercizio accessorio né una parentesi buonista, ma il presupposto stesso per prevenire il disagio e la violenza giovanile.…"
+          "title": "Ancora nomine in ruolo docenti in Piemonte per il 2026/27 da concorsi PNRR ed elenchi regionali",
+          "link": "https://www.orizzontescuola.it/ancora-nomine-in-ruolo-docenti-in-piemonte-per-il-2026-27-da-concorsi-pnrr-ed-elenchi-regionali/",
+          "pubDate": "Wed, 02 Dec 2026 09:41:39 +0000",
+          "description": "USR Piemonte ha ancora a disposizione otto posti da attribuire per le assunzioni docenti dell'anno scolastico 20226/27. L'articolo Ancora nomine in ruolo docent…"
         },
         {
-          "title": "Edilizia scolastica, Valditara annuncia controlli diretti nelle visite: “Verificherò stato e condizioni degli edifici”",
-          "link": "https://www.orizzontescuola.it/edilizia-scolastica-valditara-annuncia-controlli-diretti-nelle-visite-verifichero-stato-e-condizioni-degli-edifici/",
-          "pubDate": "Tue, 01 Dec 2026 10:13:09 +0000",
-          "description": "Saranno controlli diretti, sul campo, quelli che il ministro dell’Istruzione e del Merito, Giuseppe Valditara, ha annunciato di voler effettuare durante le sue…"
+          "title": "Docenti in Erasmus, non è una vacanza: Maurizio invita a superare le resistenze di alcuni dirigenti scolastici",
+          "link": "https://www.orizzontescuola.it/docenti-in-erasmus-non-e-una-vacanza-maurizio-invita-a-superare-le-resistenze-di-alcuni-dirigenti-scolastici/",
+          "pubDate": "Wed, 02 Dec 2026 09:30:49 +0000",
+          "description": "La partecipazione dei docenti alle mobilità Erasmus+ può incontrare resistenze interne alle istituzioni scolastiche. Le difficoltà organizzative, la necessità d…"
         },
         {
-          "title": "Latino alle medie: il Ministero avvia il monitoraggio. Questionario entro il 21 dicembre. NOTA",
-          "link": "https://www.orizzontescuola.it/latino-alle-medie-il-ministero-avvia-il-monitoraggio-questionario-entro-il-21-dicembre-nota/",
-          "pubDate": "Tue, 01 Dec 2026 10:07:00 +0000",
-          "description": "Con nota del 30 novembre, il Ministero dell’Istruzione e del Merito comunica alle scuole l'avvio del monitoraggio dell’insegnamento del Latino per l’educazione…"
+          "title": "Percorsi abilitanti, il tirocinio diretto può essere svolto nella scuola di servizio ma fuori dalle ore di insegnamento. Pillole di Question Time",
+          "link": "https://www.orizzontescuola.it/percorsi-abilitanti-il-tirocinio-diretto-puo-essere-svolto-nella-scuola-di-servizio-ma-fuori-dalle-ore-di-insegnamento-pillole-di-question-time/",
+          "pubDate": "Wed, 02 Dec 2026 09:27:28 +0000",
+          "description": "Nel Question Time del 27 novembre 2026 su Orizzonte Scuola, condotto da Andrea Carlino con la partecipazione di Sonia Cannas, docente ed esperta in normativa sc…"
         }
       ]
     },
@@ -87,40 +87,40 @@
       "source": "Il Sole 24 Ore",
       "items": [
         {
-          "title": "Alcoltest, arriva la tolleranza. Sconti anche sui limiti di bici e monopattini",
-          "link": "https://www.ilsole24ore.com/art/alcoltest-arriva-tolleranza-sconti-anche-limiti-bici-e-monopattini-AJ4p8fCC",
-          "pubDate": "Tue, 1 Dec 2026 04:04:00 GMT",
-          "description": "La riforma aggiunge alle tolleranze concesse già dall’attuale Codice su velocità e sovraccarico sconti su alcol e ingombri eccessivi"
+          "title": "L’Antitrust autorizza Intesa all’acquisizione di Mps: ecco tutti i paletti",
+          "link": "https://www.ilsole24ore.com/art/l-antitrust-autorizza-condizioni-intesa-all-acquisizione-mps-AJGTAJZC",
+          "pubDate": "Wed, 2 Dec 2026 07:18:00 GMT",
+          "description": "L’Autorità garante della concorrenza e del mercato dà il via libera a Intesa Sanpaolo all’acquisizione del controllo di Banca Monte dei Paschi di Siena con alcu…"
         },
         {
-          "title": "Pensioni minime 2027, aumento quasi dimezzato per 1,7 milioni di pensionati: senza la maggiorazione la rivalutazione reale scende all’1,88%",
-          "link": "https://www.ilsole24ore.com/art/pensioni-minime-2027-aumento-quasi-dimezzato-17-milioni-pensionati-senza-maggiorazione-rivalutazione-reale-scende-all-188percento-AJOTcUXC",
-          "pubDate": "Tue, 1 Dec 2026 01:04:00 GMT",
-          "description": "Per circa 1,7 milioni di pensionati che percepiscono il trattamento minimo, in assenza di una prorga della maggiorazione straordinaria, l’aumento delle pensioni…"
+          "title": "Addio a Warren Buffett, gigante degli investimenti e della filantropia",
+          "link": "https://www.ilsole24ore.com/art/addio-warren-buffett-gigante-investimenti-e-filantropia-AJC3QFZC",
+          "pubDate": "Wed, 2 Dec 2026 05:22:00 GMT",
+          "description": "L’«Oracolo di Omaha» è morto a 96 anni dopo aver dato vita a una delle più grandi storie di successo del capitalismo mondiale"
         },
         {
-          "title": "Istat rivede al rialzo il Pil: +0,1% nel terzo trimestre",
-          "link": "https://www.ilsole24ore.com/art/istat-rivede-rialzo-pil-01percento-terzo-trimestre-AJ0enAYC",
-          "pubDate": "Tue, 1 Dec 2026 09:14:00 GMT",
-          "description": "L’Istat ha rivisto al rialzo il dato sul Pil del terzo trimestre di un decimo di punto contro la stima preliminare , diffusa a ottobre, che parlava di crescita.…"
+          "title": "Lavoro, Istat: a ottobre occupazione a quota +152mila in un anno",
+          "link": "https://www.ilsole24ore.com/art/lavoro-istat-ottobre-occupazione-quota-152mila-un-anno-AJ2GGOZC",
+          "pubDate": "Wed, 2 Dec 2026 09:27:00 GMT",
+          "description": "Rimbalzo positivo a ottobre per il mercato del lavoro: il numero di occupati raggiunge i 24 milioni 314mila, facendo registrare su base mensile un aumento di 14…"
         },
         {
-          "title": "Borse, dicembre parte bene. Milano torna verso 50mila punti",
-          "link": "https://www.ilsole24ore.com/art/borse-asia-contrastata-i-guadagni-titoli-tech-wall-street-il-petrolio-AJ5TS3XC",
-          "pubDate": "Tue, 1 Dec 2026 06:31:00 GMT",
-          "description": "Il Ftse Mib corre in scia alla spinta di banche e oil. Resta la cautela sul tech, con gli investitori che cercano di valutare la solidità del recente rimbalzo.…"
+          "title": "Borse europee in sordina, rifiatano i tech. A Milano focus su Intesa dopo Antitrust",
+          "link": "https://www.ilsole24ore.com/art/borsa-ultime-notizie-indici-mercoledi-2-dicembre-2026-AJRULGZC",
+          "pubDate": "Wed, 2 Dec 2026 06:16:00 GMT",
+          "description": "L'autorità sulla concorrenza ha dato il suo via libera condizionato all'acquisizione di Mps. A Piazza Affari debole Stellantis dopo i dati sulle immatricolazion…"
         },
         {
-          "title": "Juventus, azioni in caduta: Champions più lontana  e nodo ricapitalizzazioni",
-          "link": "https://www.ilsole24ore.com/art/juventus-azioni-caduta-champions-piu-lontana-e-nodo-ricapitalizzazioni-AJ80odXC",
-          "pubDate": "Mon, 30 Nov 2026 19:14:00 GMT",
-          "description": "La Vecchia Signora è in crisi e non c’entrano solo i risultati in campo. La Juventus sta attraversando una delle fasi più complicate della sua storia recente tr…"
+          "title": "Nvidia, Huang al Congresso: i nostri chip introdotti illegamente in Cina. Vance mi ha chiesto di tornare",
+          "link": "https://www.ilsole24ore.com/art/nvidia-huang-congresso-nostri-chip-introdotti-illegamente-cina-vance-mi-ha-chiesto-tornare-AJ8ASHZC",
+          "pubDate": "Wed, 2 Dec 2026 06:52:00 GMT",
+          "description": "Durante un’audizione cruciale al Congresso americano, l’amministratore delegato di Nvidia, Jensen Huang, ha ammesso per la prima volta che i chip della sua azie…"
         },
         {
-          "title": "Il tedesco Markus Krösche nuovo ceo of football del Milan",
-          "link": "https://www.ilsole24ore.com/art/il-tedesco-markus-krosche-nuovo-ceo-of-football-milan-AJBC88XC",
-          "pubDate": "Tue, 1 Dec 2026 08:55:29 GMT",
-          "description": "Il Milan fa entrare in società un nuovo ceo of football: si tratta di Markus Krösche, già manager dell’Eintracht Francoforte. Lo annuncia il club rossonero in u…"
+          "title": "Nordio: «Il sovraffollamento delle carceri paradossalmente limita i suicidi»",
+          "link": "https://www.ilsole24ore.com/art/nordio-il-sovraffollamento-carceri-paradossalmente-limita-suicidi-AJ7BNSZC",
+          "pubDate": "Wed, 2 Dec 2026 10:21:37 GMT",
+          "description": "“I suicidi non sono collegati al sovraffollamento carcerario: questa è un’altra favola vuota che viene diffusa. Anzi, il sovraffollamento carcerario paradossalm…"
         }
       ]
     }
