@@ -26,7 +26,7 @@
 <label for="code">2. Codice Python</label><textarea class="code" id="code" spellcheck="false" autocomplete="off" placeholder="# Scrivi la tua soluzione qui&#10;class ...:"></textarea>
 <p class="muted">Strategia e codice vengono salvati in questo browser.</p>
 <p class="muted">Premi Esegui per provare il codice. Quando il programma chiama <code>input()</code>, scrivi la risposta nella console e premi Invio.</p>
-<div class="flex"><button id="runPython" type="button" class="primary">▶ Esegui</button></div>
+<div class="flex"><button id="runPython" type="button" class="primary">▶ Esegui</button><button id="checkPython" type="button">✓ Verifica soluzione</button></div>
 <div class="title">Console Python</div>
 <div class="python-terminal"><pre id="console" role="status" aria-live="polite">Pronto.</pre>
 <form id="consoleInput" hidden>
@@ -36,6 +36,7 @@
 <button id="consoleCancel" type="button">Interrompi</button></div>
 </form></div>
 <p id="pythonStatus" class="muted" role="status"></p>
+<p id="checkNotes" class="muted"></p><pre id="testResults" role="status" aria-live="polite" hidden style="white-space:pre-wrap"></pre>
 
 <div class="flex"><button id="prevBtn" type="button">← Precedente</button><button id="nextBtn" class="primary" type="button">Successivo →</button></div></section>
 <section class="panel"><div class="title">Esporta il lavoro</div><p>Il PDF A4 include le tracce su cui hai scritto e le tue risposte. Puoi aggiungere nome, cognome e classe.</p><button class="primary" id="pdfBtn" type="button">Scarica PDF</button><p id="status" role="status"></p></section></div>
@@ -46,6 +47,440 @@
 <script>
 'use strict';
 const BANK=[{"id":1,"cat":"I","title":"Saldo del salvadanaio","task":"Crea la classe Salvadanaio con attributo interno _soldi inizialmente pari a 0. Scrivi aggiungi(importo), spendi(importo) e leggi_saldo(). Accetta soltanto importi positivi e non permettere di spendere oltre il saldo.","hint":"Prima di cambiare _soldi controlla l'importo e la disponibilità."},{"id":2,"cat":"I","title":"Batteria di un tablet","task":"Crea Batteria con _carica iniziale pari a 50. Scrivi carica(quantita), usa(quantita) e stato(). Il valore deve rimanere sempre tra 0 e 100.","hint":"Pensa a come fermare la carica a 100 e il consumo a 0."},{"id":3,"cat":"I","title":"Temperatura di una stanza","task":"Crea Termostato con _temperatura iniziale 20. Scrivi imposta(valore) che accetta solo valori tra 16 e 30 e leggi().","hint":"La verifica va fatta prima dell'assegnazione."},{"id":4,"cat":"I","title":"Punti di un videogioco","task":"Crea Giocatore con _punti iniziali 0. Scrivi guadagna(punti), perdi(punti) e punteggio(). I punti non devono diventare negativi.","hint":"Quali controlli servono prima di sottrarre punti?"},{"id":5,"cat":"I","title":"Disponibilità di biglietti","task":"Crea Biglietteria con _posti iniziali 15. Scrivi prenota(numero) e disponibili(). Rifiuta richieste non positive o superiori ai posti liberi.","hint":"Quando la prenotazione non è possibile, non modificare _posti."},{"id":6,"cat":"I","title":"Volume di un altoparlante","task":"Crea Altoparlante con _volume iniziale 5. Scrivi aumenta(), diminuisci() e leggi_volume(). I valori ammessi sono da 0 a 10.","hint":"Imposta un controllo prima di incrementare o decrementare."},{"id":7,"cat":"I","title":"Registro delle assenze","task":"Crea Registro con _assenze iniziali 0. Scrivi aggiungi_assenza(), giustifica_assenza() e totale(). Le assenze non possono scendere sotto zero.","hint":"Che cosa succede se giustifichi quando il totale è zero?"},{"id":8,"cat":"I","title":"Contatore accessi","task":"Crea Contatore con _accessi iniziali 0 e _limite pari a 5. Scrivi entra() e leggi_accessi(). Dopo cinque accessi, entra() non deve incrementare.","hint":"Usa una condizione sul limite prima di aggiornare il contatore."},{"id":9,"cat":"I","title":"Magazzino di quaderni","task":"Crea Magazzino con _quantita iniziale 10. Scrivi carica(pezzi), scarica(pezzi) e disponibilita(). Evita quantità negative e uscite superiori alla scorta.","hint":"Una richiesta non valida deve lasciare invariato lo stato dell'oggetto."},{"id":10,"cat":"I","title":"Serbatoio d'acqua","task":"Crea Serbatoio con _litri iniziali 10 e capacità massima di 30. Scrivi riempi(litri), consuma(litri) e livello(). Il livello deve rimanere tra 0 e 30.","hint":"Controlla sia il limite massimo sia la quantità disponibile."},{"id":11,"cat":"E","title":"Persona e studente","task":"Crea Persona con nome e metodo saluta(). Crea Studente che eredita Persona e aggiunge l'attributo classe. Stampa il nome e la classe di uno studente.","hint":"Metti il nome nella classe base e riutilizzalo nella sottoclasse."},{"id":12,"cat":"E","title":"Veicolo e bicicletta","task":"Crea Veicolo con marca e metodo mostra_marca(). Crea Bicicletta che eredita Veicolo e aggiunge numero_marce. Visualizza entrambi i dati.","hint":"La marca non deve essere dichiarata due volte."},{"id":13,"cat":"E","title":"Animale e cane","task":"Crea Animale con nome e metodo descrivi(). Crea Cane che eredita Animale e aggiunge la razza. Mostra nome e razza.","hint":"Quale dato è comune a tutti gli animali?"},{"id":14,"cat":"E","title":"Prodotto e prodotto alimentare","task":"Crea Prodotto con nome e prezzo. Crea Alimentare che eredita Prodotto e aggiunge scadenza. Scrivi un metodo per mostrare tutti e tre i dati.","hint":"Usa super().__init__ per inizializzare gli attributi comuni."},{"id":15,"cat":"E","title":"Libro e libro scolastico","task":"Crea Libro con titolo e autore. Crea LibroScolastico che eredita Libro e aggiunge materia. Stampa una descrizione.","hint":"Quali attributi puoi ereditare senza duplicarli?"},{"id":16,"cat":"E","title":"Dipendente e insegnante","task":"Crea Dipendente con nome e stipendio. Crea Insegnante che eredita Dipendente e aggiunge materia. Crea un oggetto e mostra i tre valori.","hint":"Il costruttore della sottoclasse può richiamare quello della classe base."},{"id":17,"cat":"E","title":"Dispositivo e smartphone","task":"Crea Dispositivo con marca e metodo accendi() che mostra un messaggio. Crea Smartphone che eredita Dispositivo e aggiunge modello. Usa il metodo accendi() ereditato.","hint":"Un metodo ereditato può essere usato senza riscriverlo."},{"id":18,"cat":"E","title":"Conto e conto giovani","task":"Crea Conto con saldo e metodo mostra_saldo(). Crea ContoGiovani che eredita Conto e aggiunge nome_titolare. Mostra saldo e titolare.","hint":"L'attributo saldo appartiene alla classe generale Conto."},{"id":19,"cat":"E","title":"Persona e atleta","task":"Crea Persona con nome ed età. Crea Atleta che eredita Persona e aggiunge sport. Crea un atleta e mostra tutti gli attributi.","hint":"Riutilizza nome ed età con super().__init__."},{"id":20,"cat":"E","title":"Elettrodomestico e lavatrice","task":"Crea Elettrodomestico con marca e metodo avvia(). Crea Lavatrice che eredita Elettrodomestico e aggiunge capacità_kg. Chiama avvia() su una lavatrice.","hint":"Quali caratteristiche conviene definire una volta sola?"},{"id":21,"cat":"P","title":"Versi degli animali","task":"Crea le classi Cane, Gatto e Mucca. Ognuna definisce verso() restituendo una frase diversa. Inserisci un oggetto di ciascuna classe in una lista e usa un solo ciclo for.","hint":"Il ciclo chiama sempre oggetto.verso(), senza if."},{"id":22,"cat":"P","title":"Saluti differenti","task":"Crea le classi Studente e Docente. Entrambe definiscono saluta(), ma con messaggi diversi. Scrivi una funzione fai_salutare(persona) che chiama saluta().","hint":"La funzione non deve conoscere la classe concreta."},{"id":23,"cat":"P","title":"Aree di figure semplici","task":"Crea Quadrato con lato e Rettangolo con base e altezza. Entrambe le classi hanno area(). Usa un solo ciclo per stampare le aree di due oggetti.","hint":"Stesso nome di metodo, calcoli differenti."},{"id":24,"cat":"P","title":"Notifiche","task":"Crea Email e SMS, ciascuna con invia(testo) che stampa un messaggio diverso. Metti i due oggetti in una lista e invia lo stesso testo.","hint":"Un unico ciclo è sufficiente se i metodi hanno lo stesso nome."},{"id":25,"cat":"P","title":"Mezzi di trasporto","task":"Crea Automobile e Treno, entrambi con muovi(). I due metodi stampano messaggi diversi. Scrivi una funzione parti(mezzo) che chiama muovi().","hint":"Evita di controllare il tipo dell'oggetto."},{"id":26,"cat":"P","title":"Strumenti musicali","task":"Crea Pianoforte e Chitarra con metodo suona(). Inserisci gli oggetti in una lista ed esegui suona() con un solo for.","hint":"Il comportamento dipende dall'oggetto, non dal ciclo."},{"id":27,"cat":"P","title":"Messaggi di benvenuto","task":"Crea Cliente e Dipendente. Entrambi hanno un metodo presenta() con messaggi diversi. Scrivi una funzione presenta_persona(oggetto) che lo richiama.","hint":"Definisci lo stesso metodo con una diversa implementazione."},{"id":28,"cat":"P","title":"Prezzi scontati","task":"Crea PrezzoIntero e PrezzoScontato: entrambi hanno calcola(prezzo). Il primo restituisce il prezzo, il secondo applica uno sconto del 10%. Usa una sola funzione per leggere il risultato.","hint":"Non cambiare la funzione che richiama calcola()."},{"id":29,"cat":"P","title":"Robot al lavoro","task":"Crea RobotPulitore e RobotTrasportatore, entrambi con esegui(). Il primo stampa 'Pulizia', il secondo 'Trasporto'. Richiama esegui() in un ciclo su una lista.","hint":"Il ciclo non deve distinguere quale robot sta elaborando."},{"id":30,"cat":"P","title":"Forme di pagamento","task":"Crea Contanti e Carta, entrambe con paga(importo) che stampa una frase adatta. Scrivi una funzione acquista(metodo, importo) e chiamala con entrambi.","hint":"La funzione usa soltanto paga(importo)."}];
+const CASES = {
+  "1": [
+    [
+      "Stato iniziale",
+      "x = Salvadanaio()\nassert x.leggi_saldo() == 0"
+    ],
+    [
+      "Operazioni valide",
+      "x = Salvadanaio()\nx.aggiungi(15)\nx.spendi(4)\nassert x.leggi_saldo() == 11"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Salvadanaio()\nx.aggiungi(8)\nx.aggiungi(-2)\nx.spendi(-4)\nx.spendi(9)\nassert x.leggi_saldo() == 8\nx.spendi(8)\nassert x.leggi_saldo() == 0"
+    ]
+  ],
+  "2": [
+    [
+      "Stato iniziale",
+      "x = Batteria()\nassert x.stato() == 50"
+    ],
+    [
+      "Operazioni valide",
+      "x = Batteria()\nx.carica(20)\nassert x.stato() == 70\nx.usa(25)\nassert x.stato() == 45"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Batteria()\nx.carica(100)\nassert 50 <= x.stato() <= 100\nx.usa(200)\nassert 0 <= x.stato() <= 100"
+    ]
+  ],
+  "3": [
+    [
+      "Stato iniziale",
+      "x = Termostato()\nassert x.leggi() == 20"
+    ],
+    [
+      "Operazioni valide",
+      "x = Termostato()\nx.imposta(16)\nassert x.leggi() == 16\nx.imposta(30)\nassert x.leggi() == 30"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Termostato()\nx.imposta(15)\nassert x.leggi() == 20\nx.imposta(31)\nassert x.leggi() == 20"
+    ]
+  ],
+  "4": [
+    [
+      "Stato iniziale",
+      "x = Giocatore()\nassert x.punteggio() == 0"
+    ],
+    [
+      "Operazioni valide",
+      "x = Giocatore()\nx.guadagna(10)\nx.perdi(3)\nassert x.punteggio() == 7"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Giocatore()\nx.guadagna(4)\nx.perdi(9)\nassert 0 <= x.punteggio() <= 4"
+    ]
+  ],
+  "5": [
+    [
+      "Stato iniziale",
+      "x = Biglietteria()\nassert x.disponibili() == 15"
+    ],
+    [
+      "Operazioni valide",
+      "x = Biglietteria()\nx.prenota(6)\nassert x.disponibili() == 9\nx.prenota(9)\nassert x.disponibili() == 0"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Biglietteria()\nx.prenota(-3)\nx.prenota(0)\nx.prenota(16)\nassert x.disponibili() == 15"
+    ]
+  ],
+  "6": [
+    [
+      "Stato iniziale",
+      "x = Altoparlante()\nassert x.leggi_volume() == 5"
+    ],
+    [
+      "Operazioni valide",
+      "x = Altoparlante()\nx.aumenta()\nassert x.leggi_volume() == 6\nx.diminuisci()\nassert x.leggi_volume() == 5"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Altoparlante()\nfor _ in range(20): x.aumenta()\nassert x.leggi_volume() == 10\nfor _ in range(20): x.diminuisci()\nassert x.leggi_volume() == 0"
+    ]
+  ],
+  "7": [
+    [
+      "Stato iniziale",
+      "x = Registro()\nassert x.totale() == 0"
+    ],
+    [
+      "Operazioni valide",
+      "x = Registro()\nx.aggiungi_assenza()\nx.aggiungi_assenza()\nx.giustifica_assenza()\nassert x.totale() == 1"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Registro()\nx.giustifica_assenza()\nassert x.totale() == 0"
+    ]
+  ],
+  "8": [
+    [
+      "Stato iniziale",
+      "x = Contatore()\nassert x.leggi_accessi() == 0"
+    ],
+    [
+      "Operazioni valide",
+      "x = Contatore()\nfor _ in range(3): x.entra()\nassert x.leggi_accessi() == 3"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Contatore()\nfor _ in range(9): x.entra()\nassert x.leggi_accessi() == 5"
+    ]
+  ],
+  "9": [
+    [
+      "Stato iniziale",
+      "x = Magazzino()\nassert x.disponibilita() == 10"
+    ],
+    [
+      "Operazioni valide",
+      "x = Magazzino()\nx.carica(7)\nx.scarica(4)\nassert x.disponibilita() == 13"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Magazzino()\nx.carica(-3)\nx.scarica(-2)\nx.scarica(11)\nassert x.disponibilita() == 10\nx.scarica(10)\nassert x.disponibilita() == 0"
+    ]
+  ],
+  "10": [
+    [
+      "Stato iniziale",
+      "x = Serbatoio()\nassert x.livello() == 10"
+    ],
+    [
+      "Operazioni valide",
+      "x = Serbatoio()\nx.riempi(12)\nassert x.livello() == 22\nx.consuma(7)\nassert x.livello() == 15"
+    ],
+    [
+      "Vincoli e casi limite",
+      "x = Serbatoio()\nx.riempi(99)\nassert 10 <= x.livello() <= 30\nx.consuma(99)\nassert 0 <= x.livello() <= 30"
+    ]
+  ],
+  "11": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(Studente, Persona) and Studente is not Persona"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = Studente('Ada', '4A')\nassert x.nome == 'Ada'\nassert x.classe == '4A'"
+    ],
+    [
+      "Comportamento del metodo",
+      "x = Studente('Ada', '4A')\nrisposta = __lab_testo(x.saluta)\nassert risposta"
+    ]
+  ],
+  "12": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(Bicicletta, Veicolo) and Bicicletta is not Veicolo"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = Bicicletta('Trek', 18)\nassert x.marca == 'Trek'\nassert x.numero_marce == 18"
+    ],
+    [
+      "Comportamento del metodo",
+      "x = Bicicletta('Trek', 18)\nrisposta = __lab_testo(x.mostra_marca)\nassert risposta\nassert 'Trek' in risposta"
+    ]
+  ],
+  "13": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(Cane, Animale) and Cane is not Animale"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = Cane('Fido', 'Collie')\nassert x.nome == 'Fido'\nassert x.razza == 'Collie'"
+    ],
+    [
+      "Comportamento del metodo",
+      "x = Cane('Fido', 'Collie')\nrisposta = __lab_testo(x.descrivi)\nassert risposta"
+    ]
+  ],
+  "14": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(Alimentare, Prodotto) and Alimentare is not Prodotto"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = Alimentare('Pasta', 3, '2027-01-15')\nassert x.nome == 'Pasta'\nassert x.prezzo == 3\nassert x.scadenza == '2027-01-15'"
+    ],
+    [
+      "Comportamento del metodo",
+      "x = Alimentare('Pasta', 3, '2027-01-15')\nrisposta = __lab_testo(x.descrivi)\nassert risposta\nassert 'Pasta' in risposta\nassert '3' in risposta\nassert '2027-01-15' in risposta"
+    ]
+  ],
+  "15": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(LibroScolastico, Libro) and LibroScolastico is not Libro"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = LibroScolastico('Algoritmi', 'Rossi', 'Informatica')\nassert x.titolo == 'Algoritmi'\nassert x.autore == 'Rossi'\nassert x.materia == 'Informatica'"
+    ]
+  ],
+  "16": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(Insegnante, Dipendente) and Insegnante is not Dipendente"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = Insegnante('Ada', 1750, 'Informatica')\nassert x.nome == 'Ada'\nassert x.stipendio == 1750\nassert x.materia == 'Informatica'"
+    ]
+  ],
+  "17": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(Smartphone, Dispositivo) and Smartphone is not Dispositivo"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = Smartphone('Nokia', 'G42')\nassert x.marca == 'Nokia'\nassert x.modello == 'G42'"
+    ],
+    [
+      "Comportamento del metodo",
+      "x = Smartphone('Nokia', 'G42')\nrisposta = __lab_testo(x.accendi)\nassert risposta\nassert Smartphone.accendi is Dispositivo.accendi"
+    ]
+  ],
+  "18": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(ContoGiovani, Conto) and ContoGiovani is not Conto"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = ContoGiovani(135, 'Ada')\nassert x.saldo == 135\nassert x.nome_titolare == 'Ada'"
+    ],
+    [
+      "Comportamento del metodo",
+      "x = ContoGiovani(135, 'Ada')\nrisposta = __lab_testo(x.mostra_saldo)\nassert risposta\nassert '135' in risposta"
+    ]
+  ],
+  "19": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(Atleta, Persona) and Atleta is not Persona"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = Atleta('Ada', 18, 'Nuoto')\nassert x.nome == 'Ada'\nassert getattr(x, 'età', getattr(x, 'eta', None)) == 18\nassert x.sport == 'Nuoto'"
+    ]
+  ],
+  "20": [
+    [
+      "Relazione di ereditarietà",
+      "assert issubclass(Lavatrice, Elettrodomestico) and Lavatrice is not Elettrodomestico"
+    ],
+    [
+      "Dati dell'istanza",
+      "x = Lavatrice('Bosch', 8)\nassert x.marca == 'Bosch'\nassert getattr(x, 'capacità_kg', getattr(x, 'capacita_kg', None)) == 8"
+    ],
+    [
+      "Comportamento del metodo",
+      "x = Lavatrice('Bosch', 8)\nrisposta = __lab_testo(x.avvia)\nassert risposta\nassert Lavatrice.avvia is Elettrodomestico.avvia"
+    ]
+  ],
+  "21": [
+    [
+      "Comportamento di Cane",
+      "assert callable(Cane().verso)"
+    ],
+    [
+      "Comportamento di Gatto",
+      "assert callable(Gatto().verso)"
+    ],
+    [
+      "Comportamento di Mucca",
+      "assert callable(Mucca().verso)"
+    ],
+    [
+      "Risultati distinti",
+      "risposte = [metodo() for metodo in (Cane().verso, Gatto().verso, Mucca().verso)]\nassert all(isinstance(s, str) and s.strip() for s in risposte)\nassert len(set(risposte)) == len(risposte)"
+    ]
+  ],
+  "22": [
+    [
+      "Comportamento di Studente",
+      "assert callable(Studente().saluta)"
+    ],
+    [
+      "Comportamento di Docente",
+      "assert callable(Docente().saluta)"
+    ],
+    [
+      "Risultati distinti",
+      "risposte = [__lab_testo(metodo) for metodo in (Studente().saluta, Docente().saluta)]\nassert all(risposte)\nassert len(set(risposte)) == len(risposte)"
+    ],
+    [
+      "Chiamata polimorfica con fai_salutare()",
+      "spy = __LabSpia()\nspy.saluta = spy.registra\nfai_salutare(spy)\nassert spy.chiamate == [()]"
+    ]
+  ],
+  "23": [
+    [
+      "Area del quadrato",
+      "assert Quadrato(5).area() == 25\nassert Quadrato(2).area() == 4"
+    ],
+    [
+      "Area del rettangolo",
+      "assert Rettangolo(3, 7).area() == 21\nassert Rettangolo(2, 8).area() == 16"
+    ]
+  ],
+  "24": [
+    [
+      "Comportamento di Email",
+      "assert callable(Email().invia)"
+    ],
+    [
+      "Comportamento di SMS",
+      "assert callable(SMS().invia)"
+    ],
+    [
+      "Risultati distinti",
+      "risposte = [__lab_testo(metodo, 'Prova') for metodo in (Email().invia, SMS().invia)]\nassert all(risposte)\nassert len(set(risposte)) == len(risposte)"
+    ]
+  ],
+  "25": [
+    [
+      "Comportamento di Automobile",
+      "assert callable(Automobile().muovi)"
+    ],
+    [
+      "Comportamento di Treno",
+      "assert callable(Treno().muovi)"
+    ],
+    [
+      "Risultati distinti",
+      "risposte = [__lab_testo(metodo) for metodo in (Automobile().muovi, Treno().muovi)]\nassert all(risposte)\nassert len(set(risposte)) == len(risposte)"
+    ],
+    [
+      "Chiamata polimorfica con parti()",
+      "spy = __LabSpia()\nspy.muovi = spy.registra\nparti(spy)\nassert spy.chiamate == [()]"
+    ]
+  ],
+  "26": [
+    [
+      "Comportamento di Pianoforte",
+      "assert callable(Pianoforte().suona)"
+    ],
+    [
+      "Comportamento di Chitarra",
+      "assert callable(Chitarra().suona)"
+    ],
+    [
+      "Risultati distinti",
+      "risposte = [__lab_testo(metodo) for metodo in (Pianoforte().suona, Chitarra().suona)]\nassert all(risposte)\nassert len(set(risposte)) == len(risposte)"
+    ]
+  ],
+  "27": [
+    [
+      "Comportamento di Cliente",
+      "assert callable(Cliente().presenta)"
+    ],
+    [
+      "Comportamento di Dipendente",
+      "assert callable(Dipendente().presenta)"
+    ],
+    [
+      "Risultati distinti",
+      "risposte = [__lab_testo(metodo) for metodo in (Cliente().presenta, Dipendente().presenta)]\nassert all(risposte)\nassert len(set(risposte)) == len(risposte)"
+    ],
+    [
+      "Chiamata polimorfica con presenta_persona()",
+      "spy = __LabSpia()\nspy.presenta = spy.registra\npresenta_persona(spy)\nassert spy.chiamate == [()]"
+    ]
+  ],
+  "28": [
+    [
+      "Prezzo intero",
+      "assert PrezzoIntero().calcola(75) == 75\nassert PrezzoIntero().calcola(40) == 40"
+    ],
+    [
+      "Sconto del 10%",
+      "assert abs(PrezzoScontato().calcola(75) - 67.5) < 0.00001\nassert abs(PrezzoScontato().calcola(40) - 36) < 0.00001"
+    ]
+  ],
+  "29": [
+    [
+      "Comportamento di RobotPulitore",
+      "assert callable(RobotPulitore().esegui)"
+    ],
+    [
+      "Comportamento di RobotTrasportatore",
+      "assert callable(RobotTrasportatore().esegui)"
+    ],
+    [
+      "Risultati distinti",
+      "risposte = [__lab_testo(metodo) for metodo in (RobotPulitore().esegui, RobotTrasportatore().esegui)]\nassert all(risposte)\nassert len(set(risposte)) == len(risposte)\nassert risposte == ['Pulizia', 'Trasporto']"
+    ]
+  ],
+  "30": [
+    [
+      "Comportamento di Contanti",
+      "assert callable(Contanti().paga)"
+    ],
+    [
+      "Comportamento di Carta",
+      "assert callable(Carta().paga)"
+    ],
+    [
+      "Risultati distinti",
+      "risposte = [__lab_testo(metodo, 23) for metodo in (Contanti().paga, Carta().paga)]\nassert all(risposte)\nassert len(set(risposte)) == len(risposte)"
+    ],
+    [
+      "Chiamata polimorfica con acquista()",
+      "spy = __LabSpia()\nspy.paga = spy.registra\nacquista(spy, 23)\nassert spy.chiamate == [(23,)]"
+    ]
+  ]
+};
+const CHECK_NOTES = {
+  "11": "Per i test usa il costruttore Studente(nome, classe) e gli attributi indicati. Il metodo saluta() può stampare o restituire il risultato.",
+  "12": "Per i test usa il costruttore Bicicletta(marca, numero_marce) e gli attributi indicati. Il metodo mostra_marca() può stampare o restituire il risultato.",
+  "13": "Per i test usa il costruttore Cane(nome, razza) e gli attributi indicati. Il metodo descrivi() può stampare o restituire il risultato.",
+  "14": "Per i test usa il costruttore Alimentare(nome, prezzo, scadenza) e gli attributi indicati. Il metodo descrivi() può stampare o restituire il risultato.",
+  "15": "Per i test usa il costruttore LibroScolastico(titolo, autore, materia) e gli attributi indicati.",
+  "16": "Per i test usa il costruttore Insegnante(nome, stipendio, materia) e gli attributi indicati.",
+  "17": "Per i test usa il costruttore Smartphone(marca, modello) e gli attributi indicati. Il metodo accendi() può stampare o restituire il risultato.",
+  "18": "Per i test usa il costruttore ContoGiovani(saldo, nome_titolare) e gli attributi indicati. Il metodo mostra_saldo() può stampare o restituire il risultato.",
+  "19": "Per i test usa il costruttore Atleta(nome, eta, sport) e gli attributi indicati.",
+  "20": "Per i test usa il costruttore Lavatrice(marca, capacita_kg) e gli attributi indicati. Il metodo avvia() può stampare o restituire il risultato."
+};
 const $=id=>document.getElementById(id);
 const names={I:'Incapsulamento',E:'Ereditarietà',P:'Polimorfismo'};
 const randomId=()=>{const b=new Uint8Array(10);crypto.getRandomValues(b);return 'ES-OOP4-'+Array.from(b,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()};
@@ -90,6 +525,8 @@ function load(index) {
   $('code').value = response.code;
   $('console').textContent = 'Pronto.';
   $('pythonStatus').textContent = '';
+  $('testResults').hidden = true;
+  $('checkNotes').textContent = CHECK_NOTES[trace.id] ?? '';
   $('hint').hidden = true;
   $('hint').textContent = trace.hint;
   $('hintBtn').textContent = 'Mostra suggerimento logico';
@@ -171,20 +608,90 @@ function outf(text) {
   console.textContent += text;
 }
 
-$('runPython').onclick = async () => {
-  const button = $('runPython');
+const CHECK_HELPERS = `
+__lab_stampa = print
+
+def __lab_testo(metodo, *args):
+    global print
+    originale = print
+    righe = []
+    def cattura(*valori, sep=' ', end='\\n'):
+        righe.append(sep.join(str(v) for v in valori) + end)
+    print = cattura
+    try:
+        valore = metodo(*args)
+    finally:
+        print = originale
+    if valore is not None:
+        righe.append(str(valore))
+    return ''.join(righe).strip()
+
+class __LabSpia:
+    def __init__(self):
+        self.chiamate = []
+    def registra(self, *args):
+        self.chiamate.append(args)
+`;
+
+function buildChecks(cases, marker) {
+  return CHECK_HELPERS + cases.map(([, code], index) => {
+    const body = code.split('\n').map(line => '    ' + line).join('\n');
+    return `
+def __lab_caso_${index}():
+${body}
+try:
+    __lab_caso_${index}()
+except AssertionError:
+    __lab_stampa("\\n${marker}${index}|NO|Risultato diverso da quello richiesto.")
+except Exception as errore:
+    __lab_stampa("\\n${marker}${index}|NO|" + type(errore).__name__ + ": " + str(errore).replace('\\n', ' '))
+else:
+    __lab_stampa("\\n${marker}${index}|OK|")
+`;
+  }).join('\n');
+}
+
+function showChecks(cases, marker) {
+  const console = $('console');
+  const results = $('testResults');
+  const lines = console.textContent.split('\n');
+  const statusLines = lines.filter(line => line.startsWith(marker));
+  console.textContent = lines.filter(line => !line.startsWith(marker)).join('\n').trimEnd();
+  let passed = 0;
+  results.textContent = cases.map(([label], index) => {
+    const prefix = marker + index + '|';
+    const result = statusLines.find(line => line.startsWith(prefix))?.slice(prefix.length);
+    if (result === 'OK|') {
+      passed++;
+      return '✓ ' + label;
+    }
+    const detail = result?.startsWith('NO|') ? result.slice(3) : 'Test non completato.';
+    return '✗ ' + label + ' — ' + detail;
+  }).join('\n');
+  results.hidden = false;
+  return passed + ' / ' + cases.length + ' test superati.';
+}
+
+async function executePython(checking) {
+  const runButton = $('runPython');
+  const checkButton = $('checkPython');
   const status = $('pythonStatus');
   const output = $('console');
+  const editor = $('code');
   if (!globalThis.Sk?.builtinFiles) {
     status.textContent = 'Interprete non disponibile. Ricarica la pagina con una connessione attiva.';
     return;
   }
   output.textContent = '';
-  status.textContent = 'Esecuzione in corso…';
-  const navigation = [$('traceSelect'), $('prevBtn'), $('nextBtn')];
-  const disabled = navigation.map(control => control.disabled);
-  for (const control of navigation) control.disabled = true;
-  button.disabled = true;
+  $('testResults').hidden = true;
+  status.textContent = checking ? 'Verifica in corso…' : 'Esecuzione in corso…';
+  const controls = [$('traceSelect'), $('prevBtn'), $('nextBtn'), runButton, checkButton];
+  const disabled = controls.map(control => control.disabled);
+  for (const control of controls) control.disabled = true;
+  editor.readOnly = true;
+  const cases = CASES[BANK[state.active].id];
+  const marker = '__OOP_TEST_' + crypto.getRandomValues(new Uint32Array(1))[0] + '__';
+  const code = editor.value + (checking ? '\n' + buildChecks(cases, marker) : '');
   try {
     Sk.configure({
       output: outf,
@@ -196,21 +703,31 @@ $('runPython').onclick = async () => {
       __future__: Sk.python3,
       execLimit: 2000,
       inputfunTakesPrompt: true,
-      inputfun: readConsole
+      inputfun: checking ? () => { throw new Error('Per le prove con input() usa Esegui. Per verificare, lascia nel codice le classi e le funzioni richieste e rimuovi le chiamate di prova a input().'); } : readConsole
     });
-    await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<esercitazione>', false, $('code').value, true));
-    status.textContent = 'Esecuzione completata.';
+    await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<esercitazione>', false, code, true));
+    status.textContent = checking ? showChecks(cases, marker) : 'Esecuzione completata.';
     if (!output.textContent) output.textContent = '(nessun output)';
   } catch (error) {
     status.textContent = String(error);
+    if (checking) showChecks(cases, marker);
   } finally {
     pendingInput = undefined;
     $('consoleInput').hidden = true;
-    button.disabled = false;
-    navigation.forEach((control, index) => { control.disabled = disabled[index]; });
-    if (document.activeElement === document.body || $('consoleInput').contains(document.activeElement)) button.focus();
+    controls.forEach((control, index) => { control.disabled = disabled[index]; });
+    editor.readOnly = false;
+    if (document.activeElement === document.body || $('consoleInput').contains(document.activeElement)) {
+      (checking ? checkButton : runButton).focus();
+    }
   }
-};
+}
+
+$('runPython').onclick = () => executePython(false);
+$('checkPython').onclick = () => executePython(true);
+$('code').addEventListener('input', () => {
+  $('testResults').hidden = true;
+  $('pythonStatus').textContent = '';
+});
 
 for (const [id, key] of fields) {
   $(id).value = state[key];
