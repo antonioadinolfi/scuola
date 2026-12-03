@@ -3,6 +3,16 @@
 <title>Esercitazione OOP di novembre · Classe Quarta</title>
 <style>
 :root{--navy:#153966;--blue:#155eef;--bg:#f3f7fc;--line:#d8e3f2;--ink:#192a43;--muted:#63718a}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink)}header{background:linear-gradient(115deg,#103065,#1760c2);padding:27px max(20px,calc((100vw - 1150px)/2));color:white}header h1{margin:4px 0;font-size:clamp(24px,3.3vw,36px)}header p{margin:0;color:#dce9fc}.smallcaps{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}main{max-width:1150px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:300px 1fr;gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:16px;box-shadow:0 4px 18px #163a6010}.sticky{align-self:start}.title{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#50637e;margin-bottom:10px}input,textarea{font:inherit;padding:11px 12px;border:1px solid #bed0e6;border-radius:8px;background:white;color:var(--ink);width:100%}input{margin-bottom:9px}textarea{resize:vertical;min-height:120px}textarea.code{font:14px/1.55 Consolas,Monaco,monospace;background:#0d2448;color:#f4f7ff;border:1px solid #244f89;min-height:270px;tab-size:4}button{border:1px solid #bdd0ea;border-radius:9px;background:white;color:#153966;padding:10px 13px;font:700 14px system-ui;cursor:pointer}button:hover:not(:disabled){background:#e7f1ff}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover:not(:disabled){background:#114bd0}button.nav{display:block;width:100%;text-align:left;margin:5px 0;font-size:13px}.nav.on{background:#e6f0ff;border-color:#6ca5ff}.tag{display:inline-block;background:#e9f0fd;color:#164b96;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}.muted{color:var(--muted)}.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.flex>*{min-width:0}.grow{flex:1}.task{padding:13px 15px;background:#f0f6ff;border-left:4px solid var(--blue);border-radius:8px;margin:15px 0}.bar{height:9px;background:#e6eefa;border-radius:999px;overflow:hidden}.bar>div{height:100%;background:#2786d8;width:0}#status{font-size:12px;color:#526982}.hint{padding:11px;background:#fff9e9;border:1px solid #f5dda3;border-radius:8px;margin-top:9px}#notice{color:#a13b15;font-weight:700}.foot{margin:20px 0;color:#65738a;font-size:12px}kbd{background:#eef3fa;padding:1px 4px;border-radius:3px}label{display:block;margin:12px 0 5px;font-weight:700;font-size:13px}@media(max-width:760px){main{grid-template-columns:1fr}.sticky{position:static}.panel{padding:15px}}
+
+.python-terminal{background:#121e32;color:#eef6ff;border-radius:10px;padding:12px;margin:6px 0 12px}
+.python-terminal pre{background:transparent!important;color:inherit!important;margin:0;padding:0;min-height:44px}
+.python-terminal form{margin-top:8px}
+.python-terminal form[hidden]{display:none}
+.python-terminal label{display:block;color:#dbeaff;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.python-terminal .terminal-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.python-terminal input{flex:1;min-width:120px;width:auto;background:#202e45;color:#fff;border:1px solid #8098bd;border-radius:6px;padding:8px;font:inherit}
+.python-terminal input:focus-visible{outline:2px solid #a8caff;outline-offset:2px}
+.python-terminal button{font:inherit;background:#e8f1ff;color:#163560;border:1px solid #b5c8e6;border-radius:6px;padding:6px 10px;cursor:pointer}
 </style></head><body>
 <header><div class="smallcaps">Liceo Scientifico · Informatica · Classe quarta</div><h1>Python Lab · Incapsulamento, ereditarietà e polimorfismo</h1><p>Esercitazione di novembre · 30 tracce · Svolgimento libero</p></header>
 <main><aside class="sticky">
@@ -15,10 +25,24 @@
 <label for="strategy">1. Strategia e ragionamento</label><textarea id="strategy" placeholder="Descrivi quali classi e metodi servono e le condizioni da controllare..."></textarea>
 <label for="code">2. Codice Python</label><textarea class="code" id="code" spellcheck="false" autocomplete="off" placeholder="# Scrivi la tua soluzione qui&#10;class ...:"></textarea>
 <p class="muted">Strategia e codice vengono salvati in questo browser.</p>
+<p class="muted">Premi Esegui per provare il codice. Quando il programma chiama <code>input()</code>, scrivi la risposta nella console e premi Invio.</p>
+<div class="flex"><button id="runPython" type="button" class="primary">▶ Esegui</button></div>
+<div class="title">Console Python</div>
+<div class="python-terminal"><pre id="console" role="status" aria-live="polite">Pronto.</pre>
+<form id="consoleInput" hidden>
+<label for="consoleValue" id="consolePrompt">Valore di input</label>
+<div class="terminal-controls"><input id="consoleValue" type="text" autocomplete="off" spellcheck="false">
+<button type="submit">Invia</button>
+<button id="consoleCancel" type="button">Interrompi</button></div>
+</form></div>
+<p id="pythonStatus" class="muted" role="status"></p>
+
 <div class="flex"><button id="prevBtn" type="button">← Precedente</button><button id="nextBtn" class="primary" type="button">Successivo →</button></div></section>
 <section class="panel"><div class="title">Esporta il lavoro</div><p>Il PDF A4 include le tracce su cui hai scritto e le tue risposte. Puoi aggiungere nome, cognome e classe.</p><button class="primary" id="pdfBtn" type="button">Scarica PDF</button><p id="status" role="status"></p></section></div>
 <footer style="padding: 12px 0; font-size: .85rem; text-align: center">© 2026 Antonio Adinolfi · Materiale realizzato con il supporto dell’IA e revisionato dall’autore.</footer>
 </main>
+<script defer src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
 <script>
 'use strict';
 const BANK=[{"id":1,"cat":"I","title":"Saldo del salvadanaio","task":"Crea la classe Salvadanaio con attributo interno _soldi inizialmente pari a 0. Scrivi aggiungi(importo), spendi(importo) e leggi_saldo(). Accetta soltanto importi positivi e non permettere di spendere oltre il saldo.","hint":"Prima di cambiare _soldi controlla l'importo e la disponibilità."},{"id":2,"cat":"I","title":"Batteria di un tablet","task":"Crea Batteria con _carica iniziale pari a 50. Scrivi carica(quantita), usa(quantita) e stato(). Il valore deve rimanere sempre tra 0 e 100.","hint":"Pensa a come fermare la carica a 100 e il consumo a 0."},{"id":3,"cat":"I","title":"Temperatura di una stanza","task":"Crea Termostato con _temperatura iniziale 20. Scrivi imposta(valore) che accetta solo valori tra 16 e 30 e leggi().","hint":"La verifica va fatta prima dell'assegnazione."},{"id":4,"cat":"I","title":"Punti di un videogioco","task":"Crea Giocatore con _punti iniziali 0. Scrivi guadagna(punti), perdi(punti) e punteggio(). I punti non devono diventare negativi.","hint":"Quali controlli servono prima di sottrarre punti?"},{"id":5,"cat":"I","title":"Disponibilità di biglietti","task":"Crea Biglietteria con _posti iniziali 15. Scrivi prenota(numero) e disponibili(). Rifiuta richieste non positive o superiori ai posti liberi.","hint":"Quando la prenotazione non è possibile, non modificare _posti."},{"id":6,"cat":"I","title":"Volume di un altoparlante","task":"Crea Altoparlante con _volume iniziale 5. Scrivi aumenta(), diminuisci() e leggi_volume(). I valori ammessi sono da 0 a 10.","hint":"Imposta un controllo prima di incrementare o decrementare."},{"id":7,"cat":"I","title":"Registro delle assenze","task":"Crea Registro con _assenze iniziali 0. Scrivi aggiungi_assenza(), giustifica_assenza() e totale(). Le assenze non possono scendere sotto zero.","hint":"Che cosa succede se giustifichi quando il totale è zero?"},{"id":8,"cat":"I","title":"Contatore accessi","task":"Crea Contatore con _accessi iniziali 0 e _limite pari a 5. Scrivi entra() e leggi_accessi(). Dopo cinque accessi, entra() non deve incrementare.","hint":"Usa una condizione sul limite prima di aggiornare il contatore."},{"id":9,"cat":"I","title":"Magazzino di quaderni","task":"Crea Magazzino con _quantita iniziale 10. Scrivi carica(pezzi), scarica(pezzi) e disponibilita(). Evita quantità negative e uscite superiori alla scorta.","hint":"Una richiesta non valida deve lasciare invariato lo stato dell'oggetto."},{"id":10,"cat":"I","title":"Serbatoio d'acqua","task":"Crea Serbatoio con _litri iniziali 10 e capacità massima di 30. Scrivi riempi(litri), consuma(litri) e livello(). Il livello deve rimanere tra 0 e 30.","hint":"Controlla sia il limite massimo sia la quantità disponibile."},{"id":11,"cat":"E","title":"Persona e studente","task":"Crea Persona con nome e metodo saluta(). Crea Studente che eredita Persona e aggiunge l'attributo classe. Stampa il nome e la classe di uno studente.","hint":"Metti il nome nella classe base e riutilizzalo nella sottoclasse."},{"id":12,"cat":"E","title":"Veicolo e bicicletta","task":"Crea Veicolo con marca e metodo mostra_marca(). Crea Bicicletta che eredita Veicolo e aggiunge numero_marce. Visualizza entrambi i dati.","hint":"La marca non deve essere dichiarata due volte."},{"id":13,"cat":"E","title":"Animale e cane","task":"Crea Animale con nome e metodo descrivi(). Crea Cane che eredita Animale e aggiunge la razza. Mostra nome e razza.","hint":"Quale dato è comune a tutti gli animali?"},{"id":14,"cat":"E","title":"Prodotto e prodotto alimentare","task":"Crea Prodotto con nome e prezzo. Crea Alimentare che eredita Prodotto e aggiunge scadenza. Scrivi un metodo per mostrare tutti e tre i dati.","hint":"Usa super().__init__ per inizializzare gli attributi comuni."},{"id":15,"cat":"E","title":"Libro e libro scolastico","task":"Crea Libro con titolo e autore. Crea LibroScolastico che eredita Libro e aggiunge materia. Stampa una descrizione.","hint":"Quali attributi puoi ereditare senza duplicarli?"},{"id":16,"cat":"E","title":"Dipendente e insegnante","task":"Crea Dipendente con nome e stipendio. Crea Insegnante che eredita Dipendente e aggiunge materia. Crea un oggetto e mostra i tre valori.","hint":"Il costruttore della sottoclasse può richiamare quello della classe base."},{"id":17,"cat":"E","title":"Dispositivo e smartphone","task":"Crea Dispositivo con marca e metodo accendi() che mostra un messaggio. Crea Smartphone che eredita Dispositivo e aggiunge modello. Usa il metodo accendi() ereditato.","hint":"Un metodo ereditato può essere usato senza riscriverlo."},{"id":18,"cat":"E","title":"Conto e conto giovani","task":"Crea Conto con saldo e metodo mostra_saldo(). Crea ContoGiovani che eredita Conto e aggiunge nome_titolare. Mostra saldo e titolare.","hint":"L'attributo saldo appartiene alla classe generale Conto."},{"id":19,"cat":"E","title":"Persona e atleta","task":"Crea Persona con nome ed età. Crea Atleta che eredita Persona e aggiunge sport. Crea un atleta e mostra tutti gli attributi.","hint":"Riutilizza nome ed età con super().__init__."},{"id":20,"cat":"E","title":"Elettrodomestico e lavatrice","task":"Crea Elettrodomestico con marca e metodo avvia(). Crea Lavatrice che eredita Elettrodomestico e aggiunge capacità_kg. Chiama avvia() su una lavatrice.","hint":"Quali caratteristiche conviene definire una volta sola?"},{"id":21,"cat":"P","title":"Versi degli animali","task":"Crea le classi Cane, Gatto e Mucca. Ognuna definisce verso() restituendo una frase diversa. Inserisci un oggetto di ciascuna classe in una lista e usa un solo ciclo for.","hint":"Il ciclo chiama sempre oggetto.verso(), senza if."},{"id":22,"cat":"P","title":"Saluti differenti","task":"Crea le classi Studente e Docente. Entrambe definiscono saluta(), ma con messaggi diversi. Scrivi una funzione fai_salutare(persona) che chiama saluta().","hint":"La funzione non deve conoscere la classe concreta."},{"id":23,"cat":"P","title":"Aree di figure semplici","task":"Crea Quadrato con lato e Rettangolo con base e altezza. Entrambe le classi hanno area(). Usa un solo ciclo per stampare le aree di due oggetti.","hint":"Stesso nome di metodo, calcoli differenti."},{"id":24,"cat":"P","title":"Notifiche","task":"Crea Email e SMS, ciascuna con invia(testo) che stampa un messaggio diverso. Metti i due oggetti in una lista e invia lo stesso testo.","hint":"Un unico ciclo è sufficiente se i metodi hanno lo stesso nome."},{"id":25,"cat":"P","title":"Mezzi di trasporto","task":"Crea Automobile e Treno, entrambi con muovi(). I due metodi stampano messaggi diversi. Scrivi una funzione parti(mezzo) che chiama muovi().","hint":"Evita di controllare il tipo dell'oggetto."},{"id":26,"cat":"P","title":"Strumenti musicali","task":"Crea Pianoforte e Chitarra con metodo suona(). Inserisci gli oggetti in una lista ed esegui suona() con un solo for.","hint":"Il comportamento dipende dall'oggetto, non dal ciclo."},{"id":27,"cat":"P","title":"Messaggi di benvenuto","task":"Crea Cliente e Dipendente. Entrambi hanno un metodo presenta() con messaggi diversi. Scrivi una funzione presenta_persona(oggetto) che lo richiama.","hint":"Definisci lo stesso metodo con una diversa implementazione."},{"id":28,"cat":"P","title":"Prezzi scontati","task":"Crea PrezzoIntero e PrezzoScontato: entrambi hanno calcola(prezzo). Il primo restituisce il prezzo, il secondo applica uno sconto del 10%. Usa una sola funzione per leggere il risultato.","hint":"Non cambiare la funzione che richiama calcola()."},{"id":29,"cat":"P","title":"Robot al lavoro","task":"Crea RobotPulitore e RobotTrasportatore, entrambi con esegui(). Il primo stampa 'Pulizia', il secondo 'Trasporto'. Richiama esegui() in un ciclo su una lista.","hint":"Il ciclo non deve distinguere quale robot sta elaborando."},{"id":30,"cat":"P","title":"Forme di pagamento","task":"Crea Contanti e Carta, entrambe con paga(importo) che stampa una frase adatta. Scrivi una funzione acquista(metodo, importo) e chiamala con entrambi.","hint":"La funzione usa soltanto paga(importo)."}];
@@ -64,6 +88,8 @@ function load(index) {
   $('question').textContent = trace.task;
   $('strategy').value = response.strategy;
   $('code').value = response.code;
+  $('console').textContent = 'Pronto.';
+  $('pythonStatus').textContent = '';
   $('hint').hidden = true;
   $('hint').textContent = trace.hint;
   $('hintBtn').textContent = 'Mostra suggerimento logico';
@@ -112,6 +138,79 @@ function downloadPDF() {
       'CODICE PYTHON:', response.code || '(non compilato)', '');
   }
   try{const blob=new Blob([buildPDF(lines)],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Esercitazione_OOP_'+(safe(state.surname) || 'studente')+'_'+state.id+'_R'+String(state.revision+1).padStart(2,'0')+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);state.revision++;save();$('status').textContent='Download PDF richiesto. Controlla la cartella Download: il browser non può confermare il salvataggio.';return true}catch(e){$('status').textContent='Errore PDF: '+e.message;console.error(e);return false}}
+
+let pendingInput;
+$('consoleInput').onsubmit = event => {
+  event.preventDefault();
+  if (!pendingInput) return;
+  const value = $('consoleValue').value;
+  outf($('consolePrompt').textContent + ' → ' + value + '\n');
+  Sk.execStart = Date.now();
+  pendingInput.resolve(value);
+  pendingInput = undefined;
+  $('consoleInput').hidden = true;
+};
+$('consoleCancel').onclick = () => {
+  pendingInput?.reject(new Error('Esecuzione interrotta.'));
+  $('runPython').focus();
+};
+function readConsole(prompt) {
+  return new Promise((resolve, reject) => {
+    pendingInput = {resolve, reject};
+    $('consolePrompt').textContent = String(prompt || 'Valore di input');
+    $('consoleValue').value = '';
+    $('consoleInput').hidden = false;
+    $('consoleValue').focus();
+  });
+}
+
+
+function outf(text) {
+  const console = $('console');
+  if (console.textContent.length + text.length > 16000) throw new Error('Output troppo lungo.');
+  console.textContent += text;
+}
+
+$('runPython').onclick = async () => {
+  const button = $('runPython');
+  const status = $('pythonStatus');
+  const output = $('console');
+  if (!globalThis.Sk?.builtinFiles) {
+    status.textContent = 'Interprete non disponibile. Ricarica la pagina con una connessione attiva.';
+    return;
+  }
+  output.textContent = '';
+  status.textContent = 'Esecuzione in corso…';
+  const navigation = [$('traceSelect'), $('prevBtn'), $('nextBtn')];
+  const disabled = navigation.map(control => control.disabled);
+  for (const control of navigation) control.disabled = true;
+  button.disabled = true;
+  try {
+    Sk.configure({
+      output: outf,
+      read(path) {
+        const source = Sk.builtinFiles.files[path];
+        if (source === undefined) throw new Error('Modulo non disponibile: ' + path);
+        return source;
+      },
+      __future__: Sk.python3,
+      execLimit: 2000,
+      inputfunTakesPrompt: true,
+      inputfun: readConsole
+    });
+    await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<esercitazione>', false, $('code').value, true));
+    status.textContent = 'Esecuzione completata.';
+    if (!output.textContent) output.textContent = '(nessun output)';
+  } catch (error) {
+    status.textContent = String(error);
+  } finally {
+    pendingInput = undefined;
+    $('consoleInput').hidden = true;
+    button.disabled = false;
+    navigation.forEach((control, index) => { control.disabled = disabled[index]; });
+    if (document.activeElement === document.body || $('consoleInput').contains(document.activeElement)) button.focus();
+  }
+};
 
 for (const [id, key] of fields) {
   $(id).value = state[key];
