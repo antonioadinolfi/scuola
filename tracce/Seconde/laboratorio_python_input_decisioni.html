@@ -42,12 +42,15 @@
 <details id="hintbox"><summary>Suggerimento</summary><p id="hint"></p></details>
 <label for="code">Codice Python</label>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-<label for="inputs">Dati di input per l'esecuzione</label>
-<p id="inputHelp" class="small">Per ogni chiamata a <code>input()</code>, scrivi un valore per riga. Puoi provare subito con i dati dell'esempio già inseriti.</p>
-<textarea id="inputs" spellcheck="false" aria-describedby="inputHelp"></textarea>
 <div class="actions"><button id="run" class="primary" type="button">Esegui</button><button id="check" type="button">Verifica soluzione</button></div>
-<p class="small">Esegui usa i dati qui sopra. Verifica soluzione confronta il testo prodotto da <code>print()</code> con i risultati attesi per tutti i casi dell'esercizio.</p>
+<p class="small">Durante Esegui, rispondi nella console quando il programma chiama <code>input()</code>. Verifica soluzione usa i casi di test dell’esercizio.</p>
 <pre id="output" role="status" aria-live="polite">Qui comparirà il risultato.</pre>
+<form id="consoleInput" hidden>
+<label for="consoleValue" id="consolePrompt">Valore di input</label>
+<input id="consoleValue" type="text" autocomplete="off" spellcheck="false">
+<button type="submit">Invia</button>
+<button id="consoleCancel" type="button">Interrompi</button>
+</form>
 <div class="actions"><button id="prev">← Precedente</button><button id="next">Successivo →</button></div>
 </article>
 </main>
@@ -1155,11 +1158,16 @@ per:
     http://www.python.org/download/releases/2.6.2/license/
     https://bitbucket.org/pypy/pypy/src/default/LICENSE
 */
+let resolveInput;
 self.onmessage = async ({data}) => {
+  if (data.type === "input") {
+    resolveInput?.(data.value);
+    resolveInput = undefined;
+    return;
+  }
   const results = [];
   for (const values of data.cases) {
     let output = "", position = 0;
-    const prompts = [];
     try {
       Sk.configure({
         __future__: Sk.python3,
@@ -1174,16 +1182,20 @@ self.onmessage = async ({data}) => {
         },
         inputfunTakesPrompt: true,
         inputfun: prompt => {
-          prompts.push(String(prompt || "Input"));
+          if (data.interactive) {
+            self.postMessage({type:"prompt", prompt:String(prompt || "Valore di input"), output});
+            output = "";
+            return new Promise(resolve => {resolveInput = resolve;});
+          }
           if (position >= values.length) throw new Error("Manca un valore di input.");
           return Promise.resolve(values[position++]);
         },
-        execLimit: 1200
+        execLimit: data.interactive ? Infinity : 1200
       });
       await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<studente>", false, data.code, true));
-      results.push({output, position, prompts});
+      results.push({output, position});
     } catch (error) {
-      results.push({output, position, prompts, error: String(error)});
+      results.push({output, position, error: String(error)});
     }
   }
   self.postMessage(results);
@@ -1274,7 +1286,8 @@ function renderIdentity() {
 }
 
 const code = byId("code");
-const inputs = byId("inputs");
+const consoleInput = byId("consoleInput");
+const consoleValue = byId("consoleValue");
 const consoleView = byId("output");
 const nav = byId("nav");
 let activeWorker;
@@ -1306,6 +1319,7 @@ function stop() {
   clearTimeout(timer);
   activeWorker?.terminate();
   activeWorker = undefined;
+  consoleInput.hidden = true;
   byId("run").disabled = byId("check").disabled = false;
 }
 
@@ -1328,7 +1342,6 @@ function select(index, focus = false) {
   const [values, expected] = exercise.cases[0];
   byId("sample").textContent = "Input (un valore per riga)\n" + values.join("\n") + "\n\nOutput atteso\n" + expected;
   code.value = work.code ?? starter;
-  inputs.value = work.inputs ?? values.join("\n");
   consoleView.textContent = work.passed ? "Tutti i test superati." : "Qui comparirà il risultato.";
   byId("prev").disabled = index === 0;
   byId("next").disabled = index === exercises.length - 1;
@@ -1374,18 +1387,15 @@ code.addEventListener("keydown", event => {
   code.setRangeText("    ", code.selectionStart, code.selectionEnd, "end");
   code.dispatchEvent(new Event("input"));
 });
-inputs.addEventListener("input", () => {currentWork().inputs = inputs.value; save();});
+
 const normalize = value => value.replace(/\r\n/g,"\n").split("\n").map(line => line.trimEnd()).join("\n").trimEnd().normalize("NFC");
 
 function present(results, cases, checking) {
   if (!checking) {
     const result = results[0];
-    const prompts = result.prompts.map((prompt, index) =>
-      prompt + " → " + (cases[0][0][index] ?? "[dato mancante]")
-    );
-    consoleView.textContent = [
-      ...prompts, result.output || "(nessun output)", result.error
-    ].filter(Boolean).join("\n");
+    consoleView.textContent += result.output;
+    if (result.error) consoleView.textContent += "\n" + result.error;
+    if (!consoleView.textContent) consoleView.textContent = "(nessun output)";
     return;
   }
   let passed = 0;
@@ -1408,27 +1418,57 @@ function present(results, cases, checking) {
 
 function run(checking) {
   stop();
-  const cases = checking ? exercises[state.index].cases : [[inputs.value.replace(/\r\n?/g,"\n").split("\n")]];
+  const cases = checking ? exercises[state.index].cases : [[[]]];
   byId("run").disabled = byId("check").disabled = true;
-  consoleView.textContent = "Esecuzione in corso…";
+  consoleView.textContent = checking ? "Verifica in corso…" : "";
   try {
     activeWorker = new Worker(workerURL);
-    activeWorker.onmessage = ({data}) => {stop(); present(data, cases, checking);};
+    activeWorker.onmessage = ({data}) => {
+      if (data.type === "prompt") {
+        clearTimeout(timer);
+        consoleView.textContent += data.output;
+        byId("consolePrompt").textContent = data.prompt;
+        consoleValue.value = "";
+        consoleInput.hidden = false;
+        consoleValue.focus();
+        return;
+      }
+      stop();
+      present(data, cases, checking);
+    };
     activeWorker.onerror = () => {
       stop();
       consoleView.textContent = "Impossibile avviare l'interprete. Apri il file direttamente in una scheda del browser.";
     };
-    timer = setTimeout(() => {
-      stop();
-      consoleView.textContent = "Tempo massimo raggiunto. Controlla che il programma termini.";
-    }, 8000);
-    activeWorker.postMessage({code:code.value, cases:cases.map(([values]) => values)});
+    startTimer();
+    activeWorker.postMessage({code:code.value, cases:cases.map(([values]) => values), interactive:!checking});
   } catch {
     stop();
     consoleView.textContent = "Impossibile avviare l'interprete. Apri il file direttamente in una scheda del browser.";
   }
 }
 
+function startTimer() {
+  timer = setTimeout(() => {
+    stop();
+    consoleView.textContent += "\nTempo massimo raggiunto. Controlla che il programma termini.";
+  }, 8000);
+}
+
+consoleInput.onsubmit = event => {
+  event.preventDefault();
+  if (!activeWorker || consoleInput.hidden) return;
+  const value = consoleValue.value;
+  consoleView.textContent += byId("consolePrompt").textContent + " → " + value + "\n";
+  consoleInput.hidden = true;
+  startTimer();
+  activeWorker.postMessage({type:"input", value});
+};
+byId("consoleCancel").onclick = () => {
+  stop();
+  consoleView.textContent += "\nEsecuzione interrotta.";
+  byId("run").focus();
+};
 byId("run").onclick = () => run(false);
 byId("check").onclick = () => run(true);
 byId("prev").onclick = () => select(state.index - 1, true);
