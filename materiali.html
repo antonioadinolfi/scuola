@@ -203,7 +203,7 @@
     .files-body{min-height:0;overflow:auto;flex:1 1 auto}
     .file-list{display:flex;flex-direction:column}
     .file-row{
-      display:grid;grid-template-columns:1fr 46px 1fr;
+      display:grid;grid-template-columns:minmax(0,1fr) 46px;
       width:100%;text-align:left;border:none;background:transparent;
       cursor:pointer;color:var(--text);
       border-bottom:1px solid transparent;
@@ -585,10 +585,9 @@
         <div class="splitter horizontal" id="splitterLeftStack" title="Ridimensiona"></div>
 
         <section class="panel files-panel" id="filesPanel">
-          <div class="files-col-header" style="display:grid;grid-template-columns:1fr 46px 1fr">
-            <div class="col-cell">▲ Nome &nbsp;<span style="color:#aaa;font-weight:400;font-size:10px" id="filesPanelTitle"></span></div>
-            <div class="col-cell">Est.</div>
-            <div class="col-cell">Descrizione &nbsp;<span style="color:#aaa;font-weight:400" id="filesCountNote"></span><span class="zoom-hint-pill" style="margin-left:auto" title="Ctrl+rotellina per zoom">Ctrl+⬆⬇</span></div>
+          <div class="files-col-header" style="display:grid;grid-template-columns:minmax(0,1fr) 46px">
+            <div class="col-cell">▲ Nome &nbsp;<span style="color:#aaa;font-weight:400;font-size:10px" id="filesPanelTitle"></span><span style="margin-left:auto;color:var(--muted);font-weight:400;white-space:nowrap" id="filesCountNote"></span></div>
+            <div class="col-cell" title="Ctrl+rotellina per zoom">Est.</div>
           </div>
           <div class="files-body" id="filesScroll"></div>
           <span style="display:none" id="filesPanelDesc"></span>
@@ -1007,11 +1006,9 @@
           if (selectedItem === item) row.classList.add('active');
 
           const ext = extFromPath(item.file_path);
-          const desc = item.descrizione || item.file_path || '';
           row.innerHTML = `
             <div class="fc"><span class="file-icon-sm ext-${ext}">${ext.length<=4?ext.toUpperCase():'FILE'}</span><span class="file-name-text" title="${escapeHtml(item.titolo || '')}">${escapeHtml(item.titolo || 'Senza titolo')}</span></div>
-            <div class="fc"><span class="file-ext-tag">${ext.toUpperCase()}</span></div>
-            <div class="fc" style="color:#555;font-size:11px" title="${escapeHtml(desc)}">${escapeHtml(desc)}</div>`;
+            <div class="fc"><span class="file-ext-tag">${ext.toUpperCase()}</span></div>`;
 
           row.addEventListener('click', () => {
             saveNotes(false);
