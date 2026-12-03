@@ -6,7 +6,7 @@
  * Aggiorna CACHE_VERSION ogni volta che pubblichi modifiche significative.
  */
 
-const CACHE_VERSION = 'adinolfi-v4';
+const CACHE_VERSION = 'adinolfi-v5';
 
 /* ---------------------------------------------------------------
    Asset da pre-cachare all'installazione (shell dell'app).
@@ -118,7 +118,9 @@ self.addEventListener('fetch', event => {
 --------------------------------------------------------------- */
 async function networkFirstHTML(request) {
   try {
-    const networkResponse = await fetch(request);
+    const pathname = new URL(request.url).pathname;
+    const pythonLab = /^\/tracce\/(Seconde\/laboratorio_python_input_decisioni|Terze\/laboratorio_python_strutture|Quarte\/esercitazione_oop_novembre)\.html$/.test(pathname);
+    const networkResponse = await fetch(request, pythonLab ? {cache: 'no-cache'} : undefined);
     if (networkResponse.ok) {
       const cache = await caches.open(CACHE_VERSION);
       cache.put(request, networkResponse.clone());
