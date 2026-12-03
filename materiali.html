@@ -631,6 +631,9 @@
           <div class="viewer-topbar">
             <span>👁 Anteprima</span>
             <div class="viewer-topbar-actions">
+              <button id="previewZoomOut" class="vbtn" type="button" aria-label="Riduci anteprima" title="Riduci anteprima (Ctrl + rotellina)" disabled>A−</button>
+              <button id="previewZoomReset" class="vbtn" type="button" aria-label="Ripristina dimensione anteprima" title="Ripristina al 100%" disabled>100%</button>
+              <button id="previewZoomIn" class="vbtn" type="button" aria-label="Ingrandisci anteprima" title="Ingrandisci anteprima (Ctrl + rotellina)" disabled>A+</button>
               <button id="qrBtn" class="vbtn" type="button" title="Genera QR Code per condividere il link del file con gli studenti">▦ QR Code</button>
               <button class="vbtn" onclick="document.getElementById('openFileBtn').click()">🗗 Focus</button>
             </div>
@@ -819,7 +822,42 @@
       viewerFrame.innerHTML = `<iframe title="Anteprima non disponibile" srcdoc="<html><body style='margin:0;padding:24px;font-family:Segoe UI,Arial,sans-serif;background:white;color:#111;line-height:1.55;'><h3 style='margin-top:0;'>Anteprima non disponibile</h3><p>Il file <strong>${escapeHtml(fileName)}</strong> non è supportato in anteprima diretta.</p><p><a href='${fileUrl}' target='_blank' rel='noopener'>Apri il file in una nuova scheda</a></p></body></html>"></iframe>`;
     }
 
+    const previewZoomOut = document.getElementById('previewZoomOut');
+    const previewZoomReset = document.getElementById('previewZoomReset');
+    const previewZoomIn = document.getElementById('previewZoomIn');
+    let previewZoom = 100;
+    let zoomDocument = null;
+
+    function setPreviewZoom(percent){
+      previewZoom = Math.min(200, Math.max(75, percent));
+      if (zoomDocument) zoomDocument.documentElement.style.zoom = String(previewZoom / 100);
+      previewZoomReset.textContent = previewZoom + '%';
+      previewZoomReset.disabled = !zoomDocument || previewZoom === 100;
+      previewZoomOut.disabled = !zoomDocument || previewZoom <= 75;
+      previewZoomIn.disabled = !zoomDocument || previewZoom >= 200;
+    }
+
+    function connectPreviewZoom(iframe){
+      iframe.addEventListener('load', () => {
+        if (!viewerFrame.contains(iframe)) return;
+        zoomDocument = iframe.contentDocument;
+        setPreviewZoom(previewZoom);
+        if (!zoomDocument) return;
+        zoomDocument.addEventListener('wheel', event => {
+          if ((!event.ctrlKey && !event.metaKey) || !event.deltaY) return;
+          event.preventDefault();
+          setPreviewZoom(previewZoom + (event.deltaY < 0 ? 10 : -10));
+        }, {passive:false});
+      });
+    }
+
+    previewZoomOut.onclick = () => setPreviewZoom(previewZoom - 10);
+    previewZoomReset.onclick = () => setPreviewZoom(100);
+    previewZoomIn.onclick = () => setPreviewZoom(previewZoom + 10);
+
     function setViewerContentFromUrl(fileUrl, fileName='Materiale'){
+      zoomDocument = null;
+      setPreviewZoom(100);
       const lower = fileUrl.toLowerCase().split('?')[0];
       if(lower.endsWith('.pdf')){
         const iframe = document.createElement('iframe');
@@ -839,6 +877,7 @@
       else if (lower.endsWith('.html') || lower.endsWith('.htm')) {
         const iframe = document.createElement('iframe');
         iframe.title = fileName;
+        connectPreviewZoom(iframe);
         iframe.src = fileUrl;
         viewerFrame.innerHTML = '';
         viewerFrame.appendChild(iframe);
@@ -849,6 +888,8 @@
     }
 
     function setEmptyPreview(){
+      zoomDocument = null;
+      setPreviewZoom(100);
       viewerDescription.textContent = 'Il materiale selezionato verrà mostrato qui.';
       viewerClassBadge.textContent = 'Classe';
       viewerFileBadge.textContent = 'Nessun file selezionato';
