@@ -42,11 +42,11 @@
 <details id="hintbox"><summary>Suggerimento</summary><p id="hint"></p></details>
 <label for="code">Codice Python</label>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-<details><summary>Dati per una prova libera</summary>
-<label for="inputs" class="small">Scrivi un valore per riga, nell'ordine richiesto dal programma.</label>
-<textarea id="inputs" spellcheck="false"></textarea></details>
-<p class="small">I test confrontano il testo prodotto da <code>print()</code>. Puoi scrivere messaggi dentro <code>input()</code> senza alterare il risultato della verifica.</p>
-<div class="actions"><button id="run" type="button">Esegui prova libera</button><button id="check" class="primary" type="button">Verifica con i test</button></div>
+<label for="inputs">Dati di input per l'esecuzione</label>
+<p id="inputHelp" class="small">Per ogni chiamata a <code>input()</code>, scrivi un valore per riga. Puoi provare subito con i dati dell'esempio già inseriti.</p>
+<textarea id="inputs" spellcheck="false" aria-describedby="inputHelp"></textarea>
+<div class="actions"><button id="run" class="primary" type="button">Esegui</button><button id="check" type="button">Verifica soluzione</button></div>
+<p class="small">Esegui usa i dati qui sopra. Verifica soluzione confronta il testo prodotto da <code>print()</code> con i risultati attesi per tutti i casi dell'esercizio.</p>
 <pre id="output" role="status" aria-live="polite">Qui comparirà il risultato.</pre>
 <div class="actions"><button id="prev">← Precedente</button><button id="next">Successivo →</button></div>
 </article>
@@ -1359,7 +1359,7 @@ for (const id of ["student","classroom"]) {
   });
 }
 code.addEventListener("input", () => {
-  if (activeWorker) {stop(); consoleView.textContent = "Codice modificato. Avvia una nuova verifica.";}
+  if (activeWorker) {stop(); consoleView.textContent = "Codice modificato. Premi Esegui o Verifica soluzione.";}
   const work = currentWork();
   work.code = code.value;
   work.passed = false;
@@ -1408,7 +1408,7 @@ function present(results, cases, checking) {
 
 function run(checking) {
   stop();
-  const cases = checking ? exercises[state.index].cases : [[inputs.value.replace(/\r/g,"").split("\n")]];
+  const cases = checking ? exercises[state.index].cases : [[inputs.value.replace(/\r\n?/g,"\n").split("\n")]];
   byId("run").disabled = byId("check").disabled = true;
   consoleView.textContent = "Esecuzione in corso…";
   try {
