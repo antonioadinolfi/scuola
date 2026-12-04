@@ -16,6 +16,29 @@
 .python-terminal .terminal-value:focus-visible{outline:0;box-shadow:0 1px 0 #a8caff}
 .python-terminal #consoleCancel{display:none;margin-top:8px;font:inherit;font-size:.85rem}
 .python-terminal:has(#consoleInput:not([hidden])) #consoleCancel{display:inline-block}
+
+header{padding-top:16px;padding-bottom:16px}
+main.editor-workspace{max-width:1450px;grid-template-columns:minmax(225px,250px) minmax(0,1fr);gap:16px;margin-top:14px}
+.editor-column{min-width:0}
+.editor-panel{scroll-margin-top:8px}
+.editor-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.editor-toolbar label{margin:0}
+.editor-toolbar button,.editor-actions button{padding:7px 10px}
+.editor-actions{margin:8px 0}
+.editor-panel #code{display:block;height:clamp(380px,58vh,660px);min-height:240px;resize:vertical;line-height:1.5}
+main.editor-expanded{grid-template-columns:minmax(0,1fr)}
+main.editor-expanded aside,main.editor-expanded .exercise-panel,main.editor-expanded .export-panel,main.editor-expanded footer{display:none}
+main.editor-expanded #code{height:clamp(410px,72vh,850px)}
+@media(max-width:850px){
+  main.editor-workspace{grid-template-columns:minmax(0,1fr);padding:0 10px}
+  .editor-column{grid-row:1}
+  .editor-panel #code,main.editor-expanded #code{height:max(340px,64vh)}
+}
+header .school-logo{width:min(230px,100%)}
+
+.reset-work{margin-top:10px}
+.reset-work button{color:#a12727;border-color:#dfa5a0}
+.reset-status{font-size:.85rem;margin:.5rem 0 0}
 </style>
 </head>
 <body>
@@ -25,7 +48,7 @@
 <h1>Python Lab – Input e decisioni</h1>
 <p>Leggi i dati, scrivi le condizioni e verifica il tuo programma con casi di prova.</p>
 </header>
-<main>
+<main class="editor-workspace">
 <aside>
 <div class="identity">
 <label>Nome e cognome <input id="student" autocomplete="name" maxlength="100"></label>
@@ -40,20 +63,20 @@
 <progress id="progress" aria-label="Avanzamento"></progress>
 <p class="small" id="storage">Il lavoro si salva in questo browser.</p>
 <button id="print" type="button">Stampa o salva in PDF</button>
-<p id="printStatus" class="small" role="status" hidden></p>
+<p id="printStatus" class="small" role="status" hidden></p><div class="reset-work"><button class="btn" id="resetAll" type="button">Azzera tutti gli esercizi</button><p class="reset-status" id="resetAllStatus" role="status" hidden></p></div>
 <details id="menu" open><summary>Indice degli esercizi</summary><nav id="nav" aria-label="Esercizi"></nav></details>
 </aside>
-<article>
-<div class="pills" id="tags"></div>
+<article class="editor-panel editor-column" id="editorPanel">
+<div class="exercise-panel"><div class="pills" id="tags"></div>
 <h2 id="title" tabindex="-1"></h2>
 <div class="brief"><strong>Consegna</strong><p id="task"></p></div>
 <details open id="example"><summary>Esempio di input e output</summary><pre id="sample"></pre></details>
 <details id="hintbox"><summary>Suggerimento</summary><p id="hint"></p></details>
-<label for="code">Codice Python</label>
+</div><div class="editor-toolbar"><label for="code">Editor Python</label><button class="btn" id="expandEditor" type="button" aria-pressed="false">Espandi editor</button></div>
+<div class="actions editor-actions"><button id="run" class="primary" type="button">Esegui</button><button id="check" type="button">Verifica soluzione</button><a class="small" href="#consoleTitle">Vai alla console</a></div>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-<div class="actions"><button id="run" class="primary" type="button">Esegui</button><button id="check" type="button">Verifica soluzione</button></div>
 <p class="small">Durante Esegui, rispondi nella console quando il programma chiama <code>input()</code>. Verifica soluzione usa i casi di test dell’esercizio.</p>
-<div class="python-terminal">
+<h3 id="consoleTitle" tabindex="-1">Console Python</h3><div class="python-terminal">
 <form id="consoleForm">
 <div class="terminal-lines"><span id="output" class="terminal-output" role="status" aria-live="polite">Qui comparirà il risultato.</span><span id="consoleInput" hidden><span id="consolePrompt"></span><input id="consoleValue" class="terminal-value" type="text" aria-label="Risposta dalla console" aria-describedby="consolePrompt" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter"><button type="submit" hidden>Invia</button></span></div>
 <button id="consoleCancel" type="button">Interrompi</button>
@@ -1528,6 +1551,42 @@ byId("print").onclick = () => {
 };
 renderIdentity();
 select(state.index);
+
+byId('resetAll').onclick = () => {
+  
+  if (!confirm('Cancellare tutti gli esercizi di questo laboratorio, comprese le bozze e l’avanzamento salvati su questo browser?')) return;
+  const cleared = {...state, index:0, work:{}};
+  const message = byId('resetAllStatus');
+  try {
+    localStorage.setItem(key, JSON.stringify(cleared));
+  } catch {
+    message.hidden = false;
+    message.textContent = 'Impossibile azzerare il lavoro salvato su questo browser.';
+    return;
+  }
+  state = cleared;
+  select(0);
+  byId("printStatus").hidden = true;
+  message.hidden = false;
+  message.textContent = 'Esercizi azzerati. Puoi ricominciare dal primo.';
+};
+
+const expandEditor = byId('expandEditor');
+const editorPanel = byId('editorPanel');
+const workspace = editorPanel.closest('.editor-workspace');
+function setEditorExpanded(expanded){
+  workspace.classList.toggle('editor-expanded',expanded);
+  expandEditor.setAttribute('aria-pressed',String(expanded));
+  expandEditor.textContent=expanded?'Ripristina layout':'Espandi editor';
+  if(expanded) editorPanel.scrollIntoView({block:'start'});
+}
+expandEditor.onclick = () => setEditorExpanded(expandEditor.getAttribute('aria-pressed')!=='true');
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&expandEditor.getAttribute('aria-pressed')==='true'){
+    setEditorExpanded(false);
+    expandEditor.focus();
+  }
+});
 </script>
 </body>
 </html>
