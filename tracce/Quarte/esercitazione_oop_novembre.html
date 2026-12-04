@@ -5,14 +5,13 @@
 :root{--navy:#153966;--blue:#155eef;--bg:#f3f7fc;--line:#d8e3f2;--ink:#192a43;--muted:#63718a}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink)}header{background:linear-gradient(115deg,#103065,#1760c2);padding:27px max(20px,calc((100vw - 1150px)/2));color:white}header h1{margin:4px 0;font-size:clamp(24px,3.3vw,36px)}header p{margin:0;color:#dce9fc}.smallcaps{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}main{max-width:1150px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:300px 1fr;gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:16px;box-shadow:0 4px 18px #163a6010}.sticky{align-self:start}.title{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#50637e;margin-bottom:10px}input,textarea{font:inherit;padding:11px 12px;border:1px solid #bed0e6;border-radius:8px;background:white;color:var(--ink);width:100%}input{margin-bottom:9px}textarea{resize:vertical;min-height:120px}textarea.code{font:14px/1.55 Consolas,Monaco,monospace;background:#0d2448;color:#f4f7ff;border:1px solid #244f89;min-height:270px;tab-size:4}button{border:1px solid #bdd0ea;border-radius:9px;background:white;color:#153966;padding:10px 13px;font:700 14px system-ui;cursor:pointer}button:hover:not(:disabled){background:#e7f1ff}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover:not(:disabled){background:#114bd0}button.nav{display:block;width:100%;text-align:left;margin:5px 0;font-size:13px}.nav.on{background:#e6f0ff;border-color:#6ca5ff}.tag{display:inline-block;background:#e9f0fd;color:#164b96;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}.muted{color:var(--muted)}.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.flex>*{min-width:0}.grow{flex:1}.task{padding:13px 15px;background:#f0f6ff;border-left:4px solid var(--blue);border-radius:8px;margin:15px 0}.bar{height:9px;background:#e6eefa;border-radius:999px;overflow:hidden}.bar>div{height:100%;background:#2786d8;width:0}#status{font-size:12px;color:#526982}.hint{padding:11px;background:#fff9e9;border:1px solid #f5dda3;border-radius:8px;margin-top:9px}#notice{color:#a13b15;font-weight:700}.foot{margin:20px 0;color:#65738a;font-size:12px}kbd{background:#eef3fa;padding:1px 4px;border-radius:3px}label{display:block;margin:12px 0 5px;font-weight:700;font-size:13px}@media(max-width:760px){main{grid-template-columns:1fr}.sticky{position:static}.panel{padding:15px}}
 
 .python-terminal{background:#121e32;color:#eef6ff;border-radius:10px;padding:12px;margin:6px 0 12px}
-.python-terminal pre{background:transparent!important;color:inherit!important;margin:0;padding:0;min-height:44px}
-.python-terminal form{margin-top:8px}
-.python-terminal form[hidden]{display:none}
-.python-terminal label{display:block;color:#dbeaff;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
-.python-terminal .terminal-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.python-terminal input{flex:1;min-width:120px;width:auto;background:#202e45;color:#fff;border:1px solid #8098bd;border-radius:6px;padding:8px;font:inherit}
-.python-terminal input:focus-visible{outline:2px solid #a8caff;outline-offset:2px}
-.python-terminal button{font:inherit;background:#e8f1ff;color:#163560;border:1px solid #b5c8e6;border-radius:6px;padding:6px 10px;cursor:pointer}
+.python-terminal .terminal-lines{min-height:44px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace}
+.python-terminal .terminal-output{display:inline;background:transparent!important;color:inherit!important;margin:0;padding:0;border:0}
+.python-terminal [hidden]{display:none}
+.python-terminal .terminal-value{display:inline-block;vertical-align:baseline;field-sizing:content;width:auto;min-width:3ch;max-width:100%;padding:0 1px;border:0;border-radius:0;background:transparent;color:inherit;caret-color:#a8caff;font:inherit}
+.python-terminal .terminal-value:focus-visible{outline:0;box-shadow:0 1px 0 #a8caff}
+.python-terminal #consoleCancel{display:none;margin-top:8px;font:inherit;font-size:.85rem}
+.python-terminal:has(#consoleInput:not([hidden])) #consoleCancel{display:inline-block}
 </style></head><body>
 <header><div class="smallcaps">Liceo Scientifico · Informatica · Classe quarta</div><h1>Python Lab · Incapsulamento, ereditarietà e polimorfismo</h1><p>Esercitazione di novembre · 30 tracce · Svolgimento libero</p></header>
 <main><aside class="sticky">
@@ -28,13 +27,12 @@
 <p class="muted">Premi Esegui per provare il codice. Quando il programma chiama <code>input()</code>, scrivi la risposta nella console e premi Invio.</p>
 <div class="flex"><button id="runPython" type="button" class="primary">▶ Esegui</button><button id="checkPython" type="button">✓ Verifica soluzione</button></div>
 <div class="title">Console Python</div>
-<div class="python-terminal"><pre id="console" role="status" aria-live="polite">Pronto.</pre>
-<form id="consoleInput" hidden>
-<label for="consoleValue" id="consolePrompt">Valore di input</label>
-<div class="terminal-controls"><input id="consoleValue" type="text" autocomplete="off" spellcheck="false">
-<button type="submit">Invia</button>
-<button id="consoleCancel" type="button">Interrompi</button></div>
-</form></div>
+<div class="python-terminal">
+<form id="consoleForm">
+<div class="terminal-lines"><span id="console" class="terminal-output" role="status" aria-live="polite">Pronto.</span><span id="consoleInput" hidden><span id="consolePrompt"></span><input id="consoleValue" class="terminal-value" type="text" aria-label="Risposta dalla console" aria-describedby="consolePrompt" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter"><button type="submit" hidden>Invia</button></span></div>
+<button id="consoleCancel" type="button">Interrompi</button>
+</form>
+</div>
 <p id="pythonStatus" class="muted" role="status"></p>
 <p id="checkNotes" class="muted"></p><pre id="testResults" role="status" aria-live="polite" hidden style="white-space:pre-wrap"></pre>
 
@@ -577,11 +575,11 @@ function downloadPDF() {
   try{const blob=new Blob([buildPDF(lines)],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Esercitazione_OOP_'+(safe(state.surname) || 'studente')+'_'+state.id+'_R'+String(state.revision+1).padStart(2,'0')+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);state.revision++;save();$('status').textContent='Download PDF richiesto. Controlla la cartella Download: il browser non può confermare il salvataggio.';return true}catch(e){$('status').textContent='Errore PDF: '+e.message;console.error(e);return false}}
 
 let pendingInput;
-$('consoleInput').onsubmit = event => {
+$('consoleForm').onsubmit = event => {
   event.preventDefault();
   if (!pendingInput) return;
   const value = $('consoleValue').value;
-  outf($('consolePrompt').textContent + ' → ' + value + '\n');
+  outf($('consolePrompt').textContent + value + '\n');
   Sk.execStart = Date.now();
   pendingInput.resolve(value);
   pendingInput = undefined;
@@ -594,7 +592,7 @@ $('consoleCancel').onclick = () => {
 function readConsole(prompt) {
   return new Promise((resolve, reject) => {
     pendingInput = {resolve, reject};
-    $('consolePrompt').textContent = String(prompt || 'Valore di input');
+    $('consolePrompt').textContent = String(prompt ?? "");
     $('consoleValue').value = '';
     $('consoleInput').hidden = false;
     $('consoleValue').focus();
