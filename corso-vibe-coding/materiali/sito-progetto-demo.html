@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sito di progetto in tre pagine · dimostrazione per la Lezione 4</title>
+<style>
+:root{--navy:#102a43;--teal:#2a9d8f;--gold:#f4b942;--red:#b3261e;--green:#0f5f56;--line:#d5dfe8;--muted:#4f6275}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#172b4d;background:#f5f7fa}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+h1{margin:0 0 4px;font-size:1.7rem;color:var(--navy)}
+h2{font-size:1.2rem;color:var(--navy);margin:0 0 10px}
+.sub{margin:0 0 18px;color:var(--muted)}
+.bar{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-start}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>span{font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.btn{font:inherit;font-size:.95rem;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid #b8c7d4;background:#fff;color:var(--navy);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d9822b;outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.browser{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(16,42,67,.07);overflow:hidden}
+.chrome{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#e9eef3;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:5px}.dots i{width:11px;height:11px;border-radius:50%;background:#c3ced8;display:block}
+.tab{font-size:.82rem;background:#fff;padding:3px 10px;border-radius:8px 8px 0 0;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addr{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);align-items:center}
+.addr output{flex:1;font:14px ui-monospace,Menlo,Consolas,monospace;background:#f0f4f8;border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.addr button{font:inherit;font-size:.85rem;padding:5px 10px;border-radius:8px;border:1px solid #b8c7d4;background:#fff;cursor:pointer}
+.stage{background:#dfe6ec;padding:14px;display:flex;justify-content:center}
+iframe{border:0;background:#fff;width:100%;height:520px;display:block;border-radius:6px}
+.stage.phone iframe{width:390px;max-width:100%;height:640px;border-radius:22px;box-shadow:0 0 0 8px #102a43}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(16,42,67,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#eef2f6;color:var(--navy)}
+.tag.bug{background:#fdecea;color:var(--red)}.tag.ok{background:#e3f4f1;color:var(--green)}
+table.reg{width:100%;border-collapse:collapse;font-size:.88rem}
+.reg th,.reg td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:left;vertical-align:top}
+.reg th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.reg select{font:inherit;font-size:.85rem;padding:3px;border-radius:6px;border:1px solid #a9bfce;max-width:100%}
+.reg input{font:inherit;font-size:.85rem;width:100%;padding:3px 6px;border-radius:6px;border:1px solid #a9bfce}
+.reg tr.ko td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.reg tr.pass td:first-child{box-shadow:inset 4px 0 0 var(--teal)}
+.sum{margin:10px 0 4px;font-weight:700;color:var(--navy)}
+.toast{min-height:1.4em;font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+#defects{margin-top:22px}
+.def{border:1px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.def.fixed{border-left-color:var(--teal)}
+.def h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
+.def p{margin:6px 0}
+pre{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f0f4f8;border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{margin-top:18px;font-size:.88rem;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.wrap{padding:16px}.reg td,.reg th{padding:6px 3px}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>Il sito del progetto «Acqua e territorio»</h1>
+ <p class="sub">Dimostrazione per la Lezione 4 del corso «Vibe Coding per docenti». Un sito statico di tre pagine in due versioni. Esegui le prove del registro come farebbe un visitatore, poi confronta i risultati.</p>
+
+ <div class="bar">
+  <div class="grp"><span id="lv">Versione del sito</span><div class="seg" role="group" aria-labelledby="lv">
+   <button type="button" data-v="A" aria-pressed="true">Versione A · prima generazione</button>
+   <button type="button" data-v="B" aria-pressed="false">Versione B · dopo le correzioni</button></div></div>
+  <div class="grp"><span id="lh">Dove apri il sito</span><div class="seg" role="group" aria-labelledby="lh">
+   <button type="button" data-h="local" aria-pressed="true">Sul mio computer (Windows)</button>
+   <button type="button" data-h="online" aria-pressed="false">Pubblicato online</button></div></div>
+  <div class="grp"><span id="ls">Schermo</span><div class="seg" role="group" aria-labelledby="ls">
+   <button type="button" data-s="pc" aria-pressed="true">Computer</button>
+   <button type="button" data-s="phone" aria-pressed="false">Telefono 390 px</button></div></div>
+ </div>
+
+ <div class="layout">
+  <div>
+   <div class="browser">
+    <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="tab" id="tabTitle" title="Titolo della scheda"></div></div>
+    <div class="addr"><button type="button" id="home" aria-label="Riapri la pagina iniziale">⌂ index.html</button><output id="url" aria-live="polite" aria-label="Indirizzo della pagina"></output></div>
+    <div class="stage" id="stage"><iframe id="site" title="Il sito di prova: clicca dentro e usa il mouse oppure Tab e Invio"></iframe></div>
+   </div>
+   <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="panel">
+   <h2>Registro dei test</h2>
+   <p style="margin:0 0 8px;font-size:.92rem">Per ogni prova annota che cosa osservi e l’esito. Il registro vale per la versione e il luogo selezionati in alto: <span class="tag" id="ctx"></span></p>
+   <table class="reg">
+    <thead><tr><th scope="col">Prova</th><th scope="col">Atteso</th><th scope="col">Esito</th></tr></thead>
+    <tbody id="regBody"></tbody>
+   </table>
+   <p class="sum" id="sum" aria-live="polite"></p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="btn" id="dl">Scarica il registro (TXT)</button>
+    <button type="button" class="btn" id="clear">Azzera questo registro</button>
+    <button type="button" class="btn gold" id="reveal" aria-expanded="false" aria-controls="defects">Mostra i difetti della versione A</button>
+   </div>
+  </div>
+ </div>
+
+ <section id="defects" hidden aria-labelledby="dh">
+  <h2 id="dh">I quattro difetti della versione A e la loro correzione</h2>
+  <p>Sul computer del docente la versione A sembra funzionare: superano le prove 1, 2 e 4. I difetti emergono solo cambiando <strong>luogo</strong>, <strong>strumento</strong> o <strong>schermo</strong>, oppure leggendo con attenzione che cosa promette la pagina. Ogni scheda riporta la descrizione riproducibile da dare all’IA (passo 4) e la modifica minima.</p>
+  <div id="defList"></div>
+ </section>
+
+ <p class="note"><strong>Come usarlo in aula.</strong> Apri la versione A, chiedi alla classe di eseguire le prove 1, 2 e 4 sul computer: «funziona». Poi passa a «Pubblicato online», alla tastiera e al telefono. Contenuti segnaposto e fittizi, nessun dato personale. Un sito statico non invia messaggi: in questa pagina nessun dato esce dal browser. © 2026 Prof. Antonio Adinolfi · CC BY-NC-SA 4.0</p>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const S={v:'A',h:'local',s:'pc',file:'index.html',sent:false};
+const FILES=['index.html','attivita.html','risorse.html'];
+const TITLES={A:{'index.html':'Acqua e territorio','attivita.html':'Acqua e territorio','risorse.html':'Acqua e territorio'},
+ B:{'index.html':'Presentazione · Acqua e territorio','attivita.html':'Attività · Acqua e territorio','risorse.html':'Risorse · Acqua e territorio'}};
+
+function css(v){
+ return `body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2a36;background:#fbfcfd}
+ header{background:#0e5e6f;color:#fff;padding:14px 18px}header p{margin:0;font-size:.85rem;opacity:.9}
+ header h1{margin:2px 0 0;font-size:1.35rem}
+ nav{display:flex;flex-wrap:wrap;gap:4px;background:#e4f1f3;padding:6px 12px}
+ nav a,nav .voce{display:inline-block;padding:8px 12px;border-radius:8px;color:#0e5e6f;font-weight:700;text-decoration:none;cursor:pointer}
+ nav .cur{background:#0e5e6f;color:#fff}
+ main{padding:16px 18px}h2{font-size:1.1rem;margin:16px 0 6px;color:#0e5e6f}
+ table{border-collapse:collapse;margin:8px 0}th,td{border:1px solid #c8d6dc;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef6f7}
+ textarea{font:inherit;width:100%;max-width:420px;display:block;margin:6px 0}
+ .ok{color:#0b6b3a;font-weight:700}.box{background:#eef6f7;border-radius:10px;padding:10px 12px}
+ footer{font-size:.8rem;color:#5c6b77;padding:12px 18px;border-top:1px solid #dde6ea}`+
+ (v==='A'?`a:focus,.voce:focus,button:focus{outline:none}table.att{width:560px}`
+         :`a:focus-visible,button:focus-visible{outline:3px solid #d9822b;outline-offset:2px}
+           table.att{width:100%}@media(max-width:600px){table.att,table.att tbody,table.att tr,table.att td{display:block;width:100%}
+           table.att thead{position:absolute;left:-9999px}table.att tr{margin:0 0 10px;border:1px solid #c8d6dc;border-radius:8px}
+           table.att td{border:0;border-bottom:1px solid #e3ebee}table.att td::before{content:attr(data-h);display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;color:#5c6b77}}`);
+}
+function menu(v,file){
+ const cur=f=>f===file;
+ if(v==='A'){
+  return `<nav><a href="index.html"${cur('index.html')?' class="cur"':''}>Presentazione</a>`+
+   `<span class="voce${cur('attivita.html')?' cur':''}" onclick="nav('attivita.html')">Attività</span>`+
+   `<a href="Risorse.html"${cur('risorse.html')?' class="cur"':''}>Risorse</a></nav>`;
+ }
+ const it=(f,t)=>`<a href="${f}"${cur(f)?' class="cur" aria-current="page"':''}>${t}</a>`;
+ return `<nav aria-label="Menu del sito">${it('index.html','Presentazione')}${it('attivita.html','Attività')}${it('risorse.html','Risorse')}</nav>`;
+}
+function body(v,file){
+ if(file==='index.html') return `<h2>Il progetto</h2><p>Un percorso di quattro settimane sul ciclo dell’acqua e sul fiume del nostro territorio. Contenuti segnaposto da sostituire con i materiali del docente.</p>
+  <h2>Obiettivi</h2><ul><li>Descrivere il ciclo dell’acqua con un disegno commentato.</li><li>Confrontare due fonti sullo stato del fiume.</li><li>Presentare una proposta alla classe.</li></ul>
+  <h2>Come usare il sito</h2><p>Nella pagina <strong>Attività</strong> trovi le consegne settimanali; in <strong>Risorse</strong> le schede da consultare.</p>`;
+ if(file==='attivita.html'){
+  const rows=[['1','Il ciclo dell’acqua','Disegno commentato in coppia','Scheda 1'],['2','Il fiume sulla carta','Lettura di una carta tematica','Scheda 2'],['3','Due fonti a confronto','Tabella di confronto','Schede 3 e 4'],['4','La nostra proposta','Presentazione di 3 minuti','Modello di scaletta']];
+  const H=['Settimana','Attività','Che cosa consegni','Materiali'];
+  let t=`<table class="att"><thead><tr>${H.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>`+
+   rows.map(r=>`<tr>${r.map((c,i)=>`<td data-h="${H[i]}">${c}</td>`).join('')}</tr>`).join('')+`</tbody></table>`;
+  let q;
+  if(v==='A') q=`<h2>Hai una domanda? Scrivi al docente</h2><form id="qf"><label for="qt">La tua domanda</label><textarea id="qt" rows="3"></textarea><button type="submit">Invia</button></form><p id="qok" class="ok" role="status"></p>`;
+  else q=`<h2>Hai una domanda?</h2><p class="box">Questo sito non raccoglie messaggi. Fai la domanda in classe oppure usa il canale indicato dal docente, per esempio lo stream del corso sulla piattaforma della scuola.</p>`;
+  return `<h2>Le attività del percorso</h2>${t}${q}`;
+ }
+ return `<h2>Risorse da consultare</h2><ul><li>Scheda 1 · Il ciclo dell’acqua (segnaposto)</li><li>Scheda 2 · Carta tematica del bacino (segnaposto)</li><li>Schede 3 e 4 · Due articoli sullo stato del fiume (segnaposto, citare la fonte)</li><li>Modello di scaletta per la presentazione (segnaposto)</li></ul><p>Torna alle <a href="attivita.html">attività</a> per la consegna della settimana.</p>`;
+}
+function doc(v,file){
+ const inner = file==='404'
+  ? (S.h==='online'?`<main style="font-family:system-ui;padding:30px"><h1 style="font-size:2rem;margin:0">404</h1><p><strong>File not found</strong></p><p>The site configured at this address does not contain the requested file.</p></main>`
+                   :`<main style="font-family:system-ui;padding:30px;color:#444"><h1 style="font-size:1.3rem">Impossibile trovare il file</h1><p>Il file potrebbe essere stato spostato, rinominato o eliminato.</p></main>`)
+  : `<header><p>Progetto della classe · a.s. 2026/27</p><h1>Acqua e territorio</h1></header>${menu(v,file)}<main>${body(v,file)}</main><footer>Sito didattico dimostrativo · contenuti segnaposto</footer>`;
+ return `<!doctype html><html lang="${file==='404'&&S.h==='online'?'en':'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t</title><style>${css(v)}</style></head><body>${inner}</body></html>`;
+}
+
+const frame=$('site');
+function resolve(href){
+ if(FILES.includes(href)) return href;
+ const low=href.toLowerCase();
+ if(S.h==='local' && FILES.includes(low)) return low; // NTFS non distingue maiuscole e minuscole
+ return '404';
+}
+function urlFor(f,href){
+ const name=f==='404'?href:f;
+ return S.h==='local'?'file:///C:/Users/Docente/Desktop/sito-progetto/'+(f==='404'?href:(href||f)):'https://progetto.example.org/acqua/'+name;
+}
+function load(f,href){
+ S.file=f;
+ frame.srcdoc=doc(S.v,f);
+ $('url').value=urlFor(f,href);
+ $('tabTitle').textContent=f==='404'?(S.h==='online'?'404 File not found':'Errore'):TITLES[S.v][f];
+}
+window.VNav=(href)=>{const f=resolve(href);load(f,href);toast(f==='404'?'La pagina richiesta non è stata trovata: annota pagina di partenza, voce cliccata e indirizzo.':'')};
+frame.addEventListener('load',()=>{
+ const d=frame.contentDocument;if(!d)return;
+ d.title=$('tabTitle').textContent;
+ frame.contentWindow.nav=h=>window.VNav(h);
+ d.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;e.preventDefault();window.VNav(a.getAttribute('href'))});
+ const f=d.getElementById('qf');
+ if(f) f.addEventListener('submit',e=>{e.preventDefault();d.getElementById('qok').textContent='Messaggio inviato! Il docente ti risponderà presto.';toast('La pagina mostra una conferma. Chiediti dove è andato il messaggio.')});
+});
+function toast(t){$('toast').textContent=t}
+
+const TESTS=[
+ ['Da index.html clic su «Attività» (mouse)','Si apre attivita.html'],
+ ['Da index.html clic su «Risorse»','Si apre risorse.html'],
+ ['Ripeti la prova 2 con «Pubblicato online»','Si apre risorse.html anche online'],
+ ['Da ogni pagina clic su «Presentazione»','Si torna a index.html senza tasto Indietro'],
+ ['Solo tastiera: clic nel sito, poi Tab e Invio sulle voci','Ogni voce riceve un focus visibile e si apre con Invio'],
+ ['Telefono 390 px, pagina Attività','Nessuno scorrimento orizzontale per leggere la tabella'],
+ ['Pagina Attività: sezione domande','La pagina non promette un invio che non avviene'],
+];
+const key=()=>'vibeL4reg:'+S.v+':'+S.h;
+let REG={};
+function readReg(){try{REG=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){REG={}}}
+function saveReg(){try{localStorage.setItem(key(),JSON.stringify(REG))}catch(e){}}
+function renderReg(){
+ readReg();
+ $('ctx').textContent='Versione '+S.v+' · '+(S.h==='local'?'sul computer':'online');
+ $('regBody').innerHTML=TESTS.map((t,i)=>{const r=REG[i]||{};return `<tr class="${r.e==='ko'?'ko':r.e==='ok'?'pass':''}"><td><strong>${i+1}.</strong> ${t[0]}<br><label class="sr" for="o${i}" style="font-size:.75rem;color:#4f6275">Osservato</label><input id="o${i}" data-i="${i}" value="${(r.o||'').replace(/"/g,'&quot;')}" placeholder="che cosa vedi"></td><td>${t[1]}</td><td><label for="e${i}" style="position:absolute;left:-9999px">Esito della prova ${i+1}</label><select id="e${i}" data-i="${i}"><option value="">da fare</option><option value="ok"${r.e==='ok'?' selected':''}>superata</option><option value="ko"${r.e==='ko'?' selected':''}>non superata</option></select></td></tr>`}).join('');
+ sum();
+}
+function sum(){const v=Object.values(REG);const ok=v.filter(r=>r.e==='ok').length,ko=v.filter(r=>r.e==='ko').length;$('sum').textContent=`Prove registrate: ${ok+ko} di ${TESTS.length} · superate ${ok} · non superate ${ko}`}
+$('regBody').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;REG[i]=REG[i]||{};if(e.target.tagName==='SELECT'){REG[i].e=e.target.value;e.target.closest('tr').className=e.target.value==='ko'?'ko':e.target.value==='ok'?'pass':''}else REG[i].o=e.target.value;saveReg();sum()});
+$('regBody').addEventListener('input',e=>{if(e.target.tagName==='INPUT'){const i=e.target.dataset.i;REG[i]=REG[i]||{};REG[i].o=e.target.value;saveReg()}});
+$('clear').onclick=()=>{REG={};saveReg();renderReg()};
+$('dl').onclick=()=>{
+ const lines=['Registro dei test · sito «Acqua e territorio»','Versione '+S.v+' · '+(S.h==='local'?'aperto sul computer':'pubblicato online'),'Data: '+new Date().toLocaleDateString('it-IT'),''];
+ TESTS.forEach((t,i)=>{const r=REG[i]||{};lines.push(`${i+1}. ${t[0]}`,`   Atteso: ${t[1]}`,`   Osservato: ${r.o||'—'}`,`   Esito: ${r.e==='ok'?'superata':r.e==='ko'?'non superata':'da fare'}`,'')});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));a.download='registro-test-versione-'+S.v+'.txt';a.click();URL.revokeObjectURL(a.href);
+};
+
+const DEF=[
+ {t:'1 · Il collegamento «Risorse» funziona sul computer e non online',test:'Prova 3',
+  rep:'Nel menu di tutte le pagine, cliccando «Risorse» sul sito pubblicato ottengo 404 File not found, mentre mi aspetto risorse.html. Sul mio computer Windows invece si apre.',
+  cause:'Il collegamento scrive Risorse.html, il file si chiama risorse.html. Windows non distingue maiuscole e minuscole nei nomi dei file; il server dell’hosting sì.',
+  a:'<a href="Risorse.html">Risorse</a>',b:'<a href="risorse.html">Risorse</a>'},
+ {t:'2 · La voce «Attività» non si usa da tastiera',test:'Prova 5',
+  rep:'Usando solo Tab dalla pagina iniziale, il focus salta da «Presentazione» a «Risorse»: «Attività» non si raggiunge, mentre mi aspetto di poterla aprire con Invio. Inoltre non vedo quale voce ha il focus.',
+  cause:'La voce è uno <span> con onclick: risponde al mouse ma non entra nell’ordine di tabulazione. Il foglio di stile toglie il contorno del focus a tutti i collegamenti.',
+  a:'<span class="voce" onclick="nav(\'attivita.html\')">Attività</span>\na:focus{outline:none}',b:'<a href="attivita.html">Attività</a>\na:focus-visible{outline:3px solid #d9822b}'},
+ {t:'3 · La tabella delle attività esce dallo schermo del telefono',test:'Prova 6',
+  rep:'Nella pagina attivita.html, su uno schermo di 390 pixel, per leggere le colonne «Che cosa consegni» e «Materiali» devo scorrere in orizzontale, mentre mi aspetto di leggere tutto scorrendo solo in verticale.',
+  cause:'La tabella ha una larghezza fissa di 560 pixel: sul computer ci sta, sul telefono no.',
+  a:'table.att{width:560px}',b:'table.att{width:100%}\n@media(max-width:600px){ /* ogni riga diventa una scheda */ }'},
+ {t:'4 · Il modulo promette un invio che non esiste',test:'Prova 7',
+  rep:'Nella pagina attivita.html, scrivendo una domanda e premendo Invia compare «Messaggio inviato! Il docente ti risponderà presto», ma il sito è statico e nessun servizio riceve il messaggio. Mi aspetto che la pagina non prometta un invio.',
+  cause:'L’IA ha aggiunto un modulo che si limita a mostrare un testo di conferma. Uno studente aspetterebbe una risposta che non arriverà.',
+  a:'<form>…<button>Invia</button></form>\n→ «Messaggio inviato!»',b:'«Questo sito non raccoglie messaggi. Fai la domanda in classe o usa il canale indicato dal docente.»'},
+];
+function renderDef(){
+ $('defList').innerHTML=DEF.map(d=>`<article class="def${S.v==='B'?' fixed':''}"><h3>${d.t} <span class="tag ${S.v==='B'?'ok':'bug'}">${S.v==='B'?'corretto nella versione B':'presente nella versione A'}</span> <span class="tag">${d.test}</span></h3>
+  <p><strong>Descrizione riproducibile da dare all’IA:</strong> ${d.rep} Individua la causa e proponi la modifica minima, senza riscrivere il sito e senza cambiare i nomi dei file.</p>
+  <p><strong>Causa.</strong> ${d.cause}</p><div class="cols"><div><span class="tag bug">Versione A</span><pre>${d.a.replace(/</g,'&lt;')}</pre></div><div><span class="tag ok">Versione B</span><pre>${d.b.replace(/</g,'&lt;')}</pre></div></div></article>`).join('')+
+  `<p><strong>Dopo ogni correzione</strong> ripeti tutte e sette le prove, comprese quelle che già passavano: il menu è copiato in tre pagine e una modifica può rompere ciò che funzionava (test di regressione).</p>`;
+}
+$('reveal').onclick=()=>{const sec=$('defects');const open=sec.hidden;sec.hidden=!open;$('reveal').setAttribute('aria-expanded',String(open));$('reveal').textContent=open?'Nascondi i difetti':'Mostra i difetti della versione A';if(open){renderDef();sec.scrollIntoView({behavior:'smooth'})}};
+
+function press(attr,val){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===val)))}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;press('v',S.v);load(S.file==='404'?'index.html':S.file);renderReg();if(!$('defects').hidden)renderDef();toast('')});
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{S.h=b.dataset.h;press('h',S.h);load('index.html');renderReg();toast(S.h==='online'?'Ora il sito è servito da un hosting per file statici.':'')});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.s=b.dataset.s;press('s',S.s);$('stage').classList.toggle('phone',S.s==='phone')});
+$('home').onclick=()=>{load('index.html');toast('')};
+load('index.html');renderReg();
+})();
+</script>
+</body>
+</html>
