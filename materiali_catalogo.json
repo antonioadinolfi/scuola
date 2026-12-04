@@ -166,6 +166,17 @@
   },
   {
     "classe": "Terza",
+    "titolo": "Infografica: list comprehension in Python",
+    "descrizione": "Dal ciclo for con append() alla list comprehension, con filtro, espressione condizionale e mini-esercizio.",
+    "tipo": "infografica",
+    "file_path": "materiali/infografica/Infografica_List_Comprehension_Python.pdf",
+    "target_page": "",
+    "ordine": 2,
+    "attivo": true,
+    "categoria": "Infografiche"
+  },
+  {
+    "classe": "Terza",
     "titolo": "Le strutture dati complesse",
     "descrizione": "Liste, Tuple, Set e Dizionari",
     "tipo": "slide",
