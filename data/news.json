@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-04T08:54:25+00:00",
+  "updatedAt": "2026-12-04T18:50:22+00:00",
   "feeds": [
     {
       "source": "Liceo Cortese",
       "items": [
+        {
+          "title": "Gli Itinerari Letterari della 2Fcg: libri da leggere, mondi da esplorare",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/04/gli-itinerari-letterari-della-2fcg-libri-da-leggere-mondi-da-esplorare/",
+          "pubDate": "Fri, 04 Dec 2026 18:17:54 +0000",
+          "description": "Ci sono viaggi che si fanno con l&#8217;aereo e viaggi che si fanno con la fantasia. Per questi ultimi basta un libro! È da questa suggestione che nasce il prog…"
+        },
         {
           "title": "Questo non è amore – Incontro formativo sul tema del contrasto alla violenza di genere a cura della Polizia di Stato",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/02/questo-non-e-amore-incontro-formativo-sul-tema-del-contrasto-alla-violenza-di-genere-a-cura-della-polizia-di-stato/",
@@ -33,12 +39,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/11/30/oltre-il-25-novembre-parole-che-restano-sguardi-che-cambiano-%e2%9c%a8/",
           "pubDate": "Mon, 30 Nov 2026 19:54:51 +0000",
           "description": "Il 25 novembre è la Giornata internazionale per l&#8217;eliminazione della violenza contro le donne, ma il Dipartimento di Lettere del Liceo Scientifico &#8220;…"
-        },
-        {
-          "title": "Traguardi che aprono orizzonti: certificazioni B1 e B2 in Aula Magna 🎓🌍",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/11/30/traguardi-che-aprono-orizzonti-certificazioni-b1-e-b2-in-aula-magna-%f0%9f%8e%93%f0%9f%8c%8d/",
-          "pubDate": "Mon, 30 Nov 2026 11:45:07 +0000",
-          "description": "Al Liceo Scientifico &#8220;Nino Cortese&#8221; la consegna delle certificazioni linguistiche di inglese B1 e B2 non è solo il momento in cui si raccoglie il fr…"
         }
       ]
     },
@@ -46,40 +46,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Professore troppo duro con tuo figlio? Galiano indica la differenza tra severità e umiliazione e i 3 passi che un genitore può fare",
-          "link": "https://www.orizzontescuola.it/professore-troppo-duro-con-tuo-figlio-galiano-indica-la-differenza-tra-severita-e-umiliazione-e-i-3-passi-che-un-genitore-puo-fare/",
-          "pubDate": "Fri, 04 Dec 2026 08:52:07 +0000",
-          "description": "Un professore severo e uno che umilia, visti da fuori, possono confondersi. Enrico Galiano affronta la questione nella terza puntata di Calma e gesso, il podcas…"
+          "title": "Studenti in ritardo lasciati fuori dai cancelli della scuola, CNDDU: garantire accoglienza e vigilanza. Chiesta una circolare al Ministero",
+          "link": "https://www.orizzontescuola.it/studenti-in-ritardo-lasciati-fuori-dai-cancelli-della-scuola-cnddu-garantire-accoglienza-e-vigilanza-chiesta-una-circolare-al-ministero/",
+          "pubDate": "Fri, 04 Dec 2026 18:21:11 +0000",
+          "description": "Gli studenti che arrivano in ritardo a scuola non dovrebbero essere lasciati sulla strada in attesa dell’autorizzazione all’ingresso, soprattutto se minorenni.…"
         },
         {
-          "title": "PEI entro giugno, piano definitivo prima dell’estate per chi resta nella stessa scuola e dialogo tra docenti nei cambi di grado. È nel Decreto Scuola",
-          "link": "https://www.orizzontescuola.it/pei-entro-giugno-piano-definitivo-prima-dellestate-per-chi-resta-nella-stessa-scuola-e-dialogo-tra-docenti-nei-cambi-di-grado-e-nel-decreto-scuola/",
-          "pubDate": "Fri, 04 Dec 2026 08:39:11 +0000",
-          "description": "Piani educativi individualizzati definiti già prima dell'estate per chi resta nella stessa scuola, e insegnanti che si parlano quando un alunno con disabilità c…"
+          "title": "Libri di testo digitali a metà prezzo, le famiglie potranno sceglierli anche se i docenti adottano il cartaceo? ANP: “Servono contenuti identici”",
+          "link": "https://www.orizzontescuola.it/libri-di-testo-digitali-a-meta-prezzo-le-famiglie-potranno-sceglierli-anche-se-i-docenti-adottano-il-cartaceo-anp-servono-contenuti-identici/",
+          "pubDate": "Fri, 04 Dec 2026 17:35:41 +0000",
+          "description": "La riduzione del costo dei libri di testo digitali introdotta dal decreto Scuola pone alcuni interrogativi sulle modalità di adozione e sulla libertà di scelta…"
         },
         {
-          "title": "Percorsi abilitanti docenti 60 CFU, accesso anche prima della laurea magistrale. Cannas: “Una scelta che sempre più studenti stanno prendendo in considerazione”",
-          "link": "https://www.orizzontescuola.it/ai-percorsi-abilitanti-da-60-cfu-possono-accedere-anche-gli-studenti-iscritti-a-un-corso-di-laurea-magistrale-a-ricordarlo-e-stata-sonia-cannas-docente-ed-esperta-di-normativa-scolastica-duran/",
-          "pubDate": "Fri, 04 Dec 2026 08:30:30 +0000",
-          "description": "Ai percorsi abilitanti da 60 CFU possono accedere anche gli studenti iscritti a un corso di laurea magistrale. A ricordarlo è stata Sonia Cannas, docente ed esp…"
+          "title": "Dicembre, iniziano gli scrutini di fine trimestre. Non una semplice assegnazione di voti, il numero “congruo” delle verifiche, il recupero [GUIDA]",
+          "link": "https://www.orizzontescuola.it/dicembre-iniziano-gli-scrutini-di-fine-trimestre-non-una-semplice-assegnazione-di-voti-il-numero-congruo-delle-verifiche-il-recupero-guida/",
+          "pubDate": "Fri, 04 Dec 2026 17:22:10 +0000",
+          "description": "Tra fine dicembre e i mesi di gennaio e febbraio la stragrande maggioranza delle scuole sarà alle prese, come di consueto, con le operazioni di scrutinio di fin…"
         },
         {
-          "title": "Docente parte per Erasmus: chi lo sostituisce in classe? Non è previsto l’arrivo di un insegnante straniero",
-          "link": "https://www.orizzontescuola.it/docente-parte-per-erasmus-chi-lo-sostituisce-in-classe-non-e-previsto-larrivo-di-un-insegnante-straniero/",
-          "pubDate": "Fri, 04 Dec 2026 08:00:54 +0000",
-          "description": "Quando un docente partecipa a un progetto Erasmus+ durante l'anno scolastico, chi si occupa delle sue classi? La scuola può contare su un insegnante proveniente…"
+          "title": "Intelligenza artificiale a scuola, tutelare i dati degli studenti e promuovere un uso consapevole: la risoluzione della Global Privacy Assembly",
+          "link": "https://www.orizzontescuola.it/intelligenza-artificiale-a-scuola-tutelare-i-dati-degli-studenti-e-promuovere-un-uso-consapevole-la-risoluzione-della-global-privacy-assembly/",
+          "pubDate": "Fri, 04 Dec 2026 17:22:06 +0000",
+          "description": "La protezione dei dati personali degli studenti e l’utilizzo responsabile dell’intelligenza artificiale nell’istruzione sono tra i temi al centro delle quattro…"
         },
         {
-          "title": "Completamento orario: il supplente ha diritto a completare la cattedra? Le regole spiegate da Semeraro",
-          "link": "https://www.orizzontescuola.it/completamento-orario-il-supplente-ha-diritto-a-completare-la-cattedra-le-regole-spiegate-da-semeraro/",
-          "pubDate": "Fri, 04 Dec 2026 07:45:17 +0000",
-          "description": "Un docente che ottiene una supplenza su spezzone può completare il proprio orario con un secondo incarico? L'articolo Completamento orario: il supplente ha diri…"
+          "title": "Ponte dell’Immacolata, fino a cinque giorni senza lezioni. In molte regioni si torna in classe il 9 dicembre. Il calendario scolastico",
+          "link": "https://www.orizzontescuola.it/ponte-dellimmacolata-fino-a-cinque-giorni-senza-lezioni-in-molte-regioni-si-torna-in-classe-il-9-dicembre-il-calendario-scolastico/",
+          "pubDate": "Fri, 04 Dec 2026 16:58:51 +0000",
+          "description": "Per molti studenti il ponte dell’Immacolata inizia già oggi, venerdì 4 dicembre. A contribuire alla pausa più lunga dalle attività didattiche ci sono: lo sciope…"
         },
         {
-          "title": "Sciopero venerdì 4 dicembre, venerdì nero per i trasporti: a rischio treni, voli, bus e metropolitane",
-          "link": "https://www.orizzontescuola.it/sciopero-venerdi-4-dicembre-venerdi-nero-per-i-trasporti-a-rischio-treni-voli-bus-e-metropolitane/",
-          "pubDate": "Fri, 04 Dec 2026 07:31:55 +0000",
-          "description": "È scattato in tutta Italia lo sciopero generale nazionale di 24 ore proclamato dai sindacati di base per oggi, venerdì 4 dicembre. La mobilitazione, indetta da…"
+          "title": "Intelligenza artificiale a scuola, stanziati 300 milioni tra formazione e prevenzione. Frassinetti: “Deve essere un supporto e mai un sostituto del docente”",
+          "link": "https://www.orizzontescuola.it/intelligenza-artificiale-a-scuola-stanziati-300-milioni-tra-formazione-e-prevenzione-frassinetti-deve-essere-un-supporto-e-mai-un-sostituto-del-docente/",
+          "pubDate": "Fri, 04 Dec 2026 16:57:58 +0000",
+          "description": "200 milioni di euro per formare i docenti e altri 100 per l'uso didattico dell'intelligenza artificiale e per prevenire i rischi legati a manipolazione e disinf…"
         }
       ]
     },
@@ -87,40 +87,40 @@
       "source": "Il Sole 24 Ore",
       "items": [
         {
-          "title": "Borse Ue deboli col nuovo scivolone del tech, attesa su lavoro Usa",
+          "title": "Borse, nuova tempesta sull’AI frena il tech. Bitcoin affonda sotto i 50.000 dollari",
           "link": "https://www.ilsole24ore.com/art/borsa-ultime-notizie-indici-venerdi-4-dicembre-2026-AJtEtpbC",
           "pubDate": "Fri, 4 Dec 2026 06:16:00 GMT",
-          "description": "Brusca chiusura in ribasso per Tokyo, sui timori per i ricavi interni di OpenAI e dopo l'audizione pubblica del Ceo di Nvidia, Jensen Huang. Petrolio in discesa…"
+          "description": "In forte calo il Nasdaq, schiacciato da Nvidia che secondo rumor potrebbe rimandare la pubblicazione dei risultati trimestrali. I listini europei limitano le pe…"
         },
         {
-          "title": "La Cina mette regole su robot umanoidi, no a dipendenza emotiva e consenso per i contatti",
-          "link": "https://www.ilsole24ore.com/art/la-cina-mette-regole-robot-umanoidi-no-dipendenza-emotiva-e-consenso-i-contatti-AJs57qbC",
-          "pubDate": "Fri, 4 Dec 2026 06:36:00 GMT",
-          "description": "Secondo quanto riferito dall’agenzia di stampa Nuova Cina, i dispositivi dovranno identificarsi chiaramente come macchine durante il funzionamento, senza incora…"
+          "title": "Nvidia, cade in Borsa. Rumors: verso rinvio deposito conti trimestrali",
+          "link": "https://www.ilsole24ore.com/art/nvidia-rumors-mercato-rinvio-conti-trimestrali-AJUGLKcC",
+          "pubDate": "Fri, 4 Dec 2026 14:31:00 GMT",
+          "description": "Lo ha riferito su X il giornalista di Semafor Rohan Goswami, citando alcune fonti."
         },
         {
-          "title": "Legge di bilancio, il conto del semestre Ue italiano: pranzi di gala a 210 euro a persona e camere da 700 euro a notte",
-          "link": "https://www.ilsole24ore.com/art/legge-bilancio-conto-semestre-ue-pranzi-gala-210-euro-persona-e-camere-700-euro-notte-AJFyXGbC",
-          "pubDate": "Fri, 4 Dec 2026 06:08:00 GMT",
-          "description": "Nell’emendamento del Governo il dettaglio dei costi per il turno di presidenza italiana del Consiglio dell’Unione europea del 2028"
+          "title": "Miliardari, patrimoni record nel mondo: 19.700 miliardi di dollari. In Italia la ricchezza cresce del 33,6%",
+          "link": "https://www.ilsole24ore.com/art/miliardari-patrimoni-record-mondo-19700-miliardi-dollari-italia-ricchezza-cresce-336percento-AJbnFecC",
+          "pubDate": "Fri, 4 Dec 2026 18:36:22 GMT",
+          "description": "Il rapporto UBS 2026 censisce 3.302 miliardari, il numero più alto mai registrato. Nel nostro Paese sono 75, con fortune complessive per 263,5 miliardi di dolla…"
         },
         {
-          "title": "Il Covid corre senza più vaccini e da Londra l’influenza comincia a far paura",
-          "link": "https://www.ilsole24ore.com/art/il-covid-corre-senza-piu-vaccini-e-londra-l-influenza-comincia-far-paura-AJjldNbC",
-          "pubDate": "Thu, 3 Dec 2026 18:34:11 GMT",
-          "description": "Contagi e ricoveri stanno salendo rapidamente in Inghilterra. L’infettivologo Bassetti: dopo la pandemia nessun richiamo e ora i pazienti fragili e anziani risc…"
+          "title": "Allarme Censis: «Verso una crisi molto grave, 20% degli italiani taglia il cibo»",
+          "link": "https://www.ilsole24ore.com/art/scuola-salute-lavoro-il-72percento-italiani-diritti-sanciti-costituzione-non-sono-realmente-garantiti-AJajc7aC",
+          "pubDate": "Fri, 4 Dec 2026 10:02:00 GMT",
+          "description": "Il nodo sicurezza: per l’83% non siamo pronti a un conflitto, ma per il 70% stiamo già subendo gli attacchi di una guerra ibrida. Solo il 39% vuole il ripristin…"
         },
         {
-          "title": "Garofoli: «L’insicurezza costa 25 miliardi. Vanno riportati servizi e negozi nei quartieri»",
-          "link": "https://www.ilsole24ore.com/art/garofoli-l-insicurezza-costa-25-miliardi-vanno-riportati-servizi-e-negozi-quartieri-AJIZyNbC",
-          "pubDate": "Fri, 4 Dec 2026 05:59:00 GMT",
-          "description": "Il sottosegretario a Palazzo Chigi nel Governo Draghi e ora presidente di sezione del Consiglio di Stato: «Alle procedure urbanistiche serve una valutazione d’i…"
+          "title": "Imu 2026: forti disparità tra capoluoghi, da 3.499 euro a Roma a 391 euro a Palermo",
+          "link": "https://www.ilsole24ore.com/art/imu-costo-varia-base-citta-3499-euro-roma-391-euro-palermo-AJF9bBcC",
+          "pubDate": "Fri, 4 Dec 2026 12:35:00 GMT",
+          "description": "La rilevazione Uil: costo medio 992 euro. I divari per le diverse rendite catastali e le scelte impositive delle amministrazioni locali"
         },
         {
-          "title": "Sciopero generale oggi: trasporti, scuole e sanità a rischio. Ecco i servizi minimi garantiti",
-          "link": "https://www.ilsole24ore.com/art/sciopero-generale-4-dicembre-trasporti-scuole-e-sanita-rischio-ecco-servizi-minimi-garantiti-AJL5d6aC",
-          "pubDate": "Thu, 3 Dec 2026 19:14:00 GMT",
-          "description": "Dalle scuole alla sanità, dai trasporti, alla pubblica amministrazione, i servizi sono a rischio venerdì 4 dicembre per lo sciopero generale indetto dai sindaca…"
+          "title": "Russia, incidente nel sito nucleare di Sarov: 5 morti. Sensori europei non rilevano anomalie",
+          "link": "https://www.ilsole24ore.com/art/incidente-sito-nucleare-russo-5-morti-il-personale-AJaEUybC",
+          "pubDate": "Fri, 4 Dec 2026 08:57:00 GMT",
+          "description": "Situazione di emergenza nel centro nucleare di Sarov, in Russia, a circa 400 kilometri da Mosca. Il Centro nucleare federale russo ha pubblicato una nota sui so…"
         }
       ]
     }
