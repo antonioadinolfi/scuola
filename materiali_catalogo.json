@@ -155,6 +155,17 @@
   },
   {
     "classe": "Terza",
+    "titolo": "Infografica: liste e tuple in Python",
+    "descrizione": "Scheda A4 con esempi di mutabilità, indici, slicing e operazioni su liste e tuple.",
+    "tipo": "infografica",
+    "file_path": "materiali/infografica/Infografica_Liste_Tuple_Python.pdf",
+    "target_page": "",
+    "ordine": 1,
+    "attivo": true,
+    "categoria": "Infografiche"
+  },
+  {
+    "classe": "Terza",
     "titolo": "Le strutture dati complesse",
     "descrizione": "Liste, Tuple, Set e Dizionari",
     "tipo": "slide",
