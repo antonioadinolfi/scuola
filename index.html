@@ -3,1018 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Antonio Adinolfi, docente di Informatica presso il Liceo Scientifico Nino Cortese di Maddaloni (Caserta). Materiali didattici, progetti STEM e risorse per gli studenti.">
-<meta property="og:title" content="Prof. Antonio Adinolfi | Liceo Scientifico N. Cortese">
-<meta property="og:description" content="Risorse didattiche, materiali per le classi e bacheca news del Dipartimento di Informatica.">
+<meta name="description" content="Antonio Adinolfi, docente di Informatica presso il Liceo Scientifico Nino Cortese di Maddaloni (Caserta). Informatica, scuola e intelligenza artificiale: corsi, articoli, segnalazioni e risorse per gli studenti.">
+<meta property="og:title" content="Antonio Adinolfi · Informatica, scuola e intelligenza artificiale">
+<meta property="og:description" content="Il portale del prof. Antonio Adinolfi: corsi interattivi, articoli, pubblicazioni e notizie dalla scuola.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#26354B">
-<title>Prof. Antonio Adinolfi – Docente di Informatica | Liceo Scientifico Nino Cortese Maddaloni</title>
+<meta name="theme-color" content="#0d1b2e">
+<title>Antonio Adinolfi – Informatica, scuola e intelligenza artificiale | Liceo Scientifico Nino Cortese Maddaloni</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="design-system.css">
 <style>
-/* ── RIFINITURA LAYOUT (solo homepage) ──
-   Override locale di --container-max: la variabile condivisa in
-   design-system.css resta 1320px (usata da agenda.html, glossario.html,
-   pubblicazioni.html, invariate). Qui, scoped a questa sola pagina,
-   viene portata a 1440px per correggere i margini laterali eccessivi
-   su desktop/monitor larghi, mantenendosi comunque nel range
-   professionale 1280–1440px indicato. */
-:root { --container-max: 1440px; }
+/* ============================================================
+   HOMEPAGE v8 — «portale» personale (dicembre 2026)
+   Prima pagina di un periodico con il nome del docente come testata.
+   Colori e caratteri da design-system.css (navy/oro, DM Serif/DM Sans);
+   Source Serif 4 per i testi d'articolo.
+   Contenuti dinamici (tutti file statici, nessuna fetch esterna):
+     data/articoli.json      → «Dal Prof.» e articolo in apertura
+     data/segnalazioni.json  → «Segnalazioni del Prof.» (solo quelle commentate)
+     data/news.json          → rassegna (workflow update-news.yml)
+     data/events.json        → «Oggi a scuola» (orario settimanale)
+   ============================================================ */
+:root{color-scheme:light dark;--navy:var(--color-primary);--navy2:var(--color-primary-light);--gold:var(--color-accent);--gold2:var(--color-accent-light);
+--bg:light-dark(#f7f4ef,#0f1622);--paper:light-dark(#fff,#172233);--ink:light-dark(#171717,#ece8e1);--muted:light-dark(#5a5a5a,#a9b0bb);
+--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));--link:light-dark(#24356a,#b9c4ea);--tint:light-dark(#efe9df,#1b2637)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+.bh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.bh h2{font-size:clamp(28px,3.4vw,38px)}.bh a{font-weight:600;font-size:15px}
+.serif{font-family:'Source Serif 4',Georgia,serif}.sm{font-size:14px;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}
+.anchor{display:block;position:relative;top:-60px}
+html{scroll-padding-top:60px;scroll-behavior:smooth}:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.skip-link{position:absolute;top:-48px;left:12px;z-index:999;background:var(--gold);color:#fff;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600}
+.skip-link:focus{top:12px}
+[hidden]{display:none!important}
 
-/* Spaziatura verticale compatta nella sola homepage.
-   design-system.css resta invariato: altre pagine non impattate. */
-:root { --space-section: clamp(2rem, 4vw, 3.5rem); }
+/* testata */
+.strip{background:var(--navy);color:rgba(255,255,255,.8);font-size:14px}
+.strip .wrap{display:flex;gap:10px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:44px}
+.strip a{color:#fff;text-decoration:none}.strip .cta{background:var(--gold);color:#fff;padding:8px 14px;border-radius:5px;font-weight:600}
+.strip .cta:hover{background:var(--gold2);color:var(--navy)}
+.mast{background:var(--paper);border-bottom:1px solid var(--line)}
+.mast .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding-top:22px;padding-bottom:18px}
+.mast img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.mast h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.5px;line-height:1}
+.mast .claim{margin:6px 0 0;font-size:clamp(15px,1.6vw,18px);color:var(--muted)}
+.mast .ed{text-align:right;font-size:14px;color:var(--muted);line-height:1.4}.mast .ed b{display:block;color:var(--ink);font-size:15px}
+.secnav{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:3px double var(--line)}
+.secnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.secnav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:13px 12px;border-bottom:2px solid transparent}
+.secnav a:hover{border-color:var(--gold)}
+@media(max-width:700px){.mast .wrap{grid-template-columns:auto minmax(0,1fr)}.mast .ed{grid-column:1/-1;text-align:left}.mast img{width:52px;height:52px}}
 
-/* ── RESET & ROOT ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* prima pagina */
+.front{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);padding-top:28px;padding-bottom:36px}
+.front>*{padding:0 22px;border-left:1px solid var(--line)}.front>*:first-child{padding-left:0;border-left:0}.front>*:last-child{padding-right:0}
+.lead .art{background:var(--navy);border-radius:6px;aspect-ratio:16/8;overflow:hidden;position:relative}
+.lead .art svg{position:absolute;inset:0;width:100%;height:100%}
+.kick{font-size:14px;font-weight:600;color:var(--gold);margin:14px 0 6px}
+.lead h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}.lead h2 a{color:var(--ink);text-decoration:none}.lead h2 a:hover{text-decoration:underline}
+.lead p{font-size:18px;line-height:1.6;margin:0 0 10px}
+.colh{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.4;border-bottom:1px solid var(--ink);padding-bottom:6px;margin:0 0 10px}
+.today li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.today .h{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.today .now{background:light-dark(#fff4dc,#3a2c12);border-radius:4px}
+.news li{padding:10px 0;border-bottom:1px solid var(--line)}
+.news a{color:var(--ink);text-decoration:none;font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.35;font-weight:600}.news a:hover{color:var(--link);text-decoration:underline}
+.news .sm{display:block;margin-top:3px}
+@media(max-width:980px){.front{grid-template-columns:1fr 1fr}.front>.lead{grid-column:1/-1;padding:0 0 24px;border:0}.front>*:nth-child(2){padding-left:0;border-left:0}}
+@media(max-width:620px){.front{grid-template-columns:1fr}.front>*{padding:0 0 22px!important;border:0!important}}
 
-/* Le variabili storiche di questa pagina (--navy, --gold, ecc.)
-   sono mantenute per compatibilità con tutte le regole sottostanti,
-   ma derivano dalla fonte unica design-system.css, così l'identità
-   visiva resta coerente con le altre pagine del sito. */
-:root {
-  --navy:        var(--color-primary);
-  --navy2:       var(--color-primary-light);
-  --navy3:       var(--color-secondary);
-  --gold:        var(--color-accent);
-  --gold-light:  var(--color-accent-light);
-  --gold-pale:   var(--color-accent-pale);
-  --cream:       var(--color-background);
-  --cream2:      var(--color-background-2);
-  --white:       var(--color-surface);
-  --text:        var(--color-text);
-  --text-muted:  var(--color-muted);
-  --accent:      var(--color-secondary);
-  --border:      var(--color-border);
-  --border-gold: var(--color-border-accent);
-  --serif:       var(--font-serif);
-  --sans:        var(--font-sans);
-  --mono:        var(--font-mono);
-}
+/* dal prof */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{border-top:3px solid var(--gold);padding-top:12px}
+.card .tag{font-size:13px;font-weight:600;color:var(--muted)}
+.card h3{font-size:22px;margin:6px 0 8px}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.card p{margin:0;font-size:16px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 20px}
+.chips button,.more{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.more{margin-top:22px;font-weight:600}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
 
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--sans);
-  color: var(--text);
-  background: var(--cream);
-  line-height: 1.65;
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-}
+/* segnalazioni e rassegna */
+.picks,.rass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.pick a.t{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:19px;line-height:1.3;color:var(--ink);text-decoration:none}.pick a.t:hover{text-decoration:underline}
+.pick .src{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.pick .cm{border-left:3px solid var(--gold);padding:10px 14px;background:var(--tint);font-size:16px;border-radius:0 6px 6px 0;margin:0}
+@media(max-width:900px){.picks,.rass{grid-template-columns:1fr}}
 
-/* ── UTILITY ── */
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; border-radius: 2px; }
+/* classi */
+.cls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cl{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink);display:block}
+.cl:hover{border-color:var(--gold)}.cl b{font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;display:block}
+.cl span{font-size:15px;color:var(--muted)}
+.labs{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:15px}.labs a{font-weight:600}
+@media(max-width:980px){.cls{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.cls{grid-template-columns:1fr 1fr}}
 
-.skip-link {
-  position: absolute; top: -48px; left: 12px; z-index: 999;
-  background: var(--gold); color: #fff; padding: 10px 18px;
-  border-radius: 4px; font-size: 13px; font-weight: 600;
-  transition: top .18s;
-}
-.skip-link:focus { top: 12px; }
+/* pubblicazioni */
+.pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pubs li{padding:14px 20px 14px 0;border-bottom:1px solid var(--line)}
+.pubs a{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:18px;line-height:1.3;color:var(--ink);text-decoration:none}.pubs a:hover{text-decoration:underline}
+@media(max-width:860px){.pubs{grid-template-columns:1fr}}
 
-/* ── NAV ── */
-nav {
-  background: var(--navy);
-  padding: 0 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 64px;
-  position: sticky;
-  top: 0;
-  z-index: 200;
-  border-bottom: 1px solid var(--border-gold);
-}
-.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.nav-badge {
-  width: 36px; height: 36px; background: var(--gold); border-radius: 6px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--serif); color: #fff; font-size: 17px; font-style: italic; flex-shrink: 0;
-}
-.nav-name { color: #fff; font-size: 14px; font-weight: 500; letter-spacing: 0.2px; }
-.nav-inst { color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; margin-top: 1px; }
-.nav-links { display: flex; gap: 0.2rem; align-items: center; }
-.nav-links a {
-  color: rgba(255,255,255,0.55); font-size: 12px; font-weight: 500;
-  letter-spacing: 0.6px; text-transform: uppercase; padding: 6px 14px;
-  border-radius: 4px; transition: color .18s, background .18s;
-}
-.nav-links a:hover { color: var(--gold-light); background: rgba(255,255,255,0.05); }
-.nav-links a.active { color: var(--gold-light); }
-.nav-cta { background: var(--gold); color: #fff !important; border-radius: 4px; padding: 6px 16px !important; }
-.nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+/* chi sono */
+.me{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.me img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.me p{font-size:18px;margin:0 0 12px;max-width:66ch}
+.me dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}.me dt{font-size:14px;color:var(--muted)}.me dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:700px){.me{grid-template-columns:1fr}.me img{max-width:180px}.me dl{grid-template-columns:1fr}}
 
-/* hamburger (mobile) */
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
-.hamburger span { width: 22px; height: 2px; background: rgba(255,255,255,0.7); border-radius: 2px; transition: all .2s; }
-.hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* ── HERO (asimmetrico: contenuto + sidebar identità) ── */
-.hero {
-  background: var(--navy);
-  padding: 2.4rem 3rem 2.3rem;
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 3.2rem;
-  align-items: start;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(200,150,62,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200,150,62,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-}
-.hero-eyebrow {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold);
-  margin-bottom: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 10px;
-}
-.hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); display: inline-block; }
-.hero-name {
-  font-family: var(--serif); font-weight: 400;
-  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
-  color: #fff; line-height: 1.05; margin-bottom: 0.8rem; max-width: 15ch;
-}
-.hero-name em { color: var(--gold-light); font-style: italic; }
-.hero-role { font-size: 13.5px; color: rgba(255,255,255,0.5); margin-bottom: 1.1rem; letter-spacing: 0.2px; }
-.hero-desc { font-size: 14.5px; color: rgba(255,255,255,0.72); max-width: 540px; line-height: 1.62; margin-bottom: 1.3rem; }
-.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.6rem; }
-.tag {
-  font-size: 10.5px; letter-spacing: 0.6px; padding: 6px 13px;
-  border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03);
-  color: rgba(255,255,255,0.6); border-radius: 999px; text-transform: uppercase;
-  font-weight: 500; transition: border-color .2s, color .2s, background .2s;
-}
-.tag:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(200,150,62,0.08); }
-.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn-primary {
-  background: var(--gold); color: #fff; padding: 12px 26px; border-radius: 4px;
-  font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
-  transition: background .2s, transform .15s; display: inline-block;
-}
-.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-.btn-secondary {
-  border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.68);
-  padding: 12px 26px; border-radius: 4px; font-size: 13px; font-weight: 500;
-  transition: all .2s; display: inline-block;
-}
-.btn-secondary:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
-
-/* ── HERO IDENTITY CARD (sidebar: foto + dati chiave + statistiche) ── */
-.hero-card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  backdrop-filter: blur(6px);
-}
-.hero-card-header { display: flex; justify-content: center; padding: 1.7rem 0 1.4rem; border-bottom: 1px solid var(--border-gold); }
-.avatar-circle {
-  width: 58px; height: 58px; border-radius: 50%; background: rgba(200,150,62,0.14);
-  border: 2px solid rgba(200,150,62,0.3); display: flex; align-items: center; justify-content: center;
-  font-family: var(--serif); font-size: 21px; color: var(--gold-light); font-style: italic;
-}
-.hero-card-facts { list-style: none; padding: 1.2rem 1.4rem 0.7rem; }
-.hero-card-facts div { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
-.hero-card-facts div:last-child { border-bottom: none; }
-.hero-card-facts dt {
-  font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.4px;
-  color: rgba(255,255,255,0.32); font-weight: 600; margin-bottom: 4px;
-}
-.hero-card-facts dd { font-size: 13px; color: rgba(255,255,255,0.85); font-weight: 500; line-height: 1.45; }
-.hero-card-facts dd a { color: var(--gold-light); }
-.hero-card-facts dd a:hover { text-decoration: underline; }
-.hero-card-stats {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--border-gold); background: rgba(0,0,0,0.12);
-}
-.hero-card-stats div { text-align: center; padding: 11px 4px; border-right: 1px solid rgba(255,255,255,0.06); }
-.hero-card-stats div:last-child { border-right: none; }
-.hero-card-stats strong {
-  display: block; font-family: var(--serif); font-size: 1.25rem; color: var(--gold-light); line-height: 1; margin-bottom: 4px;
-}
-.hero-card-stats span { font-size: 8.5px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.6px; }
-
-/* ── MAIN CONTAINER ── */
-.container { max-width: var(--container-max); margin: 0 auto; padding: var(--space-section) var(--container-pad); }
-
-/* ── SECTION HEADER ── */
-.hp-section { margin-bottom: 2.6rem; }
-.resource-sub {
-  border-left: 3px solid var(--border-gold); padding-left: 1.4rem; margin-top: 1.8rem;
-}
-.resource-sub-label {
-  font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold);
-  font-weight: 600; margin-bottom: 0.5rem;
-}
-.section-header { margin-bottom: 1.8rem; }
-.section-eyebrow {
-  display: flex; align-items: center; gap: 14px; margin-bottom: 0.6rem;
-}
-.section-num { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 1px; }
-.section-badge {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
-  padding: 3px 10px; border-radius: 999px;
-}
-.section-badge.restricted { background: rgba(200,150,62,0.12); color: #9a6c1e; border: 1px solid var(--border-gold); }
-.section-badge.public { background: #eaf3de; color: #4a7a2e; border: 1px solid rgba(74,122,46,0.25); }
-.section-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.1rem); color: var(--navy); line-height: 1.15; }
-.section-sub { font-size: 13.5px; color: var(--text-muted); margin-top: 0.5rem; max-width: 60ch; }
-
-/* ── TOOL GRID (strumenti didattici, stile editoriale numerato) ── */
-.tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 2.2rem; }
-.tool-grid-2up { grid-template-columns: repeat(2, 1fr); }
-.tool-card {
-  background: var(--white); padding: 1.6rem 1.6rem; display: flex; flex-direction: column;
-  transition: background var(--transition-base);
-}
-.tool-card:hover { background: var(--cream); }
-.tool-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-.tool-num { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 1px; }
-.tool-icon { font-size: 19px; }
-.tool-h { font-weight: 600; font-size: 15.5px; margin-bottom: 7px; color: var(--navy); }
-.tool-p { font-size: 13.3px; color: var(--text-muted); line-height: 1.62; flex: 1; }
-.tool-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--cream2); }
-.tool-lock { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.3px; }
-.tool-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--accent); transition: gap .15s, color .15s; }
-.tool-link:hover { gap: 8px; color: var(--navy); }
-
-/* ── PULL QUOTE ── */
-.pull-quote {
-  border-left: 3px solid var(--gold); padding: 1.3rem 1.8rem; background: var(--white);
-  border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: 3.4rem;
-  font-family: var(--serif); font-size: 1.1rem; color: var(--navy); font-style: italic;
-  line-height: 1.6; box-shadow: var(--shadow);
-}
-.pull-quote cite { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px; }
-
-/* ── ACTIVITY GRID (aree di attività) ── */
-.activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 2rem; }
-.activity-block { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); border-top: 3px solid var(--gold); padding: 1.8rem; box-shadow: var(--shadow); }
-.activity-block.alt { border-top-color: var(--navy3); }
-.activity-h { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--navy); margin-bottom: 1.1rem; }
-.activity-list { list-style: none; }
-.activity-list li { font-size: 13.5px; color: var(--text-muted); padding: 9px 0; border-bottom: 1px solid var(--cream2); display: flex; align-items: center; gap: 10px; line-height: 1.5; }
-.activity-list li:last-child { border: none; padding-bottom: 0; }
-.bullet { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-
-/* ── CALENDARIO ── */
-.calendar-block { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); padding: 1.5rem; margin-bottom: 3.4rem; }
-.calendar-h { font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--navy); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
-.calendar-preview-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 1.1rem; }
-.calendar-preview-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.calendar-preview-item:last-child { border-bottom: none; }
-.calendar-preview-date { flex-shrink: 0; width: 52px; text-align: center; }
-.calendar-preview-day { font-family: var(--serif); font-size: 20px; color: var(--gold); line-height: 1; }
-.calendar-preview-month { font-size: 9px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
-.calendar-preview-title { font-size: 13px; font-weight: 600; color: var(--text); }
-.calendar-preview-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-.calendar-preview-status { font-size: 12.5px; color: var(--text-muted); padding: 0.6rem 0 1.1rem; }
-.calendar-preview-btn { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--gold); }
-.calendar-preview-btn:hover { text-decoration: underline; }
-
-/* ── GLOSSARY TEASER (split, non più a gradiente) ── */
-.glossary-block { display: grid; grid-template-columns: 1.4fr 1fr; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 0; border: 1px solid var(--border-gold); }
-.glossary-copy { background: var(--navy); padding: 1.8rem 2rem; position: relative; }
-.glossary-copy::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent 70%); }
-.glossary-title { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; color: var(--gold-light); margin-bottom: 0.6rem; }
-.glossary-desc { font-size: 13.5px; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 42ch; margin-bottom: 1.3rem; }
-.glossary-stat { background: var(--cream2); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
-.glossary-num { font-family: var(--serif); font-size: 3.2rem; color: var(--navy); line-height: 1; display: block; }
-.glossary-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 6px; }
-
-/* ── NEWS STRIP ── */
-.news-strip { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 1rem; }
-.news-header { background: var(--cream2); padding: 0.6rem 1.1rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
-.news-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-.news-title { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); }
-.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-.news-col { padding: 0.75rem 1rem; border-right: 1px solid var(--border); }
-.news-col:last-child { border-right: none; }
-.news-col-title { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 0.5rem; opacity: 0.85; }
-.news-item { font-size: 11.5px; color: var(--text-muted); padding: 5px 0; border-bottom: 1px solid var(--cream2); line-height: 1.4; cursor: pointer; transition: color .15s; }
-.news-item:last-child { border: none; padding-bottom: 0; }
-.news-item:hover { color: var(--navy); }
-
-/* ── FOOTER ── */
-footer { background: var(--navy); border-top: 1px solid var(--border-gold); padding: 3rem 3rem 2rem; }
-.footer-grid { max-width: var(--container-max); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding-bottom: 2rem; }
-.footer-brand { display: flex; align-items: flex-start; gap: 12px; }
-.footer-badge { width: 32px; height: 32px; background: var(--gold); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); color: #fff; font-size: 15px; font-style: italic; flex-shrink: 0; }
-.footer-tagline { font-size: 12.5px; color: rgba(255,255,255,0.4); line-height: 1.6; margin-top: 6px; max-width: 30ch; }
-.footer-col-h { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: rgba(255,255,255,0.35); margin-bottom: 0.9rem; }
-.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.55); padding: 5px 0; transition: color .15s; }
-.footer-col a:hover { color: var(--gold-light); }
-.footer-bottom { max-width: var(--container-max); margin: 0 auto; padding-top: 1.6rem; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: rgba(255,255,255,0.35); }
-.footer-bottom strong { color: rgba(255,255,255,0.6); font-weight: 500; }
-
-/* ── RESPONSIVE ── */
-/* ── HERO STEM (banner introduttivo a piena larghezza, prima di #progetti) ──
-   Tecnica di "full-bleed" per uscire dai margini di .container senza
-   alterarne la struttura HTML: nessuna modifica al markup esistente. */
-.hero-stem {
-  position: relative;
-  overflow: hidden;
-  height: clamp(380px, 32vw, 620px);
-  background-image:
-    linear-gradient(to right, rgba(13,27,46,0.94) 0%, rgba(13,27,46,0.72) 32%, rgba(13,27,46,0.28) 62%, rgba(13,27,46,0.02) 82%),
-    url('immagini/hero_stem.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  display: flex;
-  align-items: center;
-}
-.hero-stem-inner { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-pad); width: 100%; }
-.hero-stem-content { max-width: 520px; }
-.hero-stem-eyebrow {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px;
-  color: var(--gold-light); font-weight: 600; margin-bottom: 0.6rem;
-}
-.hero-stem-title {
-  font-family: var(--serif); font-weight: 400; color: #fff;
-  font-size: clamp(3rem, 7vw, 5.2rem); line-height: 1.08; letter-spacing: -0.5px;
-  margin-bottom: 0.7rem;
-}
-.hero-stem-text { font-size: 14.5px; color: rgba(255,255,255,0.82); line-height: 1.6; max-width: 46ch; margin-bottom: 1.6rem; }
-.hero-stem-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-
-@media (max-width: 900px) {
-  .hero-stem { height: clamp(340px, 59vw, 488px); background-position: 62% center; }
-  .hero-stem-content { max-width: 420px; }
-  .hero-stem-title { font-size: clamp(2.4rem, 8vw, 3.4rem); }
-}
-@media (max-width: 600px) {
-  .hero-stem {
-    height: auto; min-height: 445px; padding: 2.4rem 0;
-    background-image:
-      linear-gradient(180deg, rgba(13,27,46,0.55) 0%, rgba(13,27,46,0.88) 55%, rgba(13,27,46,0.97) 100%),
-      url('immagini/hero_stem.jpg');
-    background-position: 78% center;
-    align-items: flex-end;
-  }
-  .hero-stem-content { max-width: 100%; }
-  .hero-stem-title { font-size: clamp(2.1rem, 13vw, 2.8rem); }
-  .hero-stem-text { font-size: 13.5px; }
-  .hero-stem-btns { flex-direction: column; align-items: stretch; }
-  .hero-stem-btns a { text-align: center; }
-}
-
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2.2rem; }
-  .hero-card { max-width: 380px; }
-  .nav-links { display: none; }
-  .nav-links.open {
-    display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0;
-    background: var(--navy2); padding: 0.6rem; border-bottom: 1px solid var(--border-gold);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
-  }
-  .nav-links.open a { padding: 12px 14px; }
-  .hamburger { display: flex; }
-  .tool-grid { grid-template-columns: 1fr 1fr; }
-  .activity-grid { grid-template-columns: 1fr; }
-  .news-grid { grid-template-columns: 1fr; }
-  .news-col { border-right: none; border-bottom: 1px solid var(--border); }
-  .news-col:last-child { border-bottom: none; }
-  .glossary-block { grid-template-columns: 1fr; }
-  .container { padding: 3rem 1.5rem; }
-  nav { padding: 0 1.5rem; }
-  footer { padding: 2.4rem 1.5rem 1.6rem; }
-  .footer-grid { grid-template-columns: 1fr; gap: 1.6rem; }
-}
-
-@media (max-width: 600px) {
-  .tool-grid { grid-template-columns: 1fr; }
-  .tool-grid-2up { grid-template-columns: 1fr; }
-  .hero-card-stats { grid-template-columns: repeat(2, 1fr); }
-  .hero-card-stats div:nth-child(2) { border-right: none; }
-}
-
-/* ── CONTATTI E AGENDA: intestazione unica e schede allineate ── */
-.contacts-agenda-section { margin-top: 0.4rem; }
-.contacts-calendar-layout {
-  display: grid;
-  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
-  align-items: stretch;
-  gap: clamp(1.4rem, 3vw, 2.5rem);
-}
-.contacts-calendar-layout > section { display: flex; min-width: 0; }
-.contacts-calendar-layout .activity-block,
-.contacts-calendar-layout .calendar-block {
-  width: 100%;
-  height: 100%;
-}
-.contacts-calendar-layout .calendar-block {
-  margin-bottom: 0;
-  padding: 1.8rem;
-  border-top: 3px solid var(--navy3);
-}
-.contacts-calendar-layout .calendar-h {
-  font-size: 12px;
-  margin-bottom: 1.1rem;
-}
-@media (max-width: 800px) {
-  .contacts-calendar-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.3rem;
-  }
-}
-
-/* ── RISORSE: due riquadri affiancati, distanziati e della stessa altezza ── */
-.resource-cards-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 2rem);
-  max-width: 960px;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  overflow: visible;
-  align-items: stretch;
-}
-.resource-cards-grid .tool-card {
-  min-width: 0;
-  height: 100%;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-}
-@media (max-width: 700px) {
-  .resource-cards-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.2rem;
-  }
-}
-
-
-/* ════════════════════════════════════════════════════════════
-   TEMA ACADEMIC EDITORIAL — SOLO HOMEPAGE (2026-11-08)
-   Avorio, blu ardesia e bronzo; font e identità editoriale.
-   design-system.css resta condiviso e NON viene modificato.
-   ════════════════════════════════════════════════════════════ */
-:root {
-  --color-primary:         #26354B; /* Blu ardesia */
-  --color-primary-dark:    #1C293D;
-  --color-primary-light:   #354C67;
-  --color-secondary:       #4B5F77;
-  --color-secondary-light: #687F99;
-  --color-accent:          #865B28; /* Bronzo scuro: leggibile su bianco */
-  --color-accent-light:    #E4C28E; /* Bronzo chiaro su fondi blu */
-  --color-accent-pale:     rgba(186,133,66,.12);
-  --color-background:      #F6F2E9;
-  --color-background-2:    #EDE5D8;
-  --color-surface:         #FFFFFF;
-  --color-text:            #26354B;
-  --color-muted:           #625E58;
-  --color-border:          rgba(38,53,75,.15);
-  --color-border-accent:   rgba(186,133,66,.32);
-  --shadow:                0 5px 22px rgba(38,53,75,.065);
-  --shadow-hover:          0 12px 28px rgba(38,53,75,.13);
-}
-body {
-  background: linear-gradient(180deg, #FBFAF6 0%, #F6F2E9 49%, #F1EADF 100%);
-}
-nav, footer { background: #26354B; }
-.nav-badge, .footer-badge, .nav-cta, .btn-primary {
-  background: #DAB27B;
-  color: #26354B !important;
-}
-.nav-cta:hover, .btn-primary:hover {
-  background: #ECD1A6 !important;
-  color: #26354B !important;
-}
-.nav-links a { color: rgba(255,255,255,.80); }
-.nav-links a:hover, .nav-links a.active { color: #E4C28E; }
-.hero-stem {
-  background-image:
-    linear-gradient(to right, rgba(29,42,60,.96) 0%, rgba(29,42,60,.82) 34%, rgba(29,42,60,.40) 65%, rgba(29,42,60,.06) 88%),
-    url('immagini/hero_stem.jpg');
-}
-.hero-stem-eyebrow { color: #E4C28E; }
-.hero-stem .btn-secondary:hover { border-color: #E4C28E; }
-.hero::before {
-  background-image:
-    linear-gradient(rgba(228,194,142,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(228,194,142,.06) 1px, transparent 1px);
-}
-.tag:hover { background: rgba(228,194,142,.10); }
-.avatar-circle {
-  background: rgba(228,194,142,.13);
-  border-color: rgba(228,194,142,.28);
-}
-.section-badge.restricted {
-  background: #F0E6D7;
-  color: #865B28;
-  border-color: rgba(186,133,66,.30);
-}
-.section-title { letter-spacing: -.015em; }
-.activity-block, .calendar-block, .resource-cards-grid .tool-card {
-  border-color: rgba(38,53,75,.14);
-}
-.resource-cards-grid .tool-card:hover {
-  border-color: rgba(186,133,66,.42);
-  background: #FFFCF7;
-  box-shadow: var(--shadow-hover);
-}
-.contacts-calendar-layout .calendar-block,
-.contacts-calendar-layout .activity-block {
-  border-top-color: #BA8542;
-}
-@media (max-width: 600px) {
-  .hero-stem {
-    background-image:
-      linear-gradient(180deg, rgba(29,42,60,.53) 0%, rgba(29,42,60,.88) 55%, rgba(29,42,60,.98) 100%),
-      url('immagini/hero_stem.jpg');
-  }
-}
-
+footer{background:var(--navy);color:rgba(255,255,255,.78);padding:36px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer a{color:#fff}footer img{height:34px;background:#fff;border-radius:4px;padding:3px 6px}
 </style>
 </head>
 <body>
-
 <a href="#main" class="skip-link">Vai al contenuto principale</a>
 
-<!-- ═══ NAV ═══ -->
-<nav>
-  <a href="index.html" class="nav-brand">
-    <div class="nav-badge">A</div>
-    <div>
-      <div class="nav-name">Prof. Antonio Adinolfi</div>
-      <div class="nav-inst">Liceo Scientifico N. Cortese · Maddaloni</div>
-    </div>
-  </a>
+<div class="strip"><div class="wrap"><span id="oggiData">Informatica · Liceo Scientifico «N. Cortese»</span><span style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a href="https://www.liceoscientificocortese.edu.it" target="_blank" rel="noopener">Liceo «N. Cortese»</a><a class="cta" href="login.html">Area studenti</a></span></div></div>
+<header class="mast"><div class="wrap">
+  <img src="immagini/foto_adinolfi.jpg" alt="Antonio Adinolfi" width="64" height="64">
+  <div><h1>Antonio Adinolfi</h1><p class="claim">Informatica, scuola e intelligenza artificiale, dal Liceo Scientifico «Nino Cortese» di Maddaloni</p></div>
+  <div class="ed"><b>Docente di Informatica</b>Coordinatore del Dipartimento<br>Ingegnere elettronico</div>
+</div></header>
+<nav class="secnav" aria-label="Sezioni"><div class="wrap">
+  <a href="#prima">Prima pagina</a><a href="#dalprof">Dal Prof.</a><a href="#segnalazioni" id="navSegn" hidden>Segnalazioni</a><a href="#rassegna">Rassegna scuola</a><a href="#classi">Per le classi</a><a href="#pubblicazioni">Pubblicazioni</a><a href="#chisono">Chi sono</a>
+</div></nav>
 
-  <div class="nav-links" id="navLinks">
-    <a href="#profilo">Profilo</a>
-    <a href="#didattica" class="nav-cta">Didattica</a>
-    <a href="#strumenti">Laboratori</a>
-    <a href="#progetti">Progetti</a>
-    <a href="#laboratori">Risorse</a>
-    <a href="qrcode.html">QR Code</a>
-    <a href="#contatti">Contatti</a>
-    <a href="https://www.liceoscientificocortese.edu.it" target="_blank">Sito Liceo</a>
-  </div>
-
-  <button class="hamburger" id="hamburger" aria-label="Apri il menu" aria-expanded="false" aria-controls="navLinks">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- ── HERO STEM ── -->
-<section class="hero-stem" aria-labelledby="hero-stem-heading">
-  <div class="hero-stem-inner">
-    <div class="hero-stem-content">
-      <p class="hero-stem-eyebrow">Dipartimento di Informatica</p>
-      <h1 id="hero-stem-heading" class="hero-stem-title">STEM</h1>
-      <p class="hero-stem-eyebrow" style="margin-bottom:0.9rem;">Scienza · Tecnologia · Ingegneria · Matematica</p>
-      <p class="hero-stem-text">Costruiamo oggi le competenze per il futuro di domani.</p>
-      <div class="hero-stem-btns">
-        <a href="#progetti" class="btn-primary">Scopri i nostri progetti</a>
-        <a href="#attivita-stem" class="btn-secondary">Esplora le attività</a>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ═══ MAIN ═══ -->
 <main id="main">
-<div class="container">
+<section class="wrap front" id="prima" aria-label="Prima pagina">
+  <article class="lead" id="lead">
+    <div class="art"><svg id="netart" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <p class="kick">In evidenza · Dal Prof.</p>
+    <h2><a id="leadLink" href="corso-intelligenza-artificiale/">Online il corso interattivo di intelligenza artificiale per le quinte</a></h2>
+    <p class="serif" id="leadText"></p>
+    <p class="sm" id="leadMeta"></p>
+  </article>
+  <section aria-labelledby="oggiTit"><h2 class="colh" id="oggiTit">Oggi a scuola</h2>
+    <ul class="list today" id="oggi"><li><span class="h"></span><span class="sm">Caricamento dell'orario…</span></li></ul>
+    <p class="sm" style="margin-top:10px">Ricevimento: martedì 08:55–09:50. <a href="calendario.html">Agenda completa</a></p></section>
+  <section aria-labelledby="h-liceo"><h2 class="colh" id="h-liceo">Ultime dal Liceo</h2>
+    <ul class="list news" id="liceo"><li class="sm">Caricamento…</li></ul></section>
+</section>
 
-  <!-- ── DIDATTICA ── -->
-  <div id="didattica" class="hp-section">
-    <div class="section-header">
-      <div class="section-eyebrow"><span class="section-num">01 —</span></div>
-      <h2 class="section-title">Didattica</h2>
-      <p class="section-sub">Organizzazione dei contenuti e dell'accesso alle attività didattiche del Dipartimento di Informatica.</p>
-    </div>
+<section class="band" id="dalprof"><span class="anchor" id="progetti"></span><div class="wrap">
+  <div class="bh"><h2>Dal Prof.</h2></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtra per rubrica"></div>
+  <div class="cards" id="posts"></div>
+  <button class="more" id="morePosts" hidden>Mostra tutti gli articoli</button>
+</div></section>
 
-    <div class="activity-grid">
-      <div class="activity-block">
-        <div class="activity-h">Didattica</div>
-        <ul class="activity-list">
-          <li><span class="bullet"></span>Informatica Liceo Scientifico (Scienze Applicate)</li>
-          <li><span class="bullet"></span>Laboratori di coding Python e SQL in browser</li>
-          <li><span class="bullet"></span>Glossario interattivo con ricerca e filtro alfabetico</li>
-          <li><span class="bullet"></span>Agenda lezioni e materiali riservati per classe</li>
-          <li><span class="bullet"></span>Accesso OAuth Google istituzionale @lscortese.com</li>
-        </ul>
-      </div>
-      <div class="activity-block alt">
-        <div class="activity-h">Area Riservata Studenti</div>
-        <ul class="activity-list">
-          <li><span class="bullet"></span>Accesso con account Google @lscortese.com</li>
-          <li><span class="bullet"></span>Esercizi guidati e laboratori pratici</li>
-          <li><span class="bullet"></span>Verifica consegne e feedback immediato</li>
-          <li><span class="bullet"></span>Risorse STEM e approfondimenti</li>
-          <li><span class="bullet"></span>PanQuiz – quiz e verifiche interattive</li>
-        </ul>
-      </div>
-    </div>
+<section class="band" id="segnalazioni" hidden><div class="wrap">
+  <div class="bh"><h2>Segnalazioni del Prof.</h2></div>
+  <div class="picks" id="picks"></div>
+</div></section>
+
+<section class="band" id="rassegna"><span class="anchor" id="notizie"></span><div class="wrap">
+  <div class="bh"><h2>Rassegna scuola</h2><span class="sm" id="rassAgg"></span></div>
+  <div class="rass" id="rass"><p class="sm">Caricamento…</p></div>
+</div></section>
+
+<section class="band" id="classi"><span class="anchor" id="didattica"></span><span class="anchor" id="strumenti"></span><span class="anchor" id="laboratori"></span><div class="wrap">
+  <div class="bh"><h2>Per le classi</h2><a href="materiali.html">Studio materiali →</a></div>
+  <div class="cls">
+    <a class="cl" href="materiali.html"><b>Prime</b><span>Pensiero algoritmico, shell, codifica dell'informazione</span></a>
+    <a class="cl" href="corso-python-base/"><b>Seconde</b><span>Introduzione a Python · 4 lezioni</span></a>
+    <a class="cl" href="materiali.html"><b>Terze</b><span>Strutture dati e file in Python</span></a>
+    <a class="cl" href="corso-python-oop/"><b>Quarte</b><span>Python a oggetti · 6 lezioni</span></a>
+    <a class="cl" href="corso-intelligenza-artificiale/"><b>Quinte</b><span>Intelligenza artificiale · Octave</span></a>
   </div>
+  <div class="labs"><span class="sm">Laboratori, con account @lscortese.com:</span><a href="classe.html">Python Lab</a><a href="classe_sql.html">Laboratorio SQL</a><a href="classe.html#kiosk">PanQuiz</a><span class="sm">Liberi:</span><a href="glossario.html">Glossario</a><a href="qrcode.html">QR Code</a></div>
+</div></section>
 
-  <!-- ── LABORATORI ONLINE ── -->
-  <div id="strumenti" class="hp-section">
-    <div class="section-header">
-      <div class="section-eyebrow">
-        <span class="section-num">02 —</span>
-        <span class="section-badge restricted">🔒 Accesso riservato @lscortese.com</span>
-      </div>
-      <h2 class="section-title">Laboratori Online</h2>
-      <p class="section-sub">Gli strumenti interattivi sono riservati a studenti e personale autorizzati del Liceo "Nino Cortese": l'accesso richiede il login con l'account Google istituzionale.</p>
-    </div>
+<section class="band" id="pubblicazioni"><div class="wrap">
+  <div class="bh"><h2>Pubblicazioni</h2><a href="pubblicazioni.html">Archivio completo →</a></div>
+  <ul class="list pubs">
+    <li><a href="pubblicazioni.html">Adaptive Learning 5.0: un'architettura a retroazione per la personalizzazione etica della didattica</a></li>
+    <li><a href="pubblicazioni.html">Dalle leggi di Keplero alle orbite dei satelliti</a></li>
+    <li><a href="pubblicazioni.html">Dalla dinamica newtoniana alla velocità di fuga</a></li>
+    <li><a href="pubblicazioni.html">Strutture dati fondamentali: analisi, implementazione in Python e applicazioni reali</a></li>
+    <li><a href="pubblicazioni.html">La regressione lineare ai minimi quadrati</a></li>
+    <li><a href="pubblicazioni.html">La cinematica del punto materiale</a></li>
+  </ul>
+</div></section>
 
-    <div class="tool-grid tool-grid-2up">
-      <a href="classe.html" class="tool-card">
-        <div class="tool-card-top"><span class="tool-num">01</span><span class="tool-icon">🐍</span></div>
-        <div class="tool-h">Python Lab</div>
-        <p class="tool-p">Esercitazioni Python direttamente nel browser con Skulpt. Input personalizzato e librerie shim per numpy e matplotlib.</p>
-        <div class="tool-foot"><span class="tool-lock">🔒 Riservato</span><span class="tool-link">Apri →</span></div>
-      </a>
-      <a href="classe_sql.html" class="tool-card">
-        <div class="tool-card-top"><span class="tool-num">02</span><span class="tool-icon">🗄️</span></div>
-        <div class="tool-h">Laboratorio SQL</div>
-        <p class="tool-p">Query SELECT, JOIN, GROUP BY su database scolastico. Output tabellare e consegna HTML integrata nel browser.</p>
-        <div class="tool-foot"><span class="tool-lock">🔒 Riservato</span><span class="tool-link">Apri →</span></div>
-      </a>
-      <a href="classe.html#kiosk" class="tool-card">
-        <div class="tool-card-top"><span class="tool-num">03</span><span class="tool-icon">🧩</span></div>
-        <div class="tool-h">PanQuiz Kiosk</div>
-        <p class="tool-p">Sistema quiz per verifiche in classe. Avvio dedicato per ogni gruppo, modalità kiosk Windows.</p>
-        <div class="tool-foot"><span class="tool-lock">🔒 Riservato</span><span class="tool-link">Apri →</span></div>
-      </a>
-      <a href="classe.html#stem" class="tool-card">
-        <div class="tool-card-top"><span class="tool-num">04</span><span class="tool-icon">🔬</span></div>
-        <div class="tool-h">Progetti STEM</div>
-        <p class="tool-p">Project work interdisciplinari, RomeCup, iniziative EU e attività di ricerca con gli studenti.</p>
-        <div class="tool-foot"><span class="tool-lock">🔒 Riservato</span><span class="tool-link">Apri →</span></div>
-      </a>
-    </div>
-
-    <blockquote class="pull-quote">
-      Teoria essenziale, pratica al computer, verifica e restituzione immediata:
-      così si costruisce la competenza digitale autentica.
-      <cite>— Metodo didattico · Dipartimento di Informatica A041</cite>
-    </blockquote>
-  </div>
-
-  <!-- ── PROGETTI ── -->
-  <div id="progetti" class="hp-section">
-    <div class="section-header">
-      <div class="section-eyebrow"><span class="section-num">03 —</span></div>
-      <h2 class="section-title">Progetti</h2>
-      <p class="section-sub">STEM, intelligenza artificiale, data science, PCTO e progetti europei: le iniziative di ricerca e sperimentazione didattica del Dipartimento di Informatica.</p>
-    </div>
-    <div class="activity-grid">
-      <div class="activity-block" id="attivita-stem">
-        <div class="activity-h">STEM &amp; AI</div>
-        <ul class="activity-list">
-          <li><span class="bullet"></span>RomeCup 2026 — AI e Robotica, Sapienza Università di Roma</li>
-          <li><span class="bullet"></span>Progetti interdisciplinari di project work</li>
-          <li><span class="bullet"></span>Adaptive Learning 5.0 — CLAE / F.L.O.W. framework</li>
-        </ul>
-      </div>
-      <div class="activity-block alt" id="data-science-pcto">
-        <div class="activity-h">Data Science &amp; PCTO</div>
-        <ul class="activity-list">
-          <li><span class="bullet"></span>Percorsi PCTO orientati a informatica e ingegneria</li>
-          <li><span class="bullet"></span>Progetti europei e fondi ministeriali (DM 129/2025)</li>
-          <li><span class="bullet"></span>Iniziativa EJERE — Giornale scientifico studentesco</li>
-        </ul>
-      </div>
-    </div>
-    <p style="margin-top: 1.2rem;"><a href="pubblicazioni.html" class="tool-link">Approfondisci su Pubblicazioni →</a></p>
-  </div>
-
-  <!-- ── RISORSE ── -->
-  <div id="laboratori" class="hp-section">
-    <div class="section-header">
-      <div class="section-eyebrow"><span class="section-num">04 —</span></div>
-      <h2 class="section-title">Risorse</h2>
-      <p class="section-sub">Materiali didattici, glossario, aggiornamenti e collegamenti utili.</p>
-    </div>
-
-    <div class="tool-grid resource-cards-grid">
-      <a href="materiali.html" class="tool-card">
-        <div class="tool-card-top"><span class="tool-num">01</span><span class="tool-icon">📚</span></div>
-        <div class="tool-h">Materiali</div>
-        <p class="tool-p">Schede operative, dispense e risorse didattiche organizzate per classe e argomento con accesso Google OAuth.</p>
-        <div class="tool-foot"><span class="tool-lock">🔒 Riservato</span><span class="tool-link">Apri →</span></div>
-      </a>
-      <a href="qrcode.html" class="tool-card">
-        <div class="tool-card-top"><span class="tool-num">02</span><span class="tool-icon">▣</span></div>
-        <div class="tool-h">Generatore QR Code</div>
-        <p class="tool-p">Genera QR Code da uno o più URL direttamente nel browser, senza inviare i contenuti a un server.</p>
-        <div class="tool-foot"><span class="tool-lock">🌐 Accesso libero</span><span class="tool-link">Apri →</span></div>
-      </a>
-    </div>
-
-    <div class="resource-sub">
-      <div class="resource-sub-label">In Risorse</div>
-
-      <!-- ── GLOSSARIO ── -->
-      <div id="glossario">
-        <div class="section-header" style="margin-bottom: 1rem;">
-          <div class="section-eyebrow">
-            <span class="section-badge public">Accesso libero</span>
-          </div>
-          <h3 class="section-title" style="font-size: 1.2rem; margin-top: 0.2rem;">Glossario</h3>
-        </div>
-
-        <div class="glossary-block">
-          <div class="glossary-copy">
-            <div class="glossary-title">Glossario Informatico</div>
-            <p class="glossary-desc">
-              Ricerca immediata tra i termini fondamentali dell'informatica:
-              filtro alfabetico, definizioni essenziali e indice navigabile.
-              Strumento di studio sempre aggiornato, aperto a tutti.
-            </p>
-            <a href="glossario.html" class="btn-primary">Apri Glossario →</a>
-          </div>
-          <div class="glossary-stat">
-            <span class="glossary-num">200+</span>
-            <span class="glossary-lbl">Termini disponibili</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── NOTIZIE ── -->
-      <div id="notizie" style="margin-top: 1.6rem; display: none;">
-        <div class="section-header" style="margin-bottom: 0.7rem;">
-          <h3 class="section-title" style="font-size: 1.05rem; color: var(--text-muted); font-weight: 500;">Notizie e Aggiornamenti</h3>
-        </div>
-
-        <div class="news-strip">
-          <div class="news-header">
-            <div class="news-dot"></div>
-            <div class="news-title">Feed aggiornati automaticamente</div>
-          </div>
-          <div class="news-grid">
-            <div class="news-col">
-              <div class="news-col-title">Circolari Liceo Cortese</div>
-              <div class="news-item" id="feed-liceo">Caricamento in corso…</div>
-            </div>
-            <div class="news-col">
-              <div class="news-col-title">Orizzonte Scuola</div>
-              <div class="news-item" id="feed-orizzonte">Caricamento in corso…</div>
-            </div>
-            <div class="news-col">
-              <div class="news-col-title">Il Sole 24 Ore</div>
-              <div class="news-item" id="feed-sole">Caricamento in corso…</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ── SEZIONE UNIFICATA: CONTATTI E AGENDA ── -->
-  <section id="contatti-agenda" class="hp-section contacts-agenda-section" aria-labelledby="contatti-agenda-heading">
-    <div class="section-header">
-      <div class="section-eyebrow"><span class="section-num">05 —</span></div>
-      <h2 class="section-title" id="contatti-agenda-heading">Contatti e Agenda</h2>
-      <p class="section-sub">Riferimenti utili e prossimi appuntamenti in programma.</p>
-    </div>
-    <div class="contacts-calendar-layout">
-      <section aria-label="Contatti e riferimenti">
-        <div class="activity-block alt" id="contatti">
-          <div class="activity-h">Contatti e Riferimenti</div>
-          <ul class="activity-list">
-            <li><span class="bullet"></span>Ricevimento: martedì 08:55–09:50</li>
-            <li><span class="bullet"></span>Email istituzionale disponibile sul sito del Liceo</li>
-            <li><span class="bullet"></span><a href="https://www.liceoscientificocortese.edu.it" target="_blank" style="color:var(--accent)">liceoscientificocortese.edu.it</a></li>
-            <li><span class="bullet"></span><a href="pubblicazioni.html" style="color:var(--accent)">Pubblicazioni e contributi</a></li>
-            <li><span class="bullet"></span><a href="privacy.html" style="color:var(--accent)">Informativa Privacy</a></li>
-          </ul>
-        </div>
-      </section>
-      <section id="calendario-sezione" aria-label="Calendario lezioni">
-        <div class="calendar-block">
-          <div class="calendar-h">📅 Calendario Lezioni</div>
-          <div id="calendarPreviewList" class="calendar-preview-list">
-            <p class="calendar-preview-status">Caricamento prossimi appuntamenti…</p>
-          </div>
-          <a href="calendario.html" class="calendar-preview-btn">Apri calendario completo →</a>
-        </div>
-      </section>
-    </div>
-  </section>
-
-</div><!-- /container -->
+<section class="band" id="chisono"><span class="anchor" id="profilo"></span><span class="anchor" id="contatti"></span><div class="wrap">
+  <div class="bh"><h2>Chi sono</h2></div>
+  <div class="me"><img src="immagini/foto_adinolfi.jpg" alt="Ritratto di Antonio Adinolfi" width="200" height="200" loading="lazy">
+    <div><p class="serif">Insegno Informatica al Liceo Scientifico «Nino Cortese» di Maddaloni, dove coordino il Dipartimento di Informatica. Sono ingegnere elettronico, specializzato in controlli e automazione industriale.</p>
+      <p class="serif">Su questo portale raccolgo i corsi e i laboratori per le mie classi, i miei articoli e le notizie che ritengo utili per chi studia e insegna informatica.</p>
+      <dl><div><dt>Ricevimento</dt><dd>Martedì, 08:55–09:50</dd></div><div><dt>Email istituzionale</dt><dd><a href="mailto:antonioadinolfi@lscortese.com">antonioadinolfi@lscortese.com</a></dd></div><div><dt>Scuola</dt><dd><a href="https://www.liceoscientificocortese.edu.it" target="_blank" rel="noopener">liceoscientificocortese.edu.it</a></dd></div></dl></div></div>
+</div></section>
 </main>
 
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand" id="profilo">
-      <div class="footer-badge">A</div>
-      <div>
-        <div class="nav-name">Prof. Antonio Adinolfi</div>
-        <p class="footer-tagline">Docente di Informatica, Liceo Scientifico "Nino Cortese", Maddaloni (CE). Didattica, tecnologia e intelligenza artificiale.</p>
-      </div>
-    </div>
-    <div class="footer-col">
-      <div class="footer-col-h">Naviga</div>
-      <a href="#didattica">Didattica</a>
-      <a href="#progetti">Progetti</a>
-      <a href="#laboratori">Risorse</a>
-    <a href="qrcode.html">QR Code</a>
-      <a href="#notizie">Notizie</a>
-      <a href="login.html">Area riservata</a>
-    </div>
-    <div class="footer-col">
-      <div class="footer-col-h">Informazioni</div>
-      <a href="https://www.liceoscientificocortese.edu.it" target="_blank">Sito del Liceo</a>
-      <a href="pubblicazioni.html">Pubblicazioni</a>
-      <a href="privacy.html">Privacy</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    © 2026 <strong>Prof. Antonio Adinolfi</strong> · Liceo Scientifico "Nino Cortese", Maddaloni (CE)
-  </div>
-</footer>
+<footer><div class="wrap"><span>© 2026 Antonio Adinolfi · Contenuti con licenza CC BY-NC-SA 4.0 · <a href="privacy.html">Privacy</a> · <a href="pubblicazioni.html">Pubblicazioni</a></span><img src="immagini/logo_liceo.png" alt="Liceo Scientifico Nino Cortese" height="34"></div></footer>
 
 <script>
-/* ── MENU MOBILE ── */
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
-if (hamburger && navLinks) {
-  hamburger.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    hamburger.setAttribute('aria-expanded', String(isOpen));
-  });
-  navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    });
-  });
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^(https?:\/\/|[a-z0-9_\-./#]+$)/i.test(String(u||''))?String(u):'#';
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+const EN=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const now=new Date();
+const getJSON=async u=>{const h=Math.floor(Date.now()/3600000);const r=await fetch(`${u}?v=${h}`,{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
+const fd=d=>d&&!isNaN(d)?d.getDate()+' '+MESI[d.getMonth()]:'';
+const fdIso=s=>{if(!s)return '';const p=s.split('-').map(Number);return p.length===2?MESI[p[1]-1][0].toUpperCase()+MESI[p[1]-1].slice(1)+' '+p[0]:p[2]+' '+MESI[p[1]-1]+' '+p[0]};
+document.getElementById('oggiData').textContent='Edizione di '+GG[now.getDay()]+' '+now.getDate()+' '+MESI[now.getMonth()]+' '+now.getFullYear();
+
+/* immagine d'apertura: rete di nodi */
+{const s=document.getElementById('netart');let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const L=[[90,4],[260,6],[430,6],[600,4],[730,1]];const P=L.map(([x,n])=>Array.from({length:n},(_,i)=>[x,200+(i-(n-1)/2)*(300/Math.max(n,2))]));
+let g='<defs><radialGradient id="gl" cx="70%" cy="30%" r="80%"><stop offset="0" stop-color="#1e3250"/><stop offset="1" stop-color="#0d1b2e"/></radialGradient></defs><rect width="800" height="400" fill="url(#gl)"/>';
+for(let i=0;i<P.length-1;i++)for(const a of P[i])for(const b of P[i+1])g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#c8963e" stroke-opacity="${(.08+r()*.3).toFixed(2)}" stroke-width="1.2"/>`;
+P.flat().forEach(([x,y])=>{g+=`<circle cx="${x}" cy="${y}" r="13" fill="#0d1b2e" stroke="#e8b96a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${(3+r()*5).toFixed(1)}" fill="#e8b96a"/>`});
+s.innerHTML=g}
+
+/* oggi a scuola — data/events.json */
+const lab=t=>t==='RIC'?'Ricevimento':t==='POT'?'Potenziamento':t;
+getJSON('data/events.json').then(E=>{
+  const W=(E.events||[]).filter(e=>e.dayOfWeek);
+  const dayEv=g=>W.filter(e=>e.dayOfWeek===g).sort((a,b)=>String(a.start).localeCompare(b.start));
+  let d=now.getDay(),pref='Oggi a scuola',list=dayEv(EN[d]);
+  if(!list.length&&W.length){let k=d;do{k=(k+1)%7}while(!dayEv(EN[k]).length);list=dayEv(EN[k]);pref='Prossimo giorno di lezione: '+GG[k]}
+  document.getElementById('oggiTit').textContent=pref;
+  const hm=now.getHours()*60+now.getMinutes(),dur=E.lessonUnitMinutes||55;
+  document.getElementById('oggi').innerHTML=list.length?list.map(e=>{const [h,m]=String(e.start).split(':').map(Number),t=h*60+m,on=pref==='Oggi a scuola'&&hm>=t&&hm<t+dur;
+    return `<li class="${on?'now':''}"><span class="h">${esc(e.start)}</span><span>${esc(lab(e.title))}${e.location?' · aula '+esc(e.location):''}${on?' · <b>in corso</b>':''}</span></li>`}).join(''):'<li class="sm">Orario non disponibile.</li>';
+}).catch(()=>{document.getElementById('oggi').innerHTML='<li class="sm">Orario non disponibile al momento.</li>'});
+
+/* dal prof — data/articoli.json */
+getJSON('data/articoli.json').then(J=>{
+  const A=(J.articoli||[]).filter(a=>a&&a.titolo);
+  const lead=A.find(a=>a.evidenza)||A[0];
+  if(lead){const l=document.getElementById('leadLink');l.textContent=lead.titolo;l.href=safeUrl(lead.link);
+    document.getElementById('leadText').textContent=lead.sommario||'';
+    document.getElementById('leadMeta').textContent=[fdIso(lead.data),lead.rubrica?'Rubrica: '+lead.rubrica:''].filter(Boolean).join(' · ')}
+  const tags=['Tutte',...new Set(A.map(a=>a.rubrica).filter(Boolean))];let cur='Tutte',all=false;
+  const chips=document.getElementById('chips'),more=document.getElementById('morePosts');
+  chips.innerHTML=tags.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+  const draw=()=>{const F=A.filter(a=>cur==='Tutte'||a.rubrica===cur);
+    document.getElementById('posts').innerHTML=F.slice(0,all?F.length:4).map(a=>`<article class="card"><span class="tag">${esc(a.rubrica)}${a.data?' · '+esc(fdIso(a.data)):''}</span><h3><a href="${esc(safeUrl(a.link))}">${esc(a.titolo)}</a></h3><p class="serif">${esc(a.sommario)}</p></article>`).join('');
+    more.hidden=F.length<=4;more.textContent=all?'Mostra meno':'Mostra tutti gli articoli ('+F.length+')';
+    chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===cur))};
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.t;all=false;draw()}});
+  more.addEventListener('click',()=>{all=!all;draw()});draw();
+}).catch(()=>{document.getElementById('dalprof').hidden=true});
+
+/* segnalazioni — data/segnalazioni.json (solo quelle con commento) */
+getJSON('data/segnalazioni.json').then(J=>{
+  const S=(J.segnalazioni||[]).filter(s=>s&&s.titolo&&String(s.commento||'').trim());
+  if(!S.length)return;
+  document.getElementById('picks').innerHTML=S.slice(0,6).map(s=>`<article class="pick"><a class="t" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.titolo)}</a><div class="src">${esc(s.fonte)}${s.data?' · '+esc(fdIso(s.data)):''}</div><p class="cm serif">${esc(s.commento)}</p></article>`).join('');
+  document.getElementById('segnalazioni').hidden=false;document.getElementById('navSegn').hidden=false;
+}).catch(()=>{});
+
+/* rassegna e ultime dal liceo — data/news.json (workflow update-news.yml) */
+getJSON('data/news.json').then(N=>{
+  const feeds=Array.isArray(N.feeds)?N.feeds:[];
+  const items=src=>{const f=feeds.find(f=>f.source===src);return f&&Array.isArray(f.items)?f.items.map(i=>({...i,d:new Date(i.pubDate)})).sort((a,b)=>(b.d||0)-(a.d||0)):[]};
+  const li=i=>`<li><a href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener">${esc(i.title)}</a><span class="sm">${esc(fd(i.d))}</span></li>`;
+  const L=items('Liceo Cortese');
+  document.getElementById('liceo').innerHTML=L.length?L.slice(0,5).map(li).join(''):'<li class="sm">Nessuna notizia disponibile.</li>';
+  const cols=['Liceo Cortese','Orizzonte Scuola','Agenda Digitale'].map(s=>[s,items(s)]).filter(c=>c[1].length);
+  document.getElementById('rass').innerHTML=cols.length?cols.map(([s,I])=>`<div><h3 class="colh">${esc(s)}</h3><ul class="list news">${I.slice(0,4).map(li).join('')}</ul></div>`).join(''):'<p class="sm">Rassegna non disponibile al momento.</p>';
+  const u=new Date(N.updatedAt);if(!isNaN(u))document.getElementById('rassAgg').textContent='Aggiornata automaticamente · ultimo aggiornamento '+u.getDate()+' '+MESI[u.getMonth()]+', ore '+String(u.getHours()).padStart(2,'0')+':'+String(u.getMinutes()).padStart(2,'0');
+}).catch(()=>{document.getElementById('liceo').innerHTML='<li class="sm">Notizie non disponibili al momento.</li>';document.getElementById('rass').innerHTML='<p class="sm">Rassegna non disponibile al momento.</p>'});
 }
-
-/* ── NEWS LOADER (data/news.json generato da GitHub Actions) ──
-   Sostituisce il precedente meccanismo basato su fetch RSS diretta +
-   proxy (PROXY_URL), che dipendeva da un endpoint placeholder mai
-   attivato e quindi sempre fallito. La homepage ora legge solo il
-   file statico data/news.json, aggiornato periodicamente dal workflow
-   .github/workflows/update-news.yml — nessuna fetch verso feed esterni
-   viene più effettuata dal browser. */
-const NEWS_JSON_URL = 'data/news.json';
-const NEWS_SOURCE_TO_ELEMENT_ID = {
-  'Liceo Cortese': 'feed-liceo',
-  'Orizzonte Scuola': 'feed-orizzonte',
-  'Il Sole 24 Ore': 'feed-sole'
-};
-
-function renderNewsItems(elementId, items) {
-  const container = document.getElementById(elementId);
-  if (!container) return;
-
-  if (!items || items.length === 0) {
-    container.innerHTML = '<div class="news-item"><p>Nessuna notizia disponibile al momento.</p></div>';
-    return;
-  }
-
-  container.innerHTML = items
-    .slice(0, 4)
-    .map(item => {
-      const title = item.title || 'Senza titolo';
-      const link = item.link || '#';
-      const description = item.description || '';
-      return `
-        <div class="news-item">
-          <h4>${title}</h4>
-          ${description ? `<p>${description}</p>` : ''}
-          <a href="${link}" target="_blank" rel="noopener noreferrer">Leggi tutto</a>
-        </div>
-      `;
-    })
-    .join('');
-}
-
-function showNewsSection() {
-  const section = document.getElementById('notizie');
-  if (section) section.style.display = '';
-}
-
-function hideNewsSection() {
-  // Visualizzazione condizionale: se non ci sono dati reali (fetch fallita
-  // o feed tutti vuoti), la sezione resta completamente nascosta — nessun
-  // titolo, nessuna card vuota, nessun placeholder residuo. Il sistema di
-  // caricamento (loadNews) e le funzioni di rendering restano intatti e
-  // pronti a mostrare la sezione non appena data/news.json conterrà
-  // articoli reali in un aggiornamento futuro della GitHub Action.
-  const section = document.getElementById('notizie');
-  if (section) section.style.display = 'none';
-}
-
-async function loadNews() {
-  // Query string oraria: evita che una CDN/il browser mostri
-  // indefinitamente una copia in cache dopo un aggiornamento del file.
-  const cacheBust = new Date().toISOString().slice(0, 13);
-  try {
-    const response = await fetch(`${NEWS_JSON_URL}?v=${cacheBust}`, { cache: 'no-store' });
-    if (!response.ok) {
-      throw new Error(`Errore HTTP: ${response.status}`);
-    }
-    const data = await response.json();
-    const feeds = Array.isArray(data.feeds) ? data.feeds : [];
-
-    const hasRealContent = feeds.some(feed => Array.isArray(feed.items) && feed.items.length > 0);
-    if (!hasRealContent) {
-      hideNewsSection();
-      return;
-    }
-    showNewsSection();
-
-    feeds.forEach(feed => {
-      const elementId = NEWS_SOURCE_TO_ELEMENT_ID[feed.source];
-      if (elementId) {
-        renderNewsItems(elementId, feed.items);
-      }
-    });
-
-    // Copre il caso di una fonte assente dal JSON (es. struttura futura
-    // diversa): mostra comunque un messaggio discreto per quella singola
-    // colonna, dato che le altre colonne hanno contenuti reali e la
-    // sezione è comunque visibile.
-    const foundSources = new Set(feeds.map(f => f.source));
-    Object.entries(NEWS_SOURCE_TO_ELEMENT_ID).forEach(([source, elementId]) => {
-      if (!foundSources.has(source)) {
-        renderNewsItems(elementId, []);
-      }
-    });
-  } catch (error) {
-    console.error('Impossibile caricare data/news.json:', error);
-    hideNewsSection();
-  }
-}
-
-/* ── PREVIEW CALENDARIO (prossimi 3-5 eventi da data/events.json) ──
-   Stessa sorgente dati e stesso pattern di fetch (cache-bust orario
-   + {cache:'no-store'}) usati da agenda.html, a cui questa preview
-   rimanda tramite il pulsante "Apri agenda completa". */
-async function loadCalendarPreview() {
-  const container = document.getElementById('calendarPreviewList');
-  if (!container) return;
-
-  const MONTHS_SHORT = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
-
-  try {
-    const cacheBust = new Date().toISOString().slice(0, 13);
-    const response = await fetch(`data/events.json?v=${cacheBust}`, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`Errore HTTP: ${response.status}`);
-    const data = await response.json();
-
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-
-    const upcoming = (data.events || [])
-      .filter(ev => ev && ev.date && ev.title)
-      .filter(ev => {
-        const [y, m, d] = ev.date.split('-').map(Number);
-        return new Date(y, m - 1, d) >= now;
-      })
-      .sort((a, b) => a.date.localeCompare(b.date) || (a.start || '').localeCompare(b.start || ''))
-      .slice(0, 5);
-
-    if (upcoming.length === 0) {
-      container.innerHTML = '<p class="calendar-preview-status">Nessun prossimo appuntamento in agenda.</p>';
-      return;
-    }
-
-    container.innerHTML = upcoming.map(ev => {
-      const [y, m, d] = ev.date.split('-').map(Number);
-      const metaParts = [ev.start, ev.class, ev.location].filter(Boolean);
-      return `
-        <div class="calendar-preview-item">
-          <div class="calendar-preview-date">
-            <div class="calendar-preview-day">${d}</div>
-            <div class="calendar-preview-month">${MONTHS_SHORT[m - 1]}</div>
-          </div>
-          <div>
-            <div class="calendar-preview-title">${ev.title}</div>
-            ${metaParts.length ? `<div class="calendar-preview-meta">${metaParts.join(' · ')}</div>` : ''}
-          </div>
-        </div>
-      `;
-    }).join('');
-  } catch (error) {
-    console.error('Impossibile caricare la preview del calendario:', error);
-    container.innerHTML = '<p class="calendar-preview-status">Anteprima non disponibile al momento.</p>';
-  }
-}
-
-loadCalendarPreview();
-loadNews();
 </script>
 <script src="analytics.js"></script>
 </body>
