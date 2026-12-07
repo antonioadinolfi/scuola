@@ -1,0 +1,62 @@
+{
+  "_istruzioni": "Articoli della sezione «Dal Prof.» della homepage, dal più recente. Per aggiungerne uno, copia un blocco in cima all'elenco. 'evidenza': true mette l'articolo in apertura (vale il primo che lo ha). 'data' nel formato AAAA-MM oppure AAAA-MM-GG, può restare vuota.",
+  "articoli": [
+    {
+      "rubrica": "IA e scuola",
+      "titolo": "Online il corso interattivo di intelligenza artificiale per le quinte",
+      "link": "corso-intelligenza-artificiale/",
+      "sommario": "Quattro lezioni sul capitolo 8 del libro di testo: storia dell'IA, big data, machine learning e reti neurali, con simulazioni, esercizi a correzione automatica e test finale.",
+      "data": "2026-11",
+      "evidenza": true
+    },
+    {
+      "rubrica": "Didattica dell'informatica",
+      "titolo": "Il corso «Introduzione a Python» per le seconde",
+      "link": "corso-python-base/",
+      "sommario": "Dal primo print() ai programmi che decidono: quattro lezioni con codice nel browser.",
+      "data": "2026-11"
+    },
+    {
+      "rubrica": "Ricerca",
+      "titolo": "Adaptive Learning 5.0: il contributo per DIDAMATICA 2026",
+      "link": "pubblicazioni.html",
+      "sommario": "Un'architettura a retroazione per la personalizzazione etica della didattica.",
+      "data": ""
+    },
+    {
+      "rubrica": "IA e scuola",
+      "titolo": "Vibe coding: il corso per docenti",
+      "link": "corso-vibe-coding/",
+      "sommario": "Costruire strumenti didattici dialogando con l'intelligenza artificiale.",
+      "data": ""
+    },
+    {
+      "rubrica": "IA e scuola",
+      "titolo": "Dal Byte al Bite: AI for Health",
+      "link": "dal-byte-al-bite/",
+      "sommario": "La componente docenti del corso su intelligenza artificiale e salute.",
+      "data": ""
+    },
+    {
+      "rubrica": "Didattica dell'informatica",
+      "titolo": "Python a oggetti per le quarte",
+      "link": "corso-python-oop/",
+      "sommario": "Sei lezioni guidate con diagrammi UML, esercizi verificati e test.",
+      "data": ""
+    },
+    {
+      "rubrica": "Ricerca",
+      "titolo": "Dalle leggi di Keplero alle orbite dei satelliti",
+      "link": "pubblicazioni.html",
+      "sommario": "Una derivazione geometrico-algebrica delle traiettorie coniche.",
+      "data": ""
+    },
+    {
+      "rubrica": "Vita del Dipartimento",
+      "titolo": "RomeCup 2026 con gli studenti",
+      "link": "pubblicazioni.html",
+      "sommario": "AI e robotica alla Sapienza Università di Roma.",
+      "data": ""
+    }
+  ]
+}

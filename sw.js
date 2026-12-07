@@ -6,7 +6,7 @@
  * Aggiorna CACHE_VERSION ogni volta che pubblichi modifiche significative.
  */
 
-const CACHE_VERSION = 'adinolfi-v5';
+const CACHE_VERSION = 'adinolfi-v6';
 
 /* ---------------------------------------------------------------
    Asset da pre-cachare all'installazione (shell dell'app).

@@ -1,0 +1,26 @@
+{
+  "_istruzioni": "Segnalazioni commentate della homepage, dalla più recente. Una segnalazione compare solo quando il campo 'commento' è compilato; se nessuna ha un commento, la sezione resta nascosta.",
+  "segnalazioni": [
+    {
+      "titolo": "Shadow AI a scuola: i rischi nascosti dei tutor artificiali",
+      "link": "https://www.agendadigitale.eu/scuola-digitale/shadow-ai-a-scuola-i-rischi-nascosti-dei-tutor-artificiali/",
+      "fonte": "Agenda Digitale",
+      "data": "2026-12-01",
+      "commento": ""
+    },
+    {
+      "titolo": "Docenti, attenzione a caricare fotografie, registrazioni audio e documenti sull’intelligenza artificiale. Cosa dice il Ministero",
+      "link": "https://www.orizzontescuola.it/docenti-attenzione-a-caricare-fotografie-registrazioni-audio-e-documenti-sullintelligenza-artificiale-cosa-dice-il-ministero/",
+      "fonte": "Orizzonte Scuola",
+      "data": "2026-12-06",
+      "commento": ""
+    },
+    {
+      "titolo": "Se l’AI sa rispondere a tutto, la scuola deve insegnare a fare domande",
+      "link": "https://www.agendadigitale.eu/scuola-digitale/se-lai-sa-rispondere-a-tutto-la-scuola-deve-insegnare-a-fare-domande/",
+      "fonte": "Agenda Digitale",
+      "data": "2026-11-26",
+      "commento": ""
+    }
+  ]
+}
