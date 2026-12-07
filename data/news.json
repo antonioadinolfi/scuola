@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T21:40:05+00:00",
+  "updatedAt": "2026-12-07T03:07:40+00:00",
   "feeds": [
     {
       "source": "Liceo Cortese",
@@ -46,6 +46,12 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "Puglia, bilancio regionale 2027-2029: 31,7 milioni per istruzione e università",
+          "link": "https://www.orizzontescuola.it/puglia-bilancio-regionale-2027-2029-317-milioni-per-istruzione-e-universita/",
+          "pubDate": "Sun, 06 Dec 2026 22:40:04 +0000",
+          "description": "La Regione Puglia destina 31,7 milioni di euro alle politiche per l'istruzione e l'università nel bilancio di previsione 2027-2029, approvato dalla Giunta regio…"
+        },
+        {
           "title": "“Con Pnrr 173mila nuovi posti negli asili e 166 nuove scuole”",
           "link": "https://www.orizzontescuola.it/con-pnrr-173mila-nuovi-posti-negli-asili-e-166-nuove-scuole/",
           "pubDate": "Sun, 06 Dec 2026 21:29:08 +0000",
@@ -74,12 +80,6 @@
           "link": "https://www.orizzontescuola.it/docenti-di-sostegno-caricare-il-pei-su-chatgpt-per-preparare-attivita-personalizzate-de-martino-e-il-tema-piu-serio-e-vi-dico-cosa-si-puo-e-non-si-puo-fare/",
           "pubDate": "Sun, 06 Dec 2026 18:00:00 +0000",
           "description": "Utilizzare l'intelligenza artificiale per predisporre materiali personalizzati, semplificare un testo, costruire esercizi differenziati o individuare strategie…"
-        },
-        {
-          "title": "Treni, biglietto unico europeo anche con compagnie diverse: più tutele per ritardi e coincidenze perse",
-          "link": "https://www.orizzontescuola.it/treni-biglietto-unico-europeo-anche-con-compagnie-diverse-piu-tutele-per-ritardi-e-coincidenze-perse/",
-          "pubDate": "Sun, 06 Dec 2026 17:30:04 +0000",
-          "description": "È quanto prevede il pacchetto di tre proposte legislative presentato il 13 maggio 2026 dalla Commissione europea per semplificare l'organizzazione dei viaggi re…"
         }
       ]
     },
