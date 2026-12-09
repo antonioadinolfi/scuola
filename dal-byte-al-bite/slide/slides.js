@@ -111,6 +111,7 @@
 
 /* ---------- componenti operativi ---------- */
 function initOps(slides) {
+  initPredlab();
   const fmt = (n, d = 1) => Number(n).toLocaleString('it-IT', { maximumFractionDigits: d });
   // copia testo (prompt)
   document.querySelectorAll('[data-copy]').forEach(b => {
@@ -204,5 +205,35 @@ function initOps(slides) {
       if (withMove) { const kpm = +m.querySelector('select').value * 3.5 * 70 / 200; m.querySelector('.mvres').textContent = kcal ? '≈ ' + Math.round(kcal / kpm) + ' min' : '—'; }
     };
     m.addEventListener('input', calc); m.addEventListener('change', calc); calc();
+  });
+}
+
+/* ---------- algoritmi predittivi del metabolismo basale (profili fittizi, adulti 18-60) ---------- */
+function bmrEquations(sex, age, w, h) {
+  const m = sex === 'M';
+  return [
+    { name: 'Harris-Benedict rivista (1984)', v: m ? 88.362 + 13.397 * w + 4.799 * h - 5.677 * age : 447.593 + 9.247 * w + 3.098 * h - 4.330 * age },
+    { name: 'Mifflin-St Jeor (1990)', v: 10 * w + 6.25 * h - 5 * age + (m ? 5 : -161) },
+    { name: 'Schofield (1985), ' + (age < 30 ? '18–29' : '30–60') + ' anni', v: age < 30 ? (m ? 15.057 * w + 692.2 : 14.818 * w + 486.6) : (m ? 11.472 * w + 873.1 : 8.126 * w + 845.6) }
+  ];
+}
+function initPredlab() {
+  document.querySelectorAll('.predlab').forEach((p, n) => {
+    const f0 = (x) => Math.round(x).toLocaleString('it-IT');
+    p.innerHTML = '<div><div class="modes"><label><input type="radio" name="ps' + n + '" value="M" checked> Uomo</label><label><input type="radio" name="ps' + n + '" value="F"> Donna</label></div>' +
+      '<label><span>Età (anni)</span><input type="range" min="18" max="60" step="1" value="35" data-k="age"><output></output></label>' +
+      '<label><span>Peso (kg)</span><input type="range" min="40" max="120" step="1" value="75" data-k="w"><output></output></label>' +
+      '<label><span>Altezza (cm)</span><input type="range" min="145" max="205" step="1" value="178" data-k="h"><output></output></label>' +
+      '<label><span>LAF (FAO/WHO/UNU)</span><select data-k="laf"><option value="1.55">Sedentario o leggero · 1,55</option><option value="1.85" selected>Attivo · 1,85</option><option value="2.2">Molto attivo · 2,20</option></select></label></div>' +
+      '<div><table class="t pred"><thead><tr><th>Equazione</th><th class="n">Basale</th><th class="n">Fabbisogno</th></tr></thead><tbody></tbody></table><p class="sub"></p><p class="sub warn">Profilo fittizio. Stime per adulti: non valgono per i minori.</p></div>';
+    const calc = () => {
+      const v = {}; p.querySelectorAll('[data-k]').forEach(i => { v[i.dataset.k] = +i.value; if (i.type === 'range') i.nextElementSibling.textContent = i.value; });
+      const sex = p.querySelector('input[type=radio]:checked').value;
+      const eq = bmrEquations(sex, v.age, v.w, v.h);
+      p.querySelector('tbody').innerHTML = eq.map(e => '<tr><td>' + e.name + '</td><td class="n">' + f0(e.v) + '</td><td class="n">' + f0(e.v * v.laf) + '</td></tr>').join('');
+      const vals = eq.map(e => e.v), mf = eq[1].v * v.laf;
+      p.querySelector('.sub').textContent = 'Differenza tra le equazioni: ' + f0(Math.max(...vals) - Math.min(...vals)) + ' kcal di basale. Errore tipico ±10% (Mifflin-St Jeor): fabbisogno ' + f0(mf * 0.9) + '–' + f0(mf * 1.1) + ' kcal.';
+    };
+    p.addEventListener('input', calc); p.addEventListener('change', calc); calc();
   });
 }
