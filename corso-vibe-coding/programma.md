@@ -18,6 +18,17 @@ Al termine del percorso, il partecipante sarà in grado di:
 6. individuare rischi di inaccuratezza, privacy, accessibilità e sicurezza;
 7. preparare un prototipo e una breve scheda d'uso per gli studenti.
 
+## Corrispondenza con il programma fissato
+
+| Programma | Lezioni (● prevalente, ○ anche) |
+|---|---|
+| **Modulo 1 · Il «Vibe» (Ideazione)** — teoria del prompt e progettazione logica di un'applicazione | Introduttiva ●, Lezione 1 ●, Lezione 2 ● |
+| **Modulo 2 · Jam Session (Sviluppo)** — uso pratico di LLM e agenti di codifica per generare ed eseguire il software in tempo reale | Lezione 3 ●, Lezione 5 ● (jam session con un agente); Lezioni 1, 2, 4 ○ |
+| **Modulo 3 · Debugging & Tuning** — affinamento critico e correzione degli errori guidata dall'IA | Lezioni 3, 4, 6 ●; Lezione 1 ○ |
+| **Progetto finale** — creazione e pubblicazione di una web-app funzionante creata da zero | Lezione 5 ● (costruzione e pubblicazione), Lezione 6 ● (validazione e consegna con indirizzo pubblico); Lezione 4 ○ |
+
+Il corso non tratta i moduli in sequenza: ogni lezione ripete il ciclo ideazione, sviluppo e correzione su un prodotto più impegnativo.
+
 ## Articolazione
 
 ### Lezione introduttiva — Come scrive un’intelligenza artificiale (45-60 minuti, facoltativa)
