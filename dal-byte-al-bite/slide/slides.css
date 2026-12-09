@@ -147,3 +147,15 @@ body.laser #laser.show{display:block}
 body.laser .deck,body.laser .deck *{cursor:none!important}
 #btnLaser[aria-pressed=true]{background:#c62828}
 @media print{#laser{display:none!important}}
+
+/* ---------- simulatore del fabbisogno ---------- */
+.predlab{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;background:var(--light);border-radius:16px;padding:18px 22px}
+.predlab label{display:grid;grid-template-columns:170px 1fr 56px;align-items:center;gap:10px;font-size:18px;margin:6px 0}
+.predlab .modes{display:flex;gap:20px;font-size:18px;margin-bottom:4px}
+.predlab .modes label{display:flex;gap:6px}
+.predlab input[type=range]{width:100%;accent-color:var(--teal)}
+.predlab output{font-weight:800;text-align:right}
+.predlab select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:1px solid #b7cdcf;grid-column:2/4}
+.predlab .sub{font-size:17px;color:var(--ink);margin:10px 0 0}
+.predlab .warn{color:#a33b1d;font-weight:700;font-size:15px}
+.predlab table.t{font-size:18px}

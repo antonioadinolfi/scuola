@@ -24,9 +24,10 @@
     <div><b>14:50–15:50</b>Costruzione assistita dall'IA</div>
     <div class="p"><b>15:50–16:00</b>Pausa</div>
     <div><b>16:00–16:35</b>Validazione con la matrice dei test</div>
-    <div><b>16:35–17:10</b>Correzione e nuovi test</div>
-    <div><b>17:10–17:35</b>Microattività di educazione alla salute</div>
-    <div><b>17:35–18:00</b>Autovalutazione, rubrica, consegna finale</div>
+    <div><b>16:35–16:55</b>Correzione e nuovi test</div>
+    <div><b>16:55–17:35</b>Algoritmi predittivi: fabbisogno e menu sotto verifica</div>
+    <div><b>17:35–17:50</b>Microattività di educazione alla salute</div>
+    <div><b>17:50–18:00</b>Autovalutazione, rubrica, consegna finale</div>
   </div>
 </section>
 
@@ -159,31 +160,101 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">Correzione · 16:35 · prompt 5</div><h2>Checklist di verifica del codice</h2>
+  <div class="kicker">Correzione · 16:35–16:55 · prompt 5</div><h2>Checklist di verifica del codice</h2>
   <div class="grid2">
     <div class="box"><ul><li>Accuratezza del calcolo</li><li>Gestione dei valori zero</li><li>Unità di misura esplicite</li><li>kJ con coefficienti in kJ</li></ul></div>
     <div class="box"><ul><li>Uso da tastiera</li><li>Leggibilità su smartphone</li><li>Coerenza scientifica</li><li>Nessuna indicazione sanitaria individuale</li></ul></div>
   </div>
   <p style="margin-top:20px">Dopo <b>ogni</b> modifica si ripetono <b>tutti</b> i test e si annota che cosa è cambiato.</p>
-  <div class="ops"><div class="timer" data-min="35"></div><button class="btn" type="button" data-copy="prompt5">Copia prompt 5</button><a class="btn alt ext" href="../#test" target="_blank" rel="noopener">Scheda 3</a></div><pre class="src" id="prompt5">Esamina il codice HTML del simulatore FoodLab che ti fornirò. Controlla accuratezza del calcolo, gestione dei valori zero, unità di misura, calcolo dei kJ con i coefficienti in kJ dell'allegato XIV del Regolamento (UE) 1169/2011 (e non con la semplice conversione delle kcal), accessibilità da tastiera, leggibilità su smartphone, coerenza scientifica e assenza di indicazioni sanitarie individuali. Proponi una matrice di test con input, output atteso e risultato. Restituisci il codice completo corretto e descrivi precisamente ogni modifica. Non aggiungere API, connessioni esterne né funzionalità non richieste.</pre>
+  <div class="ops"><div class="timer" data-min="20"></div><button class="btn" type="button" data-copy="prompt5">Copia prompt 5</button><a class="btn alt ext" href="../#test" target="_blank" rel="noopener">Scheda 3</a></div><pre class="src" id="prompt5">Esamina il codice HTML del simulatore FoodLab che ti fornirò. Controlla accuratezza del calcolo, gestione dei valori zero, unità di misura, calcolo dei kJ con i coefficienti in kJ dell'allegato XIV del Regolamento (UE) 1169/2011 (e non con la semplice conversione delle kcal), accessibilità da tastiera, leggibilità su smartphone, coerenza scientifica e assenza di indicazioni sanitarie individuali. Proponi una matrice di test con input, output atteso e risultato. Restituisci il codice completo corretto e descrivi precisamente ogni modifica. Non aggiungere API, connessioni esterne né funzionalità non richieste.</pre>
 </section>
 
 <section class="slide">
-  <div class="kicker">Microattività · 17:10 · prompt 6</div><h2>Prevedi · Osserva · Spiega</h2>
+  <div class="kicker">Algoritmi predittivi · 16:55</div><h2>Che cos'è un algoritmo predittivo?</h2>
+  <div class="grid3">
+    <div class="step"><b>1 · Dati misurati</b><span>Metabolismo a riposo misurato con la calorimetria indiretta su centinaia di persone (Mifflin et al., 1990: 498 adulti).</span></div>
+    <div class="step" style="border-color:var(--gold)"><b>2 · Modello</b><span>Una regressione trova l'equazione che lega il metabolismo a peso, altezza, età e sesso.</span></div>
+    <div class="step" style="border-color:var(--coral)"><b>3 · Stima ± errore</b><span>Per una persona nuova l'equazione dà una <em>stima</em>, non una misura: ha sempre un margine di errore.</span></div>
+  </div>
+  <div class="eq" style="margin-top:22px">Fabbisogno energetico = metabolismo basale × LAF (livello di attività fisica)</div>
+  <p>Gli stessi tre passi valgono per l'IA: dati, modello, previsione. Cambia solo la complessità del modello.</p>
+  <aside class="notes">Collegamento con il machine learning senza entrarci: una regressione lineare è il più semplice dei modelli addestrati sui dati. Mifflin-St Jeor: R² = 0,71 su 498 adulti di 19–78 anni (Am J Clin Nutr 1990;51:241-7). LAF secondo FAO/WHO/UNU 2004: sedentario 1,40–1,69; attivo 1,70–1,99; molto attivo 2,00–2,40.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tre equazioni, un profilo fittizio</div><h2>Uomo, 35 anni, 75 kg, 178 cm</h2>
+  <table class="t">
+    <tr><th>Equazione</th><th>Metabolismo basale (kcal/giorno)</th><th class="n">Risultato</th></tr>
+    <tr><td>Harris-Benedict rivista (Roza e Shizgal, 1984)</td><td>88,362 + 13,397×75 + 4,799×178 − 5,677×35</td><td class="n">≈ 1749</td></tr>
+    <tr><td>Mifflin-St Jeor (1990)</td><td>10×75 + 6,25×178 − 5×35 + 5</td><td class="n">≈ 1693</td></tr>
+    <tr><td>Schofield (1985), 30–60 anni</td><td>11,472×75 + 873,1</td><td class="n">≈ 1734</td></tr>
+  </table>
+  <div class="cols" style="margin-top:18px">
+    <div class="box"><p><b>× LAF 1,85</b> (attivo, si allena 4 volte a settimana): circa <b>3130–3240 kcal</b> secondo l'equazione.</p></div>
+    <div class="box warm"><p>Le equazioni differiscono di circa 60 kcal; l'errore individuale tipico di ciascuna è di circa <b>±10%</b>, cioè ±170 kcal.</p></div>
+  </div>
+  <aside class="notes">La differenza tra equazioni è più piccola dell'errore di ciascuna sulla singola persona. Revisione sistematica di Frankenfield et al. (J Am Diet Assoc 2005;105:775-89): Mifflin-St Jeor stima il metabolismo a riposo entro il 10% del misurato nel maggior numero di persone, ma con errori rilevanti sul singolo. Harris-Benedict: precisione di circa ±14% (Roza e Shizgal 1984).</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Domanda lampo · alzata di mano</div><h2>1749, 1693 o 1734 kcal: qual è il metabolismo basale vero di quest'uomo?</h2>
+  <div class="poll" data-answer="2"><button class="opt" type="button">1693: Mifflin-St Jeor è la più affidabile</button><button class="opt" type="button">1725: la media delle tre</button><button class="opt" type="button">Nessuno lo sa: sono stime. Il valore vero si misura con la calorimetria indiretta</button></div>
+  <div class="ops"><button class="btn gold" type="button" data-poll-show>Mostra la risposta</button></div>
+  <p class="sol" style="margin-top:12px">Mifflin-St Jeor è quella che più spesso ci va vicino (entro il 10% nel maggior numero di persone), ma resta una stima. Un'app o un'IA che dà un numero «esatto» sta nascondendo l'errore.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Provate voi · profilo fittizio</div><h2>Tre algoritmi a confronto, dal vivo</h2>
+  <div class="predlab"></div>
+  <aside class="notes">Far variare un input alla volta: età (Schofield cambia solo al passaggio 29→30 anni), altezza (Schofield non la usa), sesso. Domanda: quale equazione «ignora» un dato e perché questo conta? Solo profili fittizi di adulti 18–60 anni.</aside>
+</section>
+
+<section class="slide full">
+  <h2>Il dietologo artificiale</h2>
+  <div class="figure"><img src="../img/vignetta-dietologo.svg" alt="Vignetta: Bitto dichiara un fabbisogno esatto, poi ammette che è una stima con errore del 10 per cento"></div>
+  <aside class="notes">2347 kcal ±10% = circa 2110–2580 kcal. Chiedere: quante app che usano gli studenti mostrano l'errore della stima?</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Laboratorio · 17:05–17:25 · prompt 7 · Scheda 4</div><h2>Menu personalizzato, sotto verifica</h2>
+  <div class="cols w60">
+    <div><ol>
+      <li>Chiedete all'IA fabbisogno e menu di una giornata per il <b>profilo fittizio</b> del prompt 7.</li>
+      <li>Quale equazione ha usato? Con quale LAF? Ha dichiarato l'errore?</li>
+      <li>Ricalcolate il metabolismo con il simulatore e l'energia di due pasti con l'allegato XIV.</li>
+      <li>Compilate la Scheda 4: che cosa torna, che cosa no, che cosa l'IA non può sapere.</li>
+    </ol></div>
+    <div class="box coral"><p class="big">Confine etico</p><p>Solo profili fittizi di adulti. Nessun dato di studenti. Il menu è un oggetto di verifica, non una prescrizione.</p></div>
+  </div>
+  <div class="ops"><div class="timer" data-min="20"></div><button class="btn" type="button" data-copy="prompt7">Copia prompt 7</button><a class="btn alt ext" href="../#predittivo" target="_blank" rel="noopener">Scheda 4</a></div><pre class="src" id="prompt7">Sei un assistente per docenti di scienze motorie. Considera questo PROFILO FITTIZIO di adulto, creato a scopo didattico: uomo, 35 anni, 75 kg, 178 cm, si allena 4 volte a settimana. 1) Stima il metabolismo basale e il fabbisogno energetico giornaliero: indica quale equazione predittiva usi e perché, i dati di input, il livello di attività fisica (LAF) scelto e il margine di errore della stima. 2) Proponi il menu di una giornata con le quantità in grammi; per ogni pasto indica l'energia e i grammi di carboidrati, proteine, grassi e fibre, calcolando l'energia con i coefficienti dell'allegato XIV del Regolamento (UE) 1169/2011, e mostra i passaggi. 3) Indica la fonte dei valori nutrizionali (per esempio le tabelle di composizione degli alimenti del CREA). 4) Elenca ciò che non puoi sapere di questa persona e che cambierebbe la stima. Non presentare il risultato come una prescrizione e non suggerire integratori.</pre>
+  <aside class="notes">Errori attesi dell'IA: equazione non dichiarata o Harris-Benedict originale del 1919; fabbisogno dato come numero esatto; energia dei pasti che non torna con la somma dei macronutrienti; fibre ignorate; valori nutrizionali senza fonte; integratori suggeriti senza motivo.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Estensione del prototipo · 17:25–17:35 · prompt 8</div><h2>Il simulatore impara a stimare</h2>
+  <div class="cols">
+    <div><p>Chi ha tempo aggiunge al proprio simulatore un pannello <b>«Fabbisogno stimato (profilo fittizio)»</b>:</p><ul><li>sesso, età, peso, altezza, LAF;</li><li>almeno due equazioni a confronto;</li><li>il margine di errore dichiarato;</li><li>un avviso che non vale per i minori.</li></ul></div>
+    <div class="box"><p class="big">Test</p><p>Uomo, 35 anni, 75 kg, 178 cm: Mifflin-St Jeor ≈ 1693 kcal, Harris-Benedict rivista ≈ 1749 kcal.</p></div>
+  </div>
+  <div class="ops"><div class="timer" data-min="10"></div><button class="btn" type="button" data-copy="prompt8">Copia prompt 8</button><a class="btn alt ext" href="../#predittivo" target="_blank" rel="noopener">Prompt nella pagina</a></div><pre class="src" id="prompt8">Ho un simulatore in un unico file HTML che ti fornirò. Aggiungi un pannello «Fabbisogno stimato (profilo fittizio)» con: sesso, età (solo 18–60 anni), peso in kg, altezza in cm e livello di attività fisica (LAF: 1,55 sedentario o leggero; 1,85 attivo; 2,20 molto attivo, secondo FAO/WHO/UNU 2004). Calcola il metabolismo basale con l'equazione di Mifflin-St Jeor (uomini: 10×peso + 6,25×altezza − 5×età + 5; donne: stessa formula − 161) e con l'equazione di Harris-Benedict rivista da Roza e Shizgal (uomini: 88,362 + 13,397×peso + 4,799×altezza − 5,677×età; donne: 447,593 + 9,247×peso + 3,098×altezza − 4,330×età), poi il fabbisogno = metabolismo basale × LAF. Mostra i risultati affiancati, la differenza tra le due equazioni e un intervallo di ±10% per Mifflin-St Jeor. Aggiungi l'avviso: «Profilo fittizio. Le equazioni sono stime per adulti, non valgono per i minori e non sostituiscono una valutazione professionale.» Non modificare il resto del simulatore. Dopo il codice indica tre test con i risultati attesi.</pre>
+</section>
+
+<section class="slide">
+  <div class="kicker">Microattività · 17:35–17:50 · prompt 6</div><h2>Prevedi · Osserva · Spiega</h2>
   <div class="grid3">
     <div class="step"><b>Prevedi</b><span>Per l'energia di una barretta (158 kcal) servono più minuti di camminata svelta o di pallacanestro?</span></div>
     <div class="step" style="border-color:var(--gold)"><b>Osserva</b><span>Pannello «Energia in movimento»: circa 27 minuti contro circa 17 (adulto di 70 kg).</span></div>
     <div class="step" style="border-color:var(--coral)"><b>Spiega</b><span>Che cosa misura il MET? Perché il calcolo non vale uguale per tutti? Che cosa trascura il modello?</span></div>
   </div>
-  <div class="box warm" style="margin-top:22px"><p>Aggancio alla salute: lettura consapevole delle etichette con <b>valori di popolazione</b> (linee guida CREA, LARN). Nessun calcolo di fabbisogni personali.</p></div>
-  <div class="ops"><div class="timer" data-min="25"></div><button class="btn" type="button" data-copy="prompt6">Copia prompt 6</button><a class="btn alt ext" href="../#microattivita" target="_blank" rel="noopener">Consegna finale</a></div><pre class="src" id="prompt6">Sei un co-progettista di didattica delle Scienze naturali. A partire da un simulatore che calcola l'energia di una porzione dai grammi di carboidrati, proteine, grassi e fibre, progetta una microattività di 20 minuti di educazione alla salute per una classe del liceo scientifico, adatta a una lezione di scienze motorie, con struttura prevedi-osserva-spiega. Puoi collegare l'energia della porzione all'intensità delle attività (valori MET del 2024 Adult Compendium of Physical Activities), evitando la logica del «compensare» il cibo con l'esercizio. Prevedi: una previsione da formulare, un input da variare, che cosa osservare, tre domande di spiegazione graduate e un limite del modello da discutere. Usa soltanto valori di riferimento generali di popolazione e non formulare indicazioni dietetiche individuali. Indica le fonti istituzionali da consultare.</pre>
+  <div class="box warm" style="margin-top:22px"><p>Aggancio alla salute: lettura consapevole delle etichette con <b>valori di popolazione</b> (linee guida CREA, LARN). Il fabbisogno si stima solo per profili fittizi, mai per gli studenti.</p></div>
+  <div class="ops"><div class="timer" data-min="15"></div><button class="btn" type="button" data-copy="prompt6">Copia prompt 6</button><a class="btn alt ext" href="../#microattivita" target="_blank" rel="noopener">Consegna finale</a></div><pre class="src" id="prompt6">Sei un co-progettista di didattica delle Scienze naturali. A partire da un simulatore che calcola l'energia di una porzione dai grammi di carboidrati, proteine, grassi e fibre, progetta una microattività di 20 minuti di educazione alla salute per una classe del liceo scientifico, adatta a una lezione di scienze motorie, con struttura prevedi-osserva-spiega. Puoi collegare l'energia della porzione all'intensità delle attività (valori MET del 2024 Adult Compendium of Physical Activities), evitando la logica del «compensare» il cibo con l'esercizio. Prevedi: una previsione da formulare, un input da variare, che cosa osservare, tre domande di spiegazione graduate e un limite del modello da discutere. Usa soltanto valori di riferimento generali di popolazione e non formulare indicazioni dietetiche individuali. Indica le fonti istituzionali da consultare.</pre>
   <aside class="notes">Chiedere a ciascuna coppia una seconda variante, ad esempio con le fibre in modalità UE.</aside>
 </section>
 
 <section class="slide">
-  <div class="kicker">Valutazione · 17:35</div><h2>Autovalutazione e rubrica</h2>
+  <div class="kicker">Valutazione · 17:50</div><h2>Autovalutazione e rubrica</h2>
   <div class="cols">
-    <div class="box"><p class="big">13 quesiti</p><p>Nella sezione «Verifica» della pagina. Suggerimenti senza soluzioni. Obiettivo: almeno il <b>70%</b>.</p><div class="ops"><a class="btn alt ext" href="../#verifica" target="_blank" rel="noopener">Apri l'autovalutazione</a></div></div>
+    <div class="box"><p class="big">14 quesiti</p><p>Nella sezione «Verifica» della pagina. Suggerimenti senza soluzioni. Obiettivo: almeno il <b>70%</b>. Si può completare anche dopo la lezione.</p><div class="ops"><a class="btn alt ext" href="../#verifica" target="_blank" rel="noopener">Apri l'autovalutazione</a></div></div>
     <div><table class="t">
       <tr><th>Criterio (0–2)</th></tr>
       <tr><td>Correttezza scientifica</td></tr><tr><td>Tracciabilità</td></tr><tr><td>Verifica dei risultati</td></tr>
@@ -194,9 +265,9 @@
 
 <section class="slide title">
   <div class="cols w60" style="align-items:center">
-    <div><div class="kicker">Consegna finale · 17:50</div>
+    <div><div class="kicker">Consegna finale · 17:55</div>
       <h1 style="font-size:58px">Che cosa porto in classe</h1>
-      <ul style="color:#fff"><li>Simulatore HTML validato</li><li>Matrice dei test compilata</li><li>Microattività prevedi-osserva-spiega</li><li>Il ciclo della verifica, per ogni uso dell'IA</li></ul>
+      <ul style="color:#fff"><li>Simulatore HTML validato</li><li>Matrice dei test compilata</li><li>Microattività prevedi-osserva-spiega</li><li>Un algoritmo predittivo messo alla prova</li><li>Il ciclo della verifica, per ogni uso dell'IA</li></ul>
       <p style="margin-top:16px">Grazie! Esportate gli elaborati e caricateli nella cartella di consegna.</p></div>
     <img src="../img/mascotte.svg" alt="Bitto e la Prof salutano" style="width:100%;border-radius:18px">
   </div>
