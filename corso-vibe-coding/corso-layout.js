@@ -16,14 +16,14 @@
  const stepsSection=sections.find(s=>s.getAttribute('aria-label')==='Attività guidate');
  const where=s=>{
   if(s===stepsSection)return 'fare';
-  if(['tecniche','la-tua-disciplina','laboratorio-prompt','prova-app'].includes(s.id))return 'fare';
+  if(['tecniche','la-tua-disciplina','laboratorio-prompt','prova-app','jam-session','pubblica'].includes(s.id))return 'fare';
   if(s.classList.contains('panel')&&!s.id)return 'fare';
   if(s.id==='in-classe')return 'classe';
   if(s.id==='test-finale')return 'test';
   if(['materiali','fonti'].includes(s.id))return 'materiali';
   return 'capire';
  };
- const ORDER={fare:[stepsSection,'la-tua-disciplina','laboratorio-prompt','prova-app','tecniche','__panel']};
+ const ORDER={fare:[stepsSection,'jam-session','pubblica','la-tua-disciplina','laboratorio-prompt','prova-app','tecniche','__panel']};
 
  // ---- struttura: barra schede, indice, pannelli
  const shell=document.createElement('div');shell.className='lv2-shell';
