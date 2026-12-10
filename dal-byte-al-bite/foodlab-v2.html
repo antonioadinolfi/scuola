@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodLab v2 — Simulatore di Energia Nutrizionale e Movimento (Adult & Youth)</title>
+  <style>
+    :root {
+      --bg-page: #f4f7f8;
+      --bg-card: #ffffff;
+      --primary: #0f4c5c;
+      --primary-light: #e0f2f1;
+      --accent: #008080;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --c-carb: #2563eb;
+      --c-prot: #059669;
+      --c-fat: #d97706;
+      --c-fib: #7c3aed;
+      --c-pol: #db2777;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(15, 76, 92, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 1rem;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1.5rem 2rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #99f6e4;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin-top: 0.25rem;
+    }
+
+    .btn-reset {
+      background-color: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-reset:hover {
+      background-color: #e0f2f1;
+    }
+
+    .btn-reset:active {
+      transform: scale(0.98);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section.card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    section.full-width {
+      grid-column: 1 / -1;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 1.25rem;
+      background-color: #f8fafc;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .mode-option input[type="radio"] {
+      accent-color: var(--accent);
+      width: 1.1rem;
+      height: 1.1rem;
+      cursor: pointer;
+    }
+
+    .control-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .control-group.hidden, .hidden {
+      display: none !important;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .nutrient-label {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .coeff-badge {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .value-display {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    input[type="number"].num-input {
+      width: 72px;
+      padding: 0.3rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .energy-hero {
+      background-color: var(--primary-light);
+      border-left: 5px solid var(--accent);
+      padding: 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .energy-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.8px;
+    }
+
+    .energy-values {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin: 0.25rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .energy-kj {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f766e;
+    }
+
+    .energy-ref {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .mass-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .chart-container {
+      margin-top: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 28px;
+      background-color: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 1rem;
+    }
+
+    .bar-segment {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .breakdown-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0.6rem;
+      background-color: #f8fafc;
+      border-radius: 6px;
+    }
+
+    .breakdown-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    .breakdown-right {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .breakdown-right strong {
+      color: var(--text-main);
+    }
+
+    /* Pannello Energia in movimento */
+    .youth-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.1rem;
+    }
+
+    @media (max-width: 600px) {
+      .youth-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .motion-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 1fr;
+      gap: 1.25rem;
+      align-items: end;
+    }
+
+    @media (max-width: 768px) {
+      .motion-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-block label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    select, input[type="number"].mass-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.93rem;
+      background-color: #ffffff;
+      color: var(--text-main);
+    }
+
+    .motion-result {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+
+    .motion-time {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #b45309;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .motion-rate {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .formula-caption {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background-color: #f8fafc;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .pedagogical-note {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background-color: #fffbeb;
+      border-left: 4px solid #d97706;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+
+    .limits-list {
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="kicker">Scienze Naturali &bull; Laboratorio Digitale</span>
+        <h1>FoodLab</h1>
+        <p>Simulatore didattico per il calcolo dell'energia teorica degli alimenti e l'equivalenza metabolica</p>
+      </div>
+      <button type="button" id="btnReset" class="btn-reset">Ripristina valori (Reset)</button>
+    </header>
+
+    <main>
+      <!-- Sezione 1: Composizione della porzione -->
+      <section class="card" aria-labelledby="heading-input">
+        <h2 id="heading-input">1. Composizione della porzione (g)</h2>
+
+        <div class="mode-switch" role="radiogroup" aria-label="Modello di calcolo energetico">
+          <label class="mode-option">
+            <input type="radio" name="calcMode" value="atwater" checked>
+            <span>Modello base 4–4–9</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="calcMode" value="eu">
+            <span>Coefficienti UE (Reg. 1169/2011)</span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="carbSlider" class="nutrient-label">
+              <span class="dot" style="background-color: var(--c-carb);"></span>
+              Carboidrati disponibili
+              <span class="coeff-badge" id="coeffCarb">(4 kcal/g)</span>
+            </label>
+            <span class="value-display"><span id="carbOut">7,2</span> g</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="carbSlider" min="0" max="100" step="0.1" value="7.2">
+            <input type="number" id="carbNum" class="num-input" min="0" max="100" step="0.1" value="7.2" aria-label="Grammi di carboidrati disponibili">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="protSlider" class="nutrient-label">
+              <span class="dot" style="background-color: var(--c-prot);"></span>
+              Proteine
+              <span class="coeff-badge" id="coeffProt">(4 kcal/g)</span>
+            </label>
+            <span class="value-display"><span id="protOut">12,0</span> g</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="protSlider" min="0" max="100" step="0.1" value="12.0">
+            <input type="number" id="protNum" class="num-input" min="0" max="100" step="0.1" value="12.0" aria-label="Grammi di proteine">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="fatSlider" class="nutrient-label">
+              <span class="dot" style="background-color: var(--c-fat);"></span>
+              Grassi (Lipidi)
+              <span class="coeff-badge" id="coeffFat">(9 kcal/g)</span>
+            </label>
+            <span class="value-display"><span id="fatOut">6,0</span> g</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="fatSlider" min="0" max="100" step="0.1" value="6.0">
+            <input type="number" id="fatNum" class="num-input" min="0" max="100" step="0.1" value="6.0" aria-label="Grammi di grassi">
+          </div>
+        </div>
+
+        <div class="control-group eu-only hidden">
+          <div class="control-header">
+            <label for="fibSlider" class="nutrient-label">
+              <span class="dot" style="background-color: var(--c-fib);"></span>
+              Fibre alimentari
+              <span class="coeff-badge">(2 kcal/g &bull; 8 kJ/g)</span>
+            </label>
+            <span class="value-display"><span id="fibOut">4,0</span> g</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="fibSlider" min="0" max="100" step="0.1" value="4.0">
+            <input type="number" id="fibNum" class="num-input" min="0" max="100" step="0.1" value="4.0" aria-label="Grammi di fibre alimentari">
+          </div>
+        </div>
+
+        <div class="control-group eu-only hidden">
+          <div class="control-header">
+            <label for="polSlider" class="nutrient-label">
+              <span class="dot" style="background-color: var(--c-pol);"></span>
+              Polioli (polialcoli)
+              <span class="coeff-badge">(2,4 kcal/g &bull; 10 kJ/g)</span>
+            </label>
+            <span class="value-display"><span id="polOut">8,0</span> g</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="polSlider" min="0" max="100" step="0.1" value="8.0">
+            <input type="number" id="polNum" class="num-input" min="0" max="100" step="0.1" value="8.0" aria-label="Grammi di polioli">
+          </div>
+        </div>
+      </section>
+
+      <!-- Sezione 2: Output energetico -->
+      <section class="card" aria-labelledby="heading-output">
+        <h2 id="heading-output">2. Energia teorica e ripartizione</h2>
+
+        <div class="energy-hero">
+          <div class="energy-kicker">Energia totale stimata</div>
+          <div class="energy-values">
+            <span id="totalKcal">130,8</span> kcal
+            <span id="kjWrapper" class="energy-kj hidden">&bull; <span id="totalKj">548</span> kJ</span>
+          </div>
+          <p class="energy-ref">
+            Pari al <strong id="refPercent">6,5%</strong> dell'assunzione di riferimento di un adulto medio (<strong>2000 kcal</strong>)
+          </p>
+          <p class="mass-summary">
+            Massa nutrienti considerati: <strong id="totalMass">25,2</strong> g
+          </p>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-title">Ripartizione energetica per nutriente (% sulle kcal totali)</div>
+          <div class="stacked-bar" role="img" aria-label="Grafico a barre impilate della ripartizione energetica">
+            <div id="barCarb" class="bar-segment" style="background-color: var(--c-carb); width: 22.02%;"></div>
+            <div id="barProt" class="bar-segment" style="background-color: var(--c-prot); width: 36.70%;"></div>
+            <div id="barFat" class="bar-segment" style="background-color: var(--c-fat); width: 41.28%;"></div>
+            <div id="barFib" class="bar-segment" style="background-color: var(--c-fib); width: 0%;"></div>
+            <div id="barPol" class="bar-segment" style="background-color: var(--c-pol); width: 0%;"></div>
+          </div>
+
+          <ul class="breakdown-list">
+            <li class="breakdown-item">
+              <span class="breakdown-left"><span class="dot" style="background-color: var(--c-carb);"></span>Carboidrati</span>
+              <span class="breakdown-right"><strong id="kcalCarb">28,8</strong> kcal (<span id="pctCarb">22,0</span>%)</span>
+            </li>
+            <li class="breakdown-item">
+              <span class="breakdown-left"><span class="dot" style="background-color: var(--c-prot);"></span>Proteine</span>
+              <span class="breakdown-right"><strong id="kcalProt">48,0</strong> kcal (<span id="pctProt">36,7</span>%)</span>
+            </li>
+            <li class="breakdown-item">
+              <span class="breakdown-left"><span class="dot" style="background-color: var(--c-fat);"></span>Grassi</span>
+              <span class="breakdown-right"><strong id="kcalFat">54,0</strong> kcal (<span id="pctFat">41,3</span>%)</span>
+            </li>
+            <li class="breakdown-item eu-only hidden">
+              <span class="breakdown-left"><span class="dot" style="background-color: var(--c-fib);"></span>Fibre</span>
+              <span class="breakdown-right"><strong id="kcalFib">0,0</strong> kcal (<span id="pctFib">0,0</span>%)</span>
+            </li>
+            <li class="breakdown-item eu-only hidden">
+              <span class="breakdown-left"><span class="dot" style="background-color: var(--c-pol);"></span>Polioli</span>
+              <span class="breakdown-right"><strong id="kcalPol">0,0</strong> kcal (<span id="pctPol">0,0</span>%)</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Sezione 3: Energia in movimento (Adult & Youth Compendium) -->
+      <section class="card full-width" aria-labelledby="heading-motion">
+        <h2 id="heading-motion">3. Energia in movimento</h2>
+
+        <div class="mode-switch" role="radiogroup" aria-label="Repertorio metabolico di riferimento">
+          <label class="mode-option">
+            <input type="radio" name="compendiumMode" value="adult" checked>
+            <span>2024 Adult Compendium (19–59 anni &bull; MET)</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="compendiumMode" value="youth">
+            <span>Youth Compendium (6–18 anni &bull; MET<sub>y</sub> scolastici)</span>
+          </label>
+        </div>
+
+        <!-- Controlli specifici Youth Compendium -->
+        <div id="youthControls" class="youth-controls hidden">
+          <div class="field-block">
+            <label for="ageGroupSelect">Fascia d'età scolastica (Youth Compendium)</label>
+            <select id="ageGroupSelect">
+              <option value="6-9">6–9 anni (Scuola Primaria)</option>
+              <option value="10-12">10–12 anni (Scuola Secondaria I grado)</option>
+              <option value="13-15" selected>13–15 anni (Biennio Secondaria II grado)</option>
+              <option value="16-18">16–18 anni (Triennio Secondaria II grado)</option>
+            </select>
+          </div>
+          <div class="field-block">
+            <label for="sexSelect">Sesso biologico (per BMR Schofield)</label>
+            <select id="sexSelect">
+              <option value="M">Maschio (M)</option>
+              <option value="F">Femmina (F)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="motion-grid">
+          <div class="field-block">
+            <label for="activitySelect">Attività fisica e intensità</label>
+            <select id="activitySelect"></select>
+          </div>
+
+          <div class="field-block">
+            <label for="bodyMassInput">Massa corporea di riferimento (kg)</label>
+            <input type="number" id="bodyMassInput" class="mass-input" min="15" max="250" step="0.5" value="70">
+          </div>
+
+          <div class="motion-result">
+            <div class="energy-kicker">Tempo equivalente</div>
+            <div class="motion-time">&approx; <span id="eqMinutes">11,5</span> min</div>
+            <div class="motion-rate" id="motionRateDetail">Dispendio lordo: <strong>11,39</strong> kcal/min</div>
+          </div>
+        </div>
+
+        <div id="formulaCaption" class="formula-caption">
+          Formula Adult: <code>kcal/min = MET &times; 3,5 &times; massa (kg) / 200</code>
+        </div>
+
+        <aside class="pedagogical-note">
+          <strong>Nota educativa — Niente «debiti» con il cibo:</strong> Il confronto tra energia introdotta con gli alimenti e minuti di attività fisica serve esclusivamente a visualizzare le grandezze del bilancio energetico. L'esercizio fisico è fondamentale per la salute e il benessere, ma non va mai vissuto come una punizione o uno strumento obbligatorio per «compensare» o «smaltire» ciò che si mangia.
+        </aside>
+      </section>
+
+      <!-- Sezione 4: Limiti del modello -->
+      <section class="card full-width" aria-labelledby="heading-limits">
+        <h2 id="heading-limits">4. Limiti del modello scientifico</h2>
+        <ul class="limits-list">
+          <li>
+            <strong>Fattori di conversione medi:</strong> I coefficienti 4–4–9 kcal/g (sistema di Atwater) e i fattori dell'Allegato XIV UE (17, 17, 37, 8, 10 kJ/g) sono valori convenzionali medi. L'energia effettivamente metabolizzabile varia in base alla matrice alimentare, alla cottura e alla digeribilità individuale.
+          </li>
+          <li>
+            <strong>Effetto termico degli alimenti:</strong> Il calcolo non distingue l'energia spesa dall'organismo per digerire, assorbire e trasformare i nutrienti (termogenesi indotta dalla dieta, particolarmente elevata per le proteine).
+          </li>
+          <li>
+            <strong>Differenza tra MET (adulti) e MET<sub>y</sub> (giovani):</strong> Per gli adulti (19–59 anni) il dispendio lordo usa lo standard fisso <code>3,5 mL O<sub>2</sub>/kg/min</code>. Per bambini e adolescenti (6–18 anni) il metabolismo basale per kg è più elevato: lo <em>Youth Compendium</em> (NCCOR) utilizza valori <strong>MET<sub>y</sub></strong> specifici per fascia d'età moltiplicati per il metabolismo basale (BMR) stimato tramite le equazioni di Schofield.
+          </li>
+          <li>
+            <strong>Finalità esclusivamente didattica:</strong> Le assunzioni di riferimento (2000 kcal) e le stime calcolate rappresentano valori medi di popolazione e non costituiscono indicazioni nutrizionali o sanitarie individuali.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      FoodLab &bull; Simulatore didattico di Scienze Naturali &bull; Calcoli basati su Reg. (UE) 1169/2011, 2024 Adult Compendium e NCCOR Youth Compendium of Physical Activities.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Dati 2024 Adult Compendium of Physical Activities
+      const ADULT_ACTIVITIES = [
+        { id: "walk",   name: "Camminata a passo svelto (5,6–6,3 km/h)", met: 4.8 },
+        { id: "swim",   name: "Nuoto, stile libero lento", met: 5.8 },
+        { id: "soccer", name: "Calcio, partita amatoriale", met: 7.0 },
+        { id: "basket", name: "Pallacanestro, generale", met: 7.5 },
+        { id: "run8",   name: "Corsa a circa 8 km/h", met: 8.5 },
+        { id: "run10",  name: "Corsa a circa 10 km/h", met: 9.3 }
+      ];
+
+      // Dati ufficiali NCCOR Youth Compendium of Physical Activities (METy per fasce d'età)
+      const YOUTH_ACTIVITIES = [
+        { id: "walk",   name: "Camminata a passo svelto (Walk Self-Paced Brisk)", mety: { "6-9": 4.6, "10-12": 5.0, "13-15": 5.1, "16-18": 5.5 } },
+        { id: "swim",   name: "Nuoto, ritmo libero (Swimming - Self-Selected Pace)", mety: { "6-9": 7.0, "10-12": 8.5, "13-15": 9.5, "16-18": 9.3 } },
+        { id: "basket", name: "Pallacanestro, partita (Basketball - Game)", mety: { "6-9": 6.2, "10-12": 7.8, "13-15": 7.3, "16-18": 6.2 } },
+        { id: "soccer", name: "Calcio, partita (Soccer - Game)", mety: { "6-9": 8.5, "10-12": 8.5, "13-15": 9.0, "16-18": 8.3 } },
+        { id: "run8",   name: "Corsa a circa 8 km/h (Run 5.0 mph)", mety: { "6-9": 7.1, "10-12": 8.1, "13-15": 8.8, "16-18": 9.0 } },
+        { id: "run10",  name: "Corsa a circa 10 km/h (Run 6.0 mph)", mety: { "6-9": 8.4, "10-12": 8.8, "13-15": 10.3, "16-18": 10.6 } }
+      ];
+
+      // Masse di riferimento indicative per età (modificabili dall'utente)
+      const DEFAULT_YOUTH_MASS = {
+        "6-9": 28,
+        "10-12": 40,
+        "13-15": 55,
+        "16-18": 65
+      };
+
+      const DEFAULTS = {
+        mode: "atwater",
+        carb: 7.2,
+        prot: 12.0,
+        fat: 6.0,
+        fib: 4.0,
+        pol: 8.0,
+        compendium: "adult",
+        ageGroup: "13-15",
+        sex: "M",
+        activityId: "run10",
+        adultMass: 70
+      };
+
+      // Riferimenti DOM
+      const modeRadios = document.querySelectorAll('input[name="calcMode"]');
+      const compendiumRadios = document.querySelectorAll('input[name="compendiumMode"]');
+      const btnReset = document.getElementById("btnReset");
+
+      const controls = {
+        carb: { slider: document.getElementById("carbSlider"), num: document.getElementById("carbNum"), out: document.getElementById("carbOut") },
+        prot: { slider: document.getElementById("protSlider"), num: document.getElementById("protNum"), out: document.getElementById("protOut") },
+        fat:  { slider: document.getElementById("fatSlider"),  num: document.getElementById("fatNum"),  out: document.getElementById("fatOut") },
+        fib:  { slider: document.getElementById("fibSlider"),  num: document.getElementById("fibNum"),  out: document.getElementById("fibOut") },
+        pol:  { slider: document.getElementById("polSlider"),  num: document.getElementById("polNum"),  out: document.getElementById("polOut") }
+      };
+
+      const euElements = document.querySelectorAll(".eu-only");
+      const kjWrapper = document.getElementById("kjWrapper");
+      const coeffCarb = document.getElementById("coeffCarb");
+      const coeffProt = document.getElementById("coeffProt");
+      const coeffFat = document.getElementById("coeffFat");
+
+      const totalKcalEl = document.getElementById("totalKcal");
+      const totalKjEl = document.getElementById("totalKj");
+      const refPercentEl = document.getElementById("refPercent");
+      const totalMassEl = document.getElementById("totalMass");
+
+      const bars = {
+        carb: document.getElementById("barCarb"),
+        prot: document.getElementById("barProt"),
+        fat:  document.getElementById("barFat"),
+        fib:  document.getElementById("barFib"),
+        pol:  document.getElementById("barPol")
+      };
+
+      const breakdown = {
+        carb: { kcal: document.getElementById("kcalCarb"), pct: document.getElementById("pctCarb") },
+        prot: { kcal: document.getElementById("kcalProt"), pct: document.getElementById("pctProt") },
+        fat:  { kcal: document.getElementById("kcalFat"),  pct: document.getElementById("pctFat") },
+        fib:  { kcal: document.getElementById("kcalFib"),  pct: document.getElementById("pctFib") },
+        pol:  { kcal: document.getElementById("kcalPol"),  pct: document.getElementById("pctPol") }
+      };
+
+      const youthControls = document.getElementById("youthControls");
+      const ageGroupSelect = document.getElementById("ageGroupSelect");
+      const sexSelect = document.getElementById("sexSelect");
+      const activitySelect = document.getElementById("activitySelect");
+      const bodyMassInput = document.getElementById("bodyMassInput");
+      const eqMinutesEl = document.getElementById("eqMinutes");
+      const motionRateDetail = document.getElementById("motionRateDetail");
+      const formulaCaption = document.getElementById("formulaCaption");
+
+      function fmt(num, decimals) {
+        return num.toLocaleString("it-IT", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function getCalcMode() {
+        const checked = document.querySelector('input[name="calcMode"]:checked');
+        return checked ? checked.value : "atwater";
+      }
+
+      function getCompendiumMode() {
+        const checked = document.querySelector('input[name="compendiumMode"]:checked');
+        return checked ? checked.value : "adult";
+      }
+
+      function clamp(val, min, max) {
+        if (isNaN(val)) return min;
+        return Math.min(Math.max(val, min), max);
+      }
+
+      // Calcolo BMR (kcal/min) secondo le equazioni di Schofield adottate dal NCCOR Youth Compendium
+      function computeSchofieldBMRPerMin(ageGroup, sex, weightKg) {
+        let bmrDay = 0;
+        if (ageGroup === "6-9") {
+          bmrDay = sex === "M"
+            ? (22.706 * weightKg + 504.3)
+            : (20.315 * weightKg + 485.9);
+        } else {
+          // 10-12, 13-15, 16-18 rientrano nella fascia Schofield 10-18 anni
+          bmrDay = sex === "M"
+            ? (17.686 * weightKg + 658.2)
+            : (13.384 * weightKg + 692.6);
+        }
+        return bmrDay / 1440;
+      }
+
+      // Popola il menu a tendina delle attività in base al Compendium attivo
+      function populateActivities(preserveId) {
+        const currentId = preserveId || activitySelect.value || DEFAULTS.activityId;
+        const isYouth = getCompendiumMode() === "youth";
+        const ageGroup = ageGroupSelect.value;
+
+        activitySelect.innerHTML = "";
+
+        if (!isYouth) {
+          ADULT_ACTIVITIES.forEach((act) => {
+            const opt = document.createElement("option");
+            opt.value = act.id;
+            opt.textContent = `${act.name} — ${fmt(act.met, 1)} MET`;
+            if (act.id === currentId) opt.selected = true;
+            activitySelect.appendChild(opt);
+          });
+        } else {
+          YOUTH_ACTIVITIES.forEach((act) => {
+            const valMety = act.mety[ageGroup];
+            const opt = document.createElement("option");
+            opt.value = act.id;
+            opt.textContent = `${act.name} — ${fmt(valMety, 1)} METy`;
+            if (act.id === currentId) opt.selected = true;
+            activitySelect.appendChild(opt);
+          });
+        }
+      }
+
+      // Sincronizzazione slider <-> input numerico
+      Object.keys(controls).forEach((key) => {
+        const { slider, num, out } = controls[key];
+
+        slider.addEventListener("input", () => {
+          const val = parseFloat(slider.value);
+          num.value = val.toFixed(1);
+          out.textContent = fmt(val, 1);
+          updateSimulation();
+        });
+
+        num.addEventListener("input", () => {
+          let val = clamp(parseFloat(num.value), 0, 100);
+          slider.value = val;
+          out.textContent = fmt(val, 1);
+          updateSimulation();
+        });
+
+        num.addEventListener("blur", () => {
+          let val = clamp(parseFloat(num.value), 0, 100);
+          num.value = val.toFixed(1);
+          slider.value = val;
+          out.textContent = fmt(val, 1);
+          updateSimulation();
+        });
+      });
+
+      modeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const isEU = getCalcMode() === "eu";
+          euElements.forEach((el) => el.classList.toggle("hidden", !isEU));
+          kjWrapper.classList.toggle("hidden", !isEU);
+
+          if (isEU) {
+            coeffCarb.textContent = "(4 kcal/g • 17 kJ/g)";
+            coeffProt.textContent = "(4 kcal/g • 17 kJ/g)";
+            coeffFat.textContent  = "(9 kcal/g • 37 kJ/g)";
+          } else {
+            coeffCarb.textContent = "(4 kcal/g)";
+            coeffProt.textContent = "(4 kcal/g)";
+            coeffFat.textContent  = "(9 kcal/g)";
+          }
+          updateSimulation();
+        });
+      });
+
+      compendiumRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const isYouth = getCompendiumMode() === "youth";
+          youthControls.classList.toggle("hidden", !isYouth);
+
+          if (isYouth) {
+            bodyMassInput.value = DEFAULT_YOUTH_MASS[ageGroupSelect.value];
+          } else {
+            bodyMassInput.value = DEFAULTS.adultMass;
+          }
+
+          populateActivities(activitySelect.value);
+          updateSimulation();
+        });
+      });
+
+      ageGroupSelect.addEventListener("change", () => {
+        bodyMassInput.value = DEFAULT_YOUTH_MASS[ageGroupSelect.value];
+        populateActivities(activitySelect.value);
+        updateSimulation();
+      });
+
+      sexSelect.addEventListener("change", updateSimulation);
+      activitySelect.addEventListener("change", updateSimulation);
+      bodyMassInput.addEventListener("input", updateSimulation);
+
+      btnReset.addEventListener("click", () => {
+        document.querySelector(`input[name="calcMode"][value="${DEFAULTS.mode}"]`).checked = true;
+        euElements.forEach((el) => el.classList.add("hidden"));
+        kjWrapper.classList.add("hidden");
+        coeffCarb.textContent = "(4 kcal/g)";
+        coeffProt.textContent = "(4 kcal/g)";
+        coeffFat.textContent  = "(9 kcal/g)";
+
+        ["carb", "prot", "fat", "fib", "pol"].forEach((key) => {
+          const val = DEFAULTS[key];
+          controls[key].slider.value = val;
+          controls[key].num.value = val.toFixed(1);
+          controls[key].out.textContent = fmt(val, 1);
+        });
+
+        document.querySelector(`input[name="compendiumMode"][value="${DEFAULTS.compendium}"]`).checked = true;
+        youthControls.classList.add("hidden");
+        ageGroupSelect.value = DEFAULTS.ageGroup;
+        sexSelect.value = DEFAULTS.sex;
+        bodyMassInput.value = DEFAULTS.adultMass;
+        populateActivities(DEFAULTS.activityId);
+
+        updateSimulation();
+      });
+
+      function updateSimulation() {
+        const isEU = getCalcMode() === "eu";
+
+        const c = clamp(parseFloat(controls.carb.slider.value), 0, 100);
+        const p = clamp(parseFloat(controls.prot.slider.value), 0, 100);
+        const g = clamp(parseFloat(controls.fat.slider.value), 0, 100);
+        const f = isEU ? clamp(parseFloat(controls.fib.slider.value), 0, 100) : 0;
+        const pol = isEU ? clamp(parseFloat(controls.pol.slider.value), 0, 100) : 0;
+
+        const eCarb = 4 * c;
+        const eProt = 4 * p;
+        const eFat  = 9 * g;
+        const eFib  = isEU ? 2 * f : 0;
+        const ePol  = isEU ? 2.4 * pol : 0;
+
+        const totalKcal = eCarb + eProt + eFat + eFib + ePol;
+        const totalKj = (17 * c) + (17 * p) + (37 * g) + (8 * f) + (10 * pol);
+        const totalMass = c + p + g + f + pol;
+        const refPct = (totalKcal / 2000) * 100;
+
+        totalKcalEl.textContent = fmt(totalKcal, 1);
+        totalKjEl.textContent = fmt(totalKj, 0);
+        refPercentEl.textContent = fmt(refPct, 1) + "%";
+        totalMassEl.textContent = fmt(totalMass, 1);
+
+        const energies = { carb: eCarb, prot: eProt, fat: eFat, fib: eFib, pol: ePol };
+
+        Object.keys(energies).forEach((key) => {
+          const valKcal = energies[key];
+          const pct = totalKcal > 0 ? (valKcal / totalKcal) * 100 : 0;
+          bars[key].style.width = pct.toFixed(2) + "%";
+          breakdown[key].kcal.textContent = fmt(valKcal, 1);
+          breakdown[key].pct.textContent = fmt(pct, 1);
+        });
+
+        // Calcolo Energia in movimento (Adult vs Youth Compendium)
+        const isYouth = getCompendiumMode() === "youth";
+        const selectedId = activitySelect.value || DEFAULTS.activityId;
+        const massKg = clamp(parseFloat(bodyMassInput.value) || (isYouth ? 55 : 70), 15, 250);
+
+        let kcalPerMin = 0;
+
+        if (!isYouth) {
+          const act = ADULT_ACTIVITIES.find((a) => a.id === selectedId) || ADULT_ACTIVITIES[5];
+          kcalPerMin = (act.met * 3.5 * massKg) / 200;
+          motionRateDetail.innerHTML = `Dispendio lordo: <strong>${fmt(kcalPerMin, 2)}</strong> kcal/min`;
+          formulaCaption.innerHTML = `Formula Adult: <code>kcal/min = MET (${fmt(act.met, 1)}) &times; 3,5 &times; massa (${fmt(massKg, 1)} kg) / 200</code>`;
+        } else {
+          const ageGroup = ageGroupSelect.value;
+          const sex = sexSelect.value;
+          const act = YOUTH_ACTIVITIES.find((a) => a.id === selectedId) || YOUTH_ACTIVITIES[5];
+          const mety = act.mety[ageGroup];
+          const bmrPerMin = computeSchofieldBMRPerMin(ageGroup, sex, massKg);
+          kcalPerMin = mety * bmrPerMin;
+
+          motionRateDetail.innerHTML = `Dispendio: <strong>${fmt(kcalPerMin, 2)}</strong> kcal/min (BMR: ${fmt(bmrPerMin, 2)} kcal/min)`;
+          formulaCaption.innerHTML = `Formula Youth (NCCOR): <code>kcal/min = MET<sub>y</sub> (${fmt(mety, 1)}) &times; BMR<sub>Schofield</sub> (${fmt(bmrPerMin, 2)} kcal/min)</code>`;
+        }
+
+        const minutes = kcalPerMin > 0 ? totalKcal / kcalPerMin : 0;
+        eqMinutesEl.textContent = fmt(minutes, 1);
+      }
+
+      // Inizializzazione
+      populateActivities(DEFAULTS.activityId);
+      updateSimulation();
+    })();
+  </script>
+</body>
+</html>
