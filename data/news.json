@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-12T09:16:06+00:00",
+  "updatedAt": "2026-12-13T01:53:20+00:00",
   "feeds": [
     {
       "source": "Liceo Cortese",
       "items": [
+        {
+          "title": "Incontro con l’autrice e psicoterapeuta Agnese Gasparro",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/12/incontro-con-lautrice-e-psicoterapeuta-agnese-gasparro/",
+          "pubDate": "Sat, 12 Dec 2026 13:00:56 +0000",
+          "description": "“Siete sicuri di conoscere davvero chi vi stringe la mano?” È da questa domanda che parte *Amore nero*, la storia di Vittoria di Agnese Gasparro, psicoterapeuta…"
+        },
         {
           "title": "Secondo Appuntamento Rete Scolastica Parità di Genere “Insieme verso il futuro”",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/11/secondo-appuntamento-rete-scolastica-parita-di-genere-insieme-verso-il-futuro/",
@@ -33,12 +39,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/02/questo-non-e-amore-incontro-formativo-sul-tema-del-contrasto-alla-violenza-di-genere-a-cura-della-polizia-di-stato/",
           "pubDate": "Wed, 02 Dec 2026 06:00:32 +0000",
           "description": "Il Liceo Scientifico Statale &#8220;Nino Cortese&#8221; di Maddaloni ha ospitato, lo scorso 19 novembre 2026, un incontro formativo dedicato al contrasto alla v…"
-        },
-        {
-          "title": "Perché studiare il latino oggi? Le domande che fanno pensare✨🏛️",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/01/perche-studiare-il-latino-oggi-le-domande-che-fanno-pensare%e2%9c%a8%f0%9f%8f%9b%ef%b8%8f/",
-          "pubDate": "Tue, 01 Dec 2026 07:00:26 +0000",
-          "description": "Durante la lezione che si è svolta in aula magna il 26 novembre con le classi del biennio dell’indirizzo tradizionale del Liceo Scientifico “Nino Cortese”, il p…"
         }
       ]
     },
@@ -46,40 +46,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Concorso scuola 2027, bando pubblicato: tutte le info utili per inoltrare la domanda. QUESTION TIME con Cozzetto (ANIEF) LIVE Sabato 12 dicembre alle 16:00",
-          "link": "https://www.orizzontescuola.it/concorso-scuola-2027-bando-pubblicato-tutte-le-info-utili-per-inoltrare-la-domanda-question-time-con-cozzetto-anief-live-sabato-12-dicembre-alle-1500/",
-          "pubDate": "Sat, 12 Dec 2026 09:10:00 +0000",
-          "description": "Con la pubblicazione del bando per il nuovo concorso docenti, si definisce il calendario per l'invio delle istanze di partecipazione, un passaggio fondamentale…"
+          "title": "Intelligenza artificiale, acquisti tramite Consip e requisiti di sicurezza per i fornitori: emendamento dei relatori alla Legge di Bilancio 2027",
+          "link": "https://www.orizzontescuola.it/intelligenza-artificiale-acquisti-tramite-consip-e-requisiti-di-sicurezza-per-i-fornitori-emendamento-dei-relatori-alla-legge-di-bilancio-2027/",
+          "pubDate": "Sat, 12 Dec 2026 20:02:31 +0000",
+          "description": "Nuove disposizioni per l'acquisto di servizi di intelligenza artificiale da parte delle pubbliche amministrazioni, con particolare attenzione alla sicurezza del…"
         },
         {
-          "title": "Intelligenza artificiale e semplificazione amministrativa nelle scuole: convegno per dirigenti scolastici e DSGA il 4 febbraio. Nota",
-          "link": "https://www.orizzontescuola.it/intelligenza-artificiale-e-semplificazione-amministrativa-nelle-scuole-convegno-per-dirigenti-scolastici-e-dsga-il-4-febbraio-nota/",
-          "pubDate": "Sat, 12 Dec 2026 09:07:53 +0000",
-          "description": "Si terrà giovedì 4 febbraio 2027, dalle ore 10:00 alle 13:00, all’Università Europea di Roma, la terza edizione del convegno “Intelligenza artificiale e semplif…"
+          "title": "Educazione motoria alla primaria, nuovo concorso non previsto: per Gilda servono cattedre orario esterne",
+          "link": "https://www.orizzontescuola.it/educazione-motoria-alla-primaria-nuovo-concorso-non-previsto-per-gilda-servono-cattedre-orario-esterne/",
+          "pubDate": "Sat, 12 Dec 2026 19:30:45 +0000",
+          "description": "Nel Question Time del 26 novembre 2026 su Orizzonte Scuola, condotto da Andrea Carlino con la partecipazione di Simone Capraro, rappresentante della segreteria…"
         },
         {
-          "title": "Intelligenza artificiale, si possono caricare email, conversazioni e messaggi dei genitori? Le indicazioni ministeriali",
-          "link": "https://www.orizzontescuola.it/intelligenza-artificiale-si-possono-caricare-email-conversazioni-e-messaggi-dei-genitori-le-indicazioni-ministeriali/",
-          "pubDate": "Sat, 12 Dec 2026 09:00:42 +0000",
-          "description": "Un genitore invia un'e-mail particolarmente articolata per contestare una valutazione, chiedere chiarimenti sul comportamento del figlio oppure manifestare preo…"
+          "title": "Solo il 59% delle donne che si prendono cura di figli o familiari ha un’occupazione, contro l’88% degli uomini. I dati Eurostat",
+          "link": "https://www.orizzontescuola.it/donne-penalizzate-nel-mondo-del-lavoro-quando-devono-prendersi-cura-di-figli-o-familiari-in-italia-e-occupato-solo-il-59-contro-l88-degli-uomini-il-divario-e-quasi-doppio-rispetto-alla-med/",
+          "pubDate": "Sat, 12 Dec 2026 18:30:13 +0000",
+          "description": "È quanto emerge dai dati Eurostat relativi al 2025, che fotografano la distribuzione delle responsabilità familiari e le differenze nella partecipazione al merc…"
         },
         {
-          "title": "Percorsi abilitanti IV ciclo: ho superato il concorso PNRR ma non sono stato ancora assunto, mi conviene iscrivermi?",
-          "link": "https://www.orizzontescuola.it/percorsi-abilitanti-iv-ciclo-ho-superato-il-concorso-pnrr-ma-non-sono-stato-ancora-assunto-mi-conviene-iscrivermi/",
-          "pubDate": "Sat, 12 Dec 2026 08:54:06 +0000",
-          "description": "Ho superato il concorso PNRR ma non sono stato ancora assunto. Quale percorso abilitante seguire? E' conveniente procedere in autonomia o attendere l'assunzione…"
+          "title": "Sostegno, Acampora: “Più insegnanti adeguatamente preparati, più i nostri figli saranno adulti felici”. In una scuola di Torino 11 posti scoperti su 45, si ricorre agli interpelli",
+          "link": "https://www.orizzontescuola.it/sostegno-acampora-piu-insegnanti-adeguatamente-preparati-piu-i-nostri-figli-saranno-adulti-felici-in-una-scuola-di-torino-11-posti-scoperti-su-45-si-ricorre-agli-interpelli/",
+          "pubDate": "Sat, 12 Dec 2026 18:07:12 +0000",
+          "description": "A sottolineare l'importanza del ruolo della scuola è Nico Acampora, fondatore di PizzAut e padre di un ragazzo autistico, che, durante una puntata di Report , r…"
         },
         {
-          "title": "Assegno ordinario di invalidità: riduzioni del 25% e del 50%, limiti reddituali e trattenute. Istruzioni INPS",
-          "link": "https://www.orizzontescuola.it/assegno-ordinario-di-invalidita-riduzioni-del-25-e-del-50-limiti-reddituali-e-trattenute-istruzioni-inps/",
-          "pubDate": "Sat, 12 Dec 2026 08:49:53 +0000",
-          "description": "Con il messaggio n. 4111 del 9 dicembre, l’INPS fornisce indicazioni sul cumulo dell’Assegno ordinario di invalidità con i redditi da lavoro dipendente e sulle…"
+          "title": "Natale a scuola, l’USR Toscana invita gli studenti a realizzare un presepe per l’ufficio del Direttore generale: “Una storia da custodire, un’occasione di dialogo”",
+          "link": "https://www.orizzontescuola.it/natale-a-scuola-lusr-toscana-invita-gli-studenti-a-realizzare-un-presepe-per-lufficio-del-direttore-generale-una-storia-da-custodire-unoccasione-di-dialogo/",
+          "pubDate": "Sat, 12 Dec 2026 17:43:02 +0000",
+          "description": "Valorizzare le tradizioni natalizie come occasione di conoscenza reciproca, integrazione e dialogo tra culture diverse. È l’obiettivo dell’iniziativa “Un presep…"
         },
         {
-          "title": "Bonus casa 2027: conviene concludere i lavori entro dicembre?",
-          "link": "https://www.orizzontescuola.it/bonus-casa-2027-conviene-concludere-i-lavori-entro-dicembre/",
-          "pubDate": "Sat, 12 Dec 2026 08:15:32 +0000",
-          "description": "I lavori di ristrutturazione già avviati vanno finiti di pagare entro fine anno per non perdere detrazioni? L'articolo Bonus casa 2027: conviene concludere i la…"
+          "title": "Abilitazione entro giugno 2027, elenchi aggiuntivi GPS e possibile assunzione dalla prima fascia anche per il ruolo",
+          "link": "https://www.orizzontescuola.it/abilitazione-entro-giugno-2027-elenchi-aggiuntivi-gps-e-possibile-assunzione-dalla-prima-fascia-anche-per-il-ruolo/",
+          "pubDate": "Sat, 12 Dec 2026 17:32:49 +0000",
+          "description": "Nel Question Time del 27 novembre 2026 su Orizzonte Scuola, condotto da Andrea Carlino con la partecipazione di Sonia Cannas, docente ed esperta in normativa sc…"
         }
       ]
     },
