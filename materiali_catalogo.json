@@ -287,6 +287,17 @@
   },
   {
     "classe": "Quarta",
+    "titolo": "Introduzione al Web e struttura HTML5",
+    "descrizione": "4INF2 · Dal browser alla prima pagina HTML. Esempi, DOM, laboratorio e autoverifica.",
+    "tipo": "slide",
+    "file_path": "materiali/slide/4INF2_Lezione_Web_HTML5.pdf",
+    "target_page": "",
+    "ordine": 1.5,
+    "attivo": true,
+    "categoria": "Lezioni"
+  },
+  {
+    "classe": "Quarta",
     "titolo": "Introduzione ai database",
     "descrizione": "Normalizzazione e progettazione concettuale.",
     "tipo": "slide",
