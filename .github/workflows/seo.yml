@@ -1,0 +1,30 @@
+name: Sitemap delle pagine pubbliche
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'scripts/seo.py'
+      - '.github/workflows/seo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sitemap-main
+  cancel-in-progress: false
+jobs:
+  sitemap:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/seo.py
+      - run: |
+          git add sitemap.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Aggiorna sitemap pubblica"
+          git push origin HEAD:main
