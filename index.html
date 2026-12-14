@@ -133,7 +133,7 @@ footer a{color:#fff}footer img{height:34px;background:#fff;border-radius:4px;pad
   <div class="ed"><b>Docente di Informatica</b>Coordinatore del Dipartimento<br>Ingegnere elettronico</div>
 </div></header>
 <nav class="secnav" aria-label="Sezioni"><div class="wrap">
-  <a href="#prima">Prima pagina</a><a href="#dalprof">Dal Prof.</a><a href="#segnalazioni" id="navSegn" hidden>Segnalazioni</a><a href="#rassegna">Rassegna scuola</a><a href="#classi">Per le classi</a><a href="#pubblicazioni">Pubblicazioni</a><a href="#chisono">Chi sono</a>
+  <a href="#prima">Prima pagina</a><a href="#dalprof">Dal Prof.</a><a href="#segnalazioni" id="navSegn" hidden>Segnalazioni</a><a href="#rassegna">Rassegna</a><a href="#classi">Per le classi</a><a href="#pubblicazioni">Pubblicazioni</a><a href="#chisono">Chi sono</a>
 </div></nav>
 
 <main id="main">
@@ -165,7 +165,7 @@ footer a{color:#fff}footer img{height:34px;background:#fff;border-radius:4px;pad
 </div></section>
 
 <section class="band" id="rassegna"><span class="anchor" id="notizie"></span><div class="wrap">
-  <div class="bh"><h2>Rassegna scuola</h2><span class="sm" id="rassAgg"></span></div>
+  <div class="bh"><h2>Rassegna scuola, scienza e tecnologia</h2><span class="sm" id="rassAgg"></span></div>
   <div class="rass" id="rass"><p class="sm">Caricamento…</p></div>
 </div></section>
 
@@ -271,8 +271,8 @@ getJSON('data/news.json').then(N=>{
   const li=i=>`<li><a href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener">${esc(i.title)}</a><span class="sm">${esc(fd(i.d))}</span></li>`;
   const L=items('Liceo Cortese');
   document.getElementById('liceo').innerHTML=L.length?L.slice(0,5).map(li).join(''):'<li class="sm">Nessuna notizia disponibile.</li>';
-  const cols=['Liceo Cortese','Orizzonte Scuola','Agenda Digitale'].map(s=>[s,items(s)]).filter(c=>c[1].length);
-  document.getElementById('rass').innerHTML=cols.length?cols.map(([s,I])=>`<div><h3 class="colh">${esc(s)}</h3><ul class="list news">${I.slice(0,4).map(li).join('')}</ul></div>`).join(''):'<p class="sm">Rassegna non disponibile al momento.</p>';
+  const cols=['CNR','Orizzonte Scuola','Agenda Digitale'].map(s=>[s,items(s)]).filter(c=>c[0]==='CNR'||c[1].length);
+  document.getElementById('rass').innerHTML=cols.length?cols.map(([s,I])=>`<div><h3 class="colh">${s==='CNR'?'CNR – Ricerca scientifica':esc(s)}</h3><ul class="list news">${I.length?I.slice(0,4).map(li).join(''):'<li><a href="https://www.cnr.it/it/news" target="_blank" rel="noopener">Leggi le ultime notizie sul sito del CNR</a></li>'}</ul></div>`).join(''):'<p class="sm">Rassegna non disponibile al momento.</p>';
   const u=new Date(N.updatedAt);if(!isNaN(u))document.getElementById('rassAgg').textContent='Aggiornata automaticamente · ultimo aggiornamento '+u.getDate()+' '+MESI[u.getMonth()]+', ore '+String(u.getHours()).padStart(2,'0')+':'+String(u.getMinutes()).padStart(2,'0');
 }).catch(()=>{document.getElementById('liceo').innerHTML='<li class="sm">Notizie non disponibili al momento.</li>';document.getElementById('rass').innerHTML='<p class="sm">Rassegna non disponibile al momento.</p>'});
 }

@@ -2,7 +2,7 @@
 """
 fetch_news.py
 --------------
-Scarica i feed RSS del Dipartimento di Informatica (Liceo Cortese, Orizzonte
+Scarica i feed RSS del Dipartimento di Informatica (Liceo Cortese, CNR, Orizzonte
 Scuola, Agenda Digitale – Scuola digitale), li normalizza e scrive data/news.json.
 
 Progettato per essere eseguito da .github/workflows/update-news.yml su
@@ -33,6 +33,10 @@ OUTPUT_PATH = REPO_ROOT / "data" / "news.json"
 # Fonti: stessi URL già presenti nel loader RSS lato client rimosso da
 # index.html, così il comportamento resta invariato per l'utente finale.
 FEEDS = [
+    {
+        "source": "CNR",
+        "url": "https://www.cnr.it/it/news/rss",
+    },
     {
         "source": "Liceo Cortese",
         "url": "https://www.liceoscientificocortese.edu.it/?feed=rss2",
