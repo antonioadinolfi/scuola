@@ -154,6 +154,30 @@ def load_previous_items_by_source():
     return by_source
 
 
+def cnr_news():
+    from html import unescape
+    from urllib.parse import urljoin
+    from zoneinfo import ZoneInfo
+    base = "https://www.cnr.it/it/news"
+    page = fetch_raw(base).decode("utf-8", "replace")
+    matches = list(re.finditer(r"""<a\b[^>]*\bhref\s*=\s*["']([^"']*?/news/\d+[^"']*)["'][^>]*>(.*?)</a>""", page, re.I | re.S))
+    result = {}
+    zone = ZoneInfo("Europe/Rome")
+    for i, m in enumerate(matches):
+        url = urljoin(base, unescape(m[1]))
+        title = unescape(strip_html(m[2])).strip()
+        if not url.startswith(base + "/") or not title or url in result:
+            continue
+        end = matches[i+1].start() if i+1 < len(matches) else len(page)
+        date = re.search(r"\b\d{2}/\d{2}/\d{4}\b", page[m.end():end])
+        if not date:
+            continue
+        dt = datetime.strptime(date[0], "%d/%m/%Y").replace(tzinfo=zone)
+        if dt <= datetime.now(zone):
+            result[url] = dict(title=title, link=url, pubDate=dt.isoformat(), description="")
+    return sorted(result.values(), key=lambda x: x["pubDate"], reverse=True)[:MAX_ITEMS_PER_FEED]
+
+
 def main():
     previous_by_source = load_previous_items_by_source()
     result_feeds = []
@@ -176,6 +200,14 @@ def main():
                 f"Riuso {len(fallback_items)} articoli dall'ultimo aggiornamento riuscito."
             )
             items = fallback_items
+            if source == "CNR":
+                try:
+                    news = cnr_news()
+                    if len(news) >= 4:
+                        items = news
+                        log("[ok] CNR: notizie dalla pagina ufficiale")
+                except (OSError, ValueError) as exc:
+                    log(f"[warn] CNR: pagina non disponibile ({exc})")
 
         result_feeds.append({"source": source, "items": items})
 

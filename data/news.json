@@ -3,7 +3,32 @@
   "feeds": [
     {
       "source": "CNR",
-      "items": []
+      "items": [
+        {
+          "title": "A Pisa l'edizione 2026 del Simposio CNR-INO: ricerca, intelligenza artificiale e tecnologie quantistiche al centro del confronto",
+          "link": "https://www.cnr.it/it/news/14891/a-pisa-l-edizione-2026-del-simposio-cnr-ino-ricerca-intelligenza-artificiale-e-tecnologie-quantistiche-al-centro-del-confronto",
+          "pubDate": "2026-12-11T00:00:00+01:00",
+          "description": ""
+        },
+        {
+          "title": "Le guerre lasciano il segno: l'impatto ambientale dei conflitti armati",
+          "link": "https://www.cnr.it/it/news/14893/le-guerre-lasciano-il-segno-l-impatto-ambientale-dei-conflitti-armati",
+          "pubDate": "2026-12-11T00:00:00+01:00",
+          "description": ""
+        },
+        {
+          "title": "Il CNR-IMATI si aggiudica un ERC Consolidator Grant per studiare la comunicazione tra specie",
+          "link": "https://www.cnr.it/it/news/14890/il-cnr-imati-si-aggiudica-un-erc-consolidator-grant-per-studiare-la-comunicazione-tra-specie",
+          "pubDate": "2026-12-10T00:00:00+01:00",
+          "description": ""
+        },
+        {
+          "title": "Analisi delle temperature medie, bilancio dei primi undici mesi dell'anno",
+          "link": "https://www.cnr.it/it/news/14889/analisi-delle-temperature-medie-bilancio-dei-primi-undici-mesi-dell-anno",
+          "pubDate": "2026-12-10T00:00:00+01:00",
+          "description": ""
+        }
+      ]
     },
     {
       "source": "Liceo Cortese",
