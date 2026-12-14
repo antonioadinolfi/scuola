@@ -1,9 +1,19 @@
 {
-  "updatedAt": "2026-12-14T06:12:35+00:00",
+  "updatedAt": "2026-12-14T08:17:10+00:00",
   "feeds": [
+    {
+      "source": "CNR",
+      "items": []
+    },
     {
       "source": "Liceo Cortese",
       "items": [
+        {
+          "title": "GIORNATE DI PREVENZIONE “Ci casco o scelgo?”",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/14/giornate-di-prevenzione-ci-casco-o-scelgo/",
+          "pubDate": "Mon, 14 Dec 2026 07:00:39 +0000",
+          "description": "Il Liceo Scientifico Statale &#8220;Nino Cortese&#8221; di Maddaloni organizza, nella giornata del 14 e 16 Dicembre , le &#8220;Giornate di Prevenzione – Ci cas…"
+        },
         {
           "title": "Incontro con l’autrice e psicoterapeuta Agnese Gasparro",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/12/incontro-con-lautrice-e-psicoterapeuta-agnese-gasparro/",
@@ -33,12 +43,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/04/gli-itinerari-letterari-della-2fcg-libri-da-leggere-mondi-da-esplorare/",
           "pubDate": "Fri, 04 Dec 2026 18:17:54 +0000",
           "description": "Ci sono viaggi che si fanno con l&#8217;aereo e viaggi che si fanno con la fantasia. Per questi ultimi basta un libro! È da questa suggestione che nasce il prog…"
-        },
-        {
-          "title": "Questo non è amore – Incontro formativo sul tema del contrasto alla violenza di genere a cura della Polizia di Stato",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/02/questo-non-e-amore-incontro-formativo-sul-tema-del-contrasto-alla-violenza-di-genere-a-cura-della-polizia-di-stato/",
-          "pubDate": "Wed, 02 Dec 2026 06:00:32 +0000",
-          "description": "Il Liceo Scientifico Statale &#8220;Nino Cortese&#8221; di Maddaloni ha ospitato, lo scorso 19 novembre 2026, un incontro formativo dedicato al contrasto alla v…"
         }
       ]
     },
@@ -46,40 +50,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Scuola, basta con l’ansia di essere “indietro col programma”. I docenti sanno quel che fanno",
-          "link": "https://www.orizzontescuola.it/scuola-basta-con-lansia-di-essere-indietro-col-programma-i-docenti-sanno-quel-che-fanno/",
-          "pubDate": "Sun, 13 Dec 2026 20:14:18 +0000",
-          "description": "Con l’avvicinarsi della pausa natalizia, molti insegnanti si interrogano sul ritmo della propria attività didattica, arrivando a confessare il timore di essere…"
+          "title": "“Papà, non voglio più tornare in quella scuola”: il 14enne accoltellato in classe ha paura. Il padre: “Penso sia stato gesto razzista”",
+          "link": "https://www.orizzontescuola.it/papa-non-voglio-piu-tornare-in-quella-scuola-il-14enne-accoltellato-in-classe-ha-paura-il-padre-penso-sia-stato-gesto-razzista/",
+          "pubDate": "Mon, 14 Dec 2026 07:55:29 +0000",
+          "description": "Un 14enne nigeriano è stato ferito con un coltello venerdì 11 dicembre, dentro la sua scuola di Urbania, e in quell'istituto non vuole più tornare, come ha racc…"
         },
         {
-          "title": "Assemblee sindacali: Guida giuridico-operativa, con regolamento e 12 documenti da scaricare",
-          "link": "https://www.orizzontescuola.it/assemblee-sindacali-guida-giuridico-operativa-con-regolamento-e-12-documenti-da-scaricare/",
-          "pubDate": "Sun, 13 Dec 2026 19:50:07 +0000",
-          "description": "La guida ricostruisce il procedimento di convocazione, comunicazione, partecipazione e gestione delle assemblee sindacali del personale docente e ATA. Non costi…"
+          "title": "Concorso docenti 2027, con l’abilitazione non servono tre anni di servizio, ITP con il diploma. Pochi posti al Sud per infanzia e primaria. Cozzetto (Anief) fa il punto",
+          "link": "https://www.orizzontescuola.it/concorso-docenti-2027-con-labilitazione-non-servono-tre-anni-di-servizio-itp-con-il-diploma-pochi-posti-al-sud-per-infanzia-e-primaria-cozzetto-anief-fa-il-punto/",
+          "pubDate": "Mon, 14 Dec 2026 07:51:06 +0000",
+          "description": "A fare il punto è stata Chiara Cozzetto, rappresentante della Segreteria nazionale Anief, intervenuta durante il Question Time di Orizzonte Scuola, condotto da…"
         },
         {
-          "title": "Scuola e stress, alla primaria il 66,8% non stacca mai, il 77,7% alle medie soffoca nella burocrazia, alle superiori 1 su 3 perde entusiasmo",
-          "link": "https://www.orizzontescuola.it/scuola-e-stress-alla-primaria-il-668-non-stacca-mai-il-777-alle-medie-soffoca-nella-burocrazia-alle-superiori-1-su-3-perde-entusiasmo/",
-          "pubDate": "Sun, 13 Dec 2026 18:27:19 +0000",
-          "description": "Il malessere nella scuola non è un fenomeno uniforme, ma assume caratteristiche profondamente diverse a seconda dell’età degli studenti e dell’organizzazione di…"
+          "title": "Scuola: il lupo e l’agnello. Lettera",
+          "link": "https://www.orizzontescuola.it/scuola-il-lupo-e-lagnello-lettera/",
+          "pubDate": "Mon, 14 Dec 2026 07:50:36 +0000",
+          "description": "Inviata da Enrico Fortunato Maranzana - La sperimentazione nazionale prevista dalla legge 19 febbraio 2025, n. 22, che coinvolge 1169 istituzioni scolastiche, p…"
         },
         {
-          "title": "Vacanze di Natale a scuola: i docenti di ruolo non devono chiedere ferie. I chiarimenti dell’avv. De Martino",
-          "link": "https://www.orizzontescuola.it/vacanze-di-natale-a-scuola-i-docenti-di-ruolo-non-devono-chiedere-ferie-i-chiarimenti-dellavv-de-martino/",
-          "pubDate": "Sun, 13 Dec 2026 18:10:20 +0000",
-          "description": "Con l’avvicinarsi delle festività natalizie, tornano puntuali i dubbi legati alla possibilità di allontanarsi dalla sede di servizio e alla necessità o meno di…"
+          "title": "Natale a scuola, lavoretti, recite fuori orario e uscite a teatro: quali sono gli obblighi dei docenti? DIRITTO IN CATTEDRA con l’avv. De Martino 16 dicembre ore 15",
+          "link": "https://www.orizzontescuola.it/natale-a-scuola-lavoretti-recite-fuori-orario-e-uscite-a-teatro-quali-sono-gli-obblighi-dei-docenti-diritto-in-cattedra-con-lavv-de-martino-16-dicembre-ore-15/",
+          "pubDate": "Mon, 14 Dec 2026 07:33:10 +0000",
+          "description": "Lavoretti di Natale, preparazione delle recite, spettacoli teatrali e attività fuori dall'orario di servizio: gli insegnanti della scuola dell'infanzia e primar…"
         },
         {
-          "title": "Buoni pasto da 14 euro per docenti e Ata, la richiesta dell’Anief: “asta discriminazioni, fondi in Manovra e accordo all’Aran per il rinnovo del CCNL”",
-          "link": "https://www.orizzontescuola.it/buoni-pasto-da-14-euro-per-docenti-e-ata-la-richiesta-dellanief-asta-discriminazioni-fondi-in-manovra-e-accordo-allaran-per-il-rinnovo-del-ccnl/",
-          "pubDate": "Sun, 13 Dec 2026 17:26:58 +0000",
-          "description": "Estendere il diritto ai buoni pasto a tutto il personale della scuola, ponendo fine a quella che viene definita una vera e propria discriminazione rispetto agli…"
+          "title": "Studenti progettano robot sottomarini per ripristinare coralli e praterie di Posidonia. Il loro docente tra i 50 finalisti del Global Teacher Prize",
+          "link": "https://www.orizzontescuola.it/studenti-progettano-robot-sottomarini-per-ripristinare-coralli-e-praterie-di-posidonia-il-loro-docente-tra-i-50-finalisti-del-global-teacher-prize/",
+          "pubDate": "Mon, 14 Dec 2026 07:00:46 +0000",
+          "description": "Dalla robotica educativa alle competizioni internazionali, dalla collaborazione con le famiglie alla necessità di recuperare il riconoscimento sociale degli ins…"
         },
         {
-          "title": "Intelligenza artificiale, se il docente ha dubbi sulla presenza di dati personali in un documento è opportuno non caricarlo. Il principio di prudenza del Ministero",
-          "link": "https://www.orizzontescuola.it/intelligenza-artificiale-se-il-docente-ha-dubbi-sulla-presenza-di-dati-personali-in-un-documento-e-opportuno-non-caricarlo-il-principio-di-prudenza-del-ministero/",
-          "pubDate": "Sun, 13 Dec 2026 17:00:12 +0000",
-          "description": "Il Ministero dell'Istruzione e del Merito affronta anche le situazioni di incertezza nell'Allegato tecnico al Decreto ministeriale n. 215 del 6 novembre 2026, c…"
+          "title": "Organo di garanzia interno e regionale: composizione, competenze, ricorsi disciplinari e responsabilità del dirigente scolastico alla luce del DPR 134/2025. Con 21 documenti da scaricare",
+          "link": "https://www.orizzontescuola.it/organo-di-garanzia-interno-e-regionale-composizione-competenze-ricorsi-disciplinari-e-responsabilita-del-dirigente-scolastico-alla-luce-del-dpr-134-2025-con-21-documenti-da-scaricare/",
+          "pubDate": "Mon, 14 Dec 2026 06:55:29 +0000",
+          "description": "Come costituire l’Organo di garanzia nelle scuole secondarie di primo e secondo grado? Chi ne fa parte? Quali sono i termini per impugnare una sanzione discipli…"
         }
       ]
     },
