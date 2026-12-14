@@ -1,32 +1,44 @@
 {
-  "updatedAt": "2026-12-14T08:17:10+00:00",
+  "updatedAt": "2026-12-14T08:18:21+00:00",
   "feeds": [
     {
       "source": "CNR",
       "items": [
         {
+          "title": "Christmas Lecture CNR-IRSA 2026: a 50 anni dalla Legge Merli, cosa Ã¨ cambiato e cosa resta attuale",
+          "link": "https://www.cnr.it/it/news/14887/christmas-lecture-cnr-irsa-2026-a-50-anni-dalla-legge-merli-cosa-e-cambiato-e-cosa-resta-attuale",
+          "pubDate": "Wed, 09 Dec 2026 15:11:32 +0100",
+          "description": "18/12/2026 . Anche nel 2026 il CNR-IRSA rinnova l&rsquo;appuntamento con la Christmas Lecture, l&rsquo;iniziativa annuale dedicata all&rsquo;approfondimento e a…"
+        },
+        {
           "title": "A Pisa l'edizione 2026 del Simposio CNR-INO: ricerca, intelligenza artificiale e tecnologie quantistiche al centro del confronto",
           "link": "https://www.cnr.it/it/news/14891/a-pisa-l-edizione-2026-del-simposio-cnr-ino-ricerca-intelligenza-artificiale-e-tecnologie-quantistiche-al-centro-del-confronto",
-          "pubDate": "2026-12-11T00:00:00+01:00",
-          "description": ""
+          "pubDate": "Fri, 11 Dec 2026 08:20:41 +0100",
+          "description": "11/12/2026 . E' stata Pisa la citt&agrave; prescelta per l'edizione 2026 del Simposio annuale dell&rsquo;Istituto Nazionale di Ottica del CNR (CNR-INO), l'appun…"
         },
         {
           "title": "Le guerre lasciano il segno: l'impatto ambientale dei conflitti armati",
           "link": "https://www.cnr.it/it/news/14893/le-guerre-lasciano-il-segno-l-impatto-ambientale-dei-conflitti-armati",
-          "pubDate": "2026-12-11T00:00:00+01:00",
-          "description": ""
+          "pubDate": "Fri, 11 Dec 2026 13:38:38 +0100",
+          "description": "11/12/2026 . Quali tracce lasciano le guerre nell&rsquo;ambiente e quali rischi comportano per la salute umana, anche a distanza di molti anni?&nbsp;A questi te…"
         },
         {
           "title": "Il CNR-IMATI si aggiudica un ERC Consolidator Grant per studiare la comunicazione tra specie",
           "link": "https://www.cnr.it/it/news/14890/il-cnr-imati-si-aggiudica-un-erc-consolidator-grant-per-studiare-la-comunicazione-tra-specie",
-          "pubDate": "2026-12-10T00:00:00+01:00",
-          "description": ""
+          "pubDate": "Thu, 10 Dec 2026 16:54:13 +0100",
+          "description": "10/12/2026 . Il progetto MUSIC (Multimodal Interactive Communication Across Species: A Computational Framework for Embodied Culture), guidato da Silvia Zuffi de…"
         },
         {
           "title": "Analisi delle temperature medie, bilancio dei primi undici mesi dell'anno",
           "link": "https://www.cnr.it/it/news/14889/analisi-delle-temperature-medie-bilancio-dei-primi-undici-mesi-dell-anno",
-          "pubDate": "2026-12-10T00:00:00+01:00",
-          "description": ""
+          "pubDate": "Thu, 10 Dec 2026 16:45:27 +0100",
+          "description": "10/12/2026 . Mentre in questi giorni si registrano in tutto il Paese temperature sotto la media, di seguito un&rsquo;analisi delle temperature medie del 2026, c…"
+        },
+        {
+          "title": "CNR Edizioni e Casalini Libri annunciano un accordo per la distribuzione ad accesso aperto",
+          "link": "https://www.cnr.it/it/news/14885/cnr-edizioni-e-casalini-libri-annunciano-un-accordo-per-la-distribuzione-ad-accesso-aperto",
+          "pubDate": "Wed, 09 Dec 2026 14:28:04 +0100",
+          "description": "09/12/2026 . Il nuovo accordo favorir&agrave; la diffusione internazionale delle pubblicazioni ad accesso aperto del servizio editoriale centrale del CNR&nbsp;a…"
         }
       ]
     },
