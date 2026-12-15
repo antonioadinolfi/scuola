@@ -1,50 +1,56 @@
 {
-  "updatedAt": "2026-12-14T08:18:21+00:00",
+  "updatedAt": "2026-12-15T04:43:41+00:00",
   "feeds": [
     {
       "source": "CNR",
       "items": [
         {
-          "title": "Christmas Lecture CNR-IRSA 2026: a 50 anni dalla Legge Merli, cosa Ã¨ cambiato e cosa resta attuale",
-          "link": "https://www.cnr.it/it/news/14887/christmas-lecture-cnr-irsa-2026-a-50-anni-dalla-legge-merli-cosa-e-cambiato-e-cosa-resta-attuale",
-          "pubDate": "Wed, 09 Dec 2026 15:11:32 +0100",
-          "description": "18/12/2026 . Anche nel 2026 il CNR-IRSA rinnova l&rsquo;appuntamento con la Christmas Lecture, l&rsquo;iniziativa annuale dedicata all&rsquo;approfondimento e a…"
+          "title": "Alle radici delle civiltà andine: un dialogo tra archeologia, paesaggio e scienza. Con la presentazione a Lima del volume Tramas Andinas, Cnr Edizioni inaugura una nuova collana dedicata all'archeologia precolombiana, alle società, ai paesaggi e ai patrimoni culturali dell'America meridionale",
+          "link": "https://www.cnr.it/it/news/14898/alle-radici-delle-civilta-andine-un-dialogo-tra-archeologia-paesaggio-e-scienza-con-la-presentazione-a-lima-del-volume-tramas-andinas-cnr-edizioni-inaugura-una-nuova-collana-dedicata-all-archeologia-precolombiana-alle-societa-ai-paesaggi-e-ai-patrimoni-culturali-dell-america-meridionale",
+          "pubDate": "2026-12-14T00:00:00+01:00",
+          "description": ""
         },
         {
-          "title": "A Pisa l'edizione 2026 del Simposio CNR-INO: ricerca, intelligenza artificiale e tecnologie quantistiche al centro del confronto",
-          "link": "https://www.cnr.it/it/news/14891/a-pisa-l-edizione-2026-del-simposio-cnr-ino-ricerca-intelligenza-artificiale-e-tecnologie-quantistiche-al-centro-del-confronto",
-          "pubDate": "Fri, 11 Dec 2026 08:20:41 +0100",
-          "description": "11/12/2026 . E' stata Pisa la citt&agrave; prescelta per l'edizione 2026 del Simposio annuale dell&rsquo;Istituto Nazionale di Ottica del CNR (CNR-INO), l'appun…"
+          "title": "Medusa \"immortale\": svelati i meccanismi genetici e cellulari del ringiovanimento. Tra gli autori dello studio pubblicato su Cell anche il CNR-ISPA di Lecce",
+          "link": "https://www.cnr.it/it/news/14899/medusa-immortale-svelati-i-meccanismi-genetici-e-cellulari-del-ringiovanimento-tra-gli-autori-dello-studio-pubblicato-su-cell-anche-il-cnr-ispa-di-lecce",
+          "pubDate": "2026-12-14T00:00:00+01:00",
+          "description": ""
         },
         {
           "title": "Le guerre lasciano il segno: l'impatto ambientale dei conflitti armati",
           "link": "https://www.cnr.it/it/news/14893/le-guerre-lasciano-il-segno-l-impatto-ambientale-dei-conflitti-armati",
-          "pubDate": "Fri, 11 Dec 2026 13:38:38 +0100",
-          "description": "11/12/2026 . Quali tracce lasciano le guerre nell&rsquo;ambiente e quali rischi comportano per la salute umana, anche a distanza di molti anni?&nbsp;A questi te…"
+          "pubDate": "2026-12-11T00:00:00+01:00",
+          "description": ""
         },
         {
-          "title": "Il CNR-IMATI si aggiudica un ERC Consolidator Grant per studiare la comunicazione tra specie",
-          "link": "https://www.cnr.it/it/news/14890/il-cnr-imati-si-aggiudica-un-erc-consolidator-grant-per-studiare-la-comunicazione-tra-specie",
-          "pubDate": "Thu, 10 Dec 2026 16:54:13 +0100",
-          "description": "10/12/2026 . Il progetto MUSIC (Multimodal Interactive Communication Across Species: A Computational Framework for Embodied Culture), guidato da Silvia Zuffi de…"
+          "title": "A Lorenzo Crocco del Cnr-Irea il titolo di IEEE Fellow",
+          "link": "https://www.cnr.it/it/news/14896/a-lorenzo-crocco-del-cnr-irea-il-titolo-di-ieee-fellow",
+          "pubDate": "2026-12-11T00:00:00+01:00",
+          "description": ""
+        },
+        {
+          "title": "A Pisa l'edizione 2026 del Simposio CNR-INO: ricerca, intelligenza artificiale e tecnologie quantistiche al centro del confronto",
+          "link": "https://www.cnr.it/it/news/14891/a-pisa-l-edizione-2026-del-simposio-cnr-ino-ricerca-intelligenza-artificiale-e-tecnologie-quantistiche-al-centro-del-confronto",
+          "pubDate": "2026-12-11T00:00:00+01:00",
+          "description": ""
         },
         {
           "title": "Analisi delle temperature medie, bilancio dei primi undici mesi dell'anno",
           "link": "https://www.cnr.it/it/news/14889/analisi-delle-temperature-medie-bilancio-dei-primi-undici-mesi-dell-anno",
-          "pubDate": "Thu, 10 Dec 2026 16:45:27 +0100",
-          "description": "10/12/2026 . Mentre in questi giorni si registrano in tutto il Paese temperature sotto la media, di seguito un&rsquo;analisi delle temperature medie del 2026, c…"
-        },
-        {
-          "title": "CNR Edizioni e Casalini Libri annunciano un accordo per la distribuzione ad accesso aperto",
-          "link": "https://www.cnr.it/it/news/14885/cnr-edizioni-e-casalini-libri-annunciano-un-accordo-per-la-distribuzione-ad-accesso-aperto",
-          "pubDate": "Wed, 09 Dec 2026 14:28:04 +0100",
-          "description": "09/12/2026 . Il nuovo accordo favorir&agrave; la diffusione internazionale delle pubblicazioni ad accesso aperto del servizio editoriale centrale del CNR&nbsp;a…"
+          "pubDate": "2026-12-10T00:00:00+01:00",
+          "description": ""
         }
       ]
     },
     {
       "source": "Liceo Cortese",
       "items": [
+        {
+          "title": "Sabato 19 dicembre si aprono le porte del Cortese",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/14/sabato-19-dicembre-si-aprono-le-porte-del-cortese/",
+          "pubDate": "Mon, 14 Dec 2026 18:46:14 +0000",
+          "description": "Vuoi scoprire da vicino il Liceo Scientifico &#8220;Nino Cortese&#8221;? Ti aspettiamo sabato 19 dicembre dalle 10:00 alle 12:00 per trascorrere una Giornata al…"
+        },
         {
           "title": "GIORNATE DI PREVENZIONE “Ci casco o scelgo?”",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/14/giornate-di-prevenzione-ci-casco-o-scelgo/",
@@ -74,12 +80,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/08/22002/",
           "pubDate": "Tue, 08 Dec 2026 14:47:11 +0000",
           "description": "Il primo dicembre si sono svolte, nei laboratori di informatica, le qualificazioni per il Campionato Nazionale delle Lingue, aperto agli alunni delle classi qui…"
-        },
-        {
-          "title": "Gli Itinerari Letterari della 2Fcg: libri da leggere, mondi da esplorare",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/04/gli-itinerari-letterari-della-2fcg-libri-da-leggere-mondi-da-esplorare/",
-          "pubDate": "Fri, 04 Dec 2026 18:17:54 +0000",
-          "description": "Ci sono viaggi che si fanno con l&#8217;aereo e viaggi che si fanno con la fantasia. Per questi ultimi basta un libro! È da questa suggestione che nasce il prog…"
         }
       ]
     },
@@ -87,46 +87,64 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "“Papà, non voglio più tornare in quella scuola”: il 14enne accoltellato in classe ha paura. Il padre: “Penso sia stato gesto razzista”",
-          "link": "https://www.orizzontescuola.it/papa-non-voglio-piu-tornare-in-quella-scuola-il-14enne-accoltellato-in-classe-ha-paura-il-padre-penso-sia-stato-gesto-razzista/",
-          "pubDate": "Mon, 14 Dec 2026 07:55:29 +0000",
-          "description": "Un 14enne nigeriano è stato ferito con un coltello venerdì 11 dicembre, dentro la sua scuola di Urbania, e in quell'istituto non vuole più tornare, come ha racc…"
+          "title": "“Lavorare a Natale non è un problema”, “Mi riconoscete anche i buoni pasto, le ore di lavoro a casa, le verifiche corrette la domenica, le riunioni oltre l’orario”?",
+          "link": "https://www.orizzontescuola.it/lavorare-a-natale-non-e-un-problema-mi-riconoscete-anche-i-buoni-pasto-le-ore-di-lavoro-a-casa-le-verifiche-corrette-la-domenica-le-riunioni-oltre-lorario/",
+          "pubDate": "Mon, 14 Dec 2026 20:45:02 +0000",
+          "description": "Il dibattito sul lavoro degli insegnanti torna ciclicamente al centro dell'attenzione, spesso schiacciato sul luogo comune delle \"lunghe vacanze\" e del tempo li…"
         },
         {
-          "title": "Concorso docenti 2027, con l’abilitazione non servono tre anni di servizio, ITP con il diploma. Pochi posti al Sud per infanzia e primaria. Cozzetto (Anief) fa il punto",
-          "link": "https://www.orizzontescuola.it/concorso-docenti-2027-con-labilitazione-non-servono-tre-anni-di-servizio-itp-con-il-diploma-pochi-posti-al-sud-per-infanzia-e-primaria-cozzetto-anief-fa-il-punto/",
-          "pubDate": "Mon, 14 Dec 2026 07:51:06 +0000",
-          "description": "A fare il punto è stata Chiara Cozzetto, rappresentante della Segreteria nazionale Anief, intervenuta durante il Question Time di Orizzonte Scuola, condotto da…"
+          "title": "Monuments Men, l’arte da salvare: un percorso didattico tra storia, memoria e patrimonio culturale. Insegnare con i film",
+          "link": "https://www.orizzontescuola.it/monuments-men-larte-da-salvare-un-percorso-didattico-tra-storia-memoria-e-patrimonio-culturale-insegnare-con-i-film/",
+          "pubDate": "Mon, 14 Dec 2026 20:15:15 +0000",
+          "description": "Monuments Men, il film di George Clooney del 2014, di cui è anche attore protagonista e co-sceneggiatore, offre l’opportunità di riflettere sulle conseguenze de…"
         },
         {
-          "title": "Scuola: il lupo e l’agnello. Lettera",
-          "link": "https://www.orizzontescuola.it/scuola-il-lupo-e-lagnello-lettera/",
-          "pubDate": "Mon, 14 Dec 2026 07:50:36 +0000",
-          "description": "Inviata da Enrico Fortunato Maranzana - La sperimentazione nazionale prevista dalla legge 19 febbraio 2025, n. 22, che coinvolge 1169 istituzioni scolastiche, p…"
+          "title": "Studente di 17 anni ucciso a coltellate dentro la scuola, fermati due coetanei",
+          "link": "https://www.orizzontescuola.it/studente-di-17-anni-ucciso-a-coltellate-dentro-la-scuola-fermati-due-coetanei/",
+          "pubDate": "Mon, 14 Dec 2026 19:40:14 +0000",
+          "description": "Un ragazzo di 17 anni è morto questa mattina dopo essere stato accoltellato all'interno di un istituto di formazione professionale di Dordrecht, nei Paesi Bassi…"
         },
         {
-          "title": "Natale a scuola, lavoretti, recite fuori orario e uscite a teatro: quali sono gli obblighi dei docenti? DIRITTO IN CATTEDRA con l’avv. De Martino 16 dicembre ore 15",
-          "link": "https://www.orizzontescuola.it/natale-a-scuola-lavoretti-recite-fuori-orario-e-uscite-a-teatro-quali-sono-gli-obblighi-dei-docenti-diritto-in-cattedra-con-lavv-de-martino-16-dicembre-ore-15/",
-          "pubDate": "Mon, 14 Dec 2026 07:33:10 +0000",
-          "description": "Lavoretti di Natale, preparazione delle recite, spettacoli teatrali e attività fuori dall'orario di servizio: gli insegnanti della scuola dell'infanzia e primar…"
+          "title": "Acri, scuole chiuse dopo le scosse di terremoto: il sindaco firma l’ordinanza anche per domani. Stop per istituti di ogni grado, asili nido e segreterie",
+          "link": "https://www.orizzontescuola.it/acri-scuole-chiuse-dopo-le-scosse-di-terremoto-il-sindaco-firma-lordinanza-anche-per-domani-stop-per-istituti-di-ogni-grado-asili-nido-e-segreterie/",
+          "pubDate": "Mon, 14 Dec 2026 19:26:06 +0000",
+          "description": "Anche domani ad Acri, in provincia di Cosenza, gli studenti non torneranno in classe. L'articolo Acri, scuole chiuse dopo le scosse di terremoto: il sindaco fir…"
         },
         {
-          "title": "Studenti progettano robot sottomarini per ripristinare coralli e praterie di Posidonia. Il loro docente tra i 50 finalisti del Global Teacher Prize",
-          "link": "https://www.orizzontescuola.it/studenti-progettano-robot-sottomarini-per-ripristinare-coralli-e-praterie-di-posidonia-il-loro-docente-tra-i-50-finalisti-del-global-teacher-prize/",
-          "pubDate": "Mon, 14 Dec 2026 07:00:46 +0000",
-          "description": "Dalla robotica educativa alle competizioni internazionali, dalla collaborazione con le famiglie alla necessità di recuperare il riconoscimento sociale degli ins…"
+          "title": "Sport e giovani contro la dispersione: altri 4,5 milioni di euro nel biennio 2028-2029. E’ nel maxiemendamento alla Legge di bilancio",
+          "link": "https://www.orizzontescuola.it/altri-45-milioni-di-euro-nel-biennio-2028-2029-e-nel-maxiemendamento-alla-legge-di-bilancio-emendamento/",
+          "pubDate": "Mon, 14 Dec 2026 19:00:21 +0000",
+          "description": "Nuove risorse per gli interventi di competenza del Ministero per lo Sport e i Giovani. È quanto prevede l'emendamento 112.050 alla Legge di Bilancio 2027, conte…"
         },
         {
-          "title": "Organo di garanzia interno e regionale: composizione, competenze, ricorsi disciplinari e responsabilità del dirigente scolastico alla luce del DPR 134/2025. Con 21 documenti da scaricare",
-          "link": "https://www.orizzontescuola.it/organo-di-garanzia-interno-e-regionale-composizione-competenze-ricorsi-disciplinari-e-responsabilita-del-dirigente-scolastico-alla-luce-del-dpr-134-2025-con-21-documenti-da-scaricare/",
-          "pubDate": "Mon, 14 Dec 2026 06:55:29 +0000",
-          "description": "Come costituire l’Organo di garanzia nelle scuole secondarie di primo e secondo grado? Chi ne fa parte? Quali sono i termini per impugnare una sanzione discipli…"
+          "title": "Riforma 4+2, Valditara: “piace molto a chi fa impresa”. E tra i giovani bisogna diffondere la passione per il rischio e l’innovazione",
+          "link": "https://www.orizzontescuola.it/riforma-42-valditara-piace-molto-a-chi-fa-impresa-e-tra-i-giovani-bisogna-diffondere-la-passione-per-il-rischio-e-linnovazione/",
+          "pubDate": "Mon, 14 Dec 2026 18:23:50 +0000",
+          "description": "Il modello 4+2 piace alle imprese. Ne è convinto il ministro dell'Istruzione e del Merito Giuseppe Valditara, che oggi era a Milano per una tappa del roadshow \"…"
         }
       ]
     },
     {
       "source": "Agenda Digitale",
       "items": [
+        {
+          "title": "L’AI arriva in classe: come aiutare gli studenti a usarla con spirito critico",
+          "link": "https://www.agendadigitale.eu/scuola-digitale/lai-arriva-in-classe-come-aiutare-gli-studenti-a-usarla-con-spirito-critico/",
+          "pubDate": "Mon, 14 Dec 2026 12:58:00 +0000",
+          "description": "L’AI generativa entra nella vita di bambini e ragazzi attraverso piattaforme e applicazioni già diffuse. A scuola può sostenere la comprensione e offrire nuovi…"
+        },
+        {
+          "title": "Schermi a scuola, cosa sfugge a chi vuole limitarne l’uso",
+          "link": "https://www.agendadigitale.eu/scuola-digitale/schermi-a-scuola-cosa-sfugge-a-chi-vuole-limitarne-luso/",
+          "pubDate": "Mon, 14 Dec 2026 12:30:00 +0000",
+          "description": "Due studenti passano tre ore al computer. Uno risolve un problema complesso, l’altro inganna il tempo. Per Hari Subramonyam, ricercatore alla Stanford Universit…"
+        },
+        {
+          "title": "Orientamento scolastico, cosa si impara giocando a «2050»",
+          "link": "https://www.agendadigitale.eu/scuola-digitale/orientamento-scolastico-cosa-si-impara-giocando-a-2050/",
+          "pubDate": "Thu, 10 Dec 2026 09:50:21 +0000",
+          "description": "Un gioco da tavolo con enigmi, ruoli e un’app ha coinvolto 349 studenti delle medie e delle superiori. Nelle classi più giovani i facilitatori hanno osservato f…"
+        },
         {
           "title": "Il passaggio alle medie nell’era dell’AI, come si impara a diventare autonomi",
           "link": "https://www.agendadigitale.eu/scuola-digitale/il-passaggio-alle-medie-nellera-dellai-come-si-impara-a-diventare-autonomi/",
@@ -144,24 +162,6 @@
           "link": "https://www.agendadigitale.eu/scuola-digitale/dai-compiti-ai-colloqui-come-valutare-gli-studenti-nellera-dellai/",
           "pubDate": "Thu, 03 Dec 2026 09:33:00 +0000",
           "description": "Un elaborato impeccabile può dire poco su ciò che uno studente ha imparato. Con l’AI generativa acquistano peso le revisioni, le fonti e la capacità di difender…"
-        },
-        {
-          "title": "Perché il futuro dell’AI dipende dalle competenze delle persone",
-          "link": "https://www.agendadigitale.eu/cultura-digitale/competenze-digitali/perche-il-futuro-dellai-dipende-dalle-competenze-delle-persone/",
-          "pubDate": "Tue, 01 Dec 2026 13:30:00 +0000",
-          "description": "L’intelligenza artificiale rende più urgente investire nelle competenze delle persone: non bastano strumenti potenti, servono pensiero critico, giudizio e forma…"
-        },
-        {
-          "title": "Shadow AI a scuola: i rischi nascosti dei tutor artificiali",
-          "link": "https://www.agendadigitale.eu/scuola-digitale/shadow-ai-a-scuola-i-rischi-nascosti-dei-tutor-artificiali/",
-          "pubDate": "Tue, 01 Dec 2026 13:00:00 +0000",
-          "description": "Gli studenti fotografano verifiche, caricano appunti e simulano interrogazioni con tutor AI scelti in autonomia. L’uso di app commerciali fuori dalla supervisio…"
-        },
-        {
-          "title": "Registro elettronico e privacy: guida per scuole, docenti e famiglie",
-          "link": "https://www.agendadigitale.eu/sicurezza/privacy/registro-elettronico-e-privacy-guida-per-scuole-docenti-e-famiglie/",
-          "pubDate": "Fri, 27 Nov 2026 13:10:57 +0000",
-          "description": "Il Garante ha annunciato un decalogo per l’uso corretto del registro elettronico. Dai voti ai PEI, dalle note disciplinari ai fornitori, una guida per dirigenti…"
         }
       ]
     }
