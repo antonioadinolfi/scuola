@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini CodePen - Laboratorio 4ª Liceo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #131417;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Barra superiore stile CodePen */
+    header {
+      background-color: #010101;
+      height: 55px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2c303a;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: #9b9dad;
+      display: block;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button {
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    select {
+      background-color: #2c303a;
+      color: white;
+      border: 1px solid #444857;
+    }
+
+    .btn-run {
+      background-color: #47cf73;
+      color: #000;
+    }
+    .btn-run:hover { background-color: #3ab862; }
+
+    .btn-reset {
+      background-color: #444857;
+      color: white;
+    }
+    .btn-reset:hover { background-color: #5a5f73; }
+
+    .btn-download {
+      background-color: #0ebeff;
+      color: #000;
+    }
+    .btn-download:hover { background-color: #009fd6; }
+
+    /* Area superiore: 3 editor affiancati */
+    .editors-container {
+      display: flex;
+      height: 46%;
+      background-color: #1d1e22;
+      border-bottom: 6px solid #2c303a;
+    }
+
+    .editor-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-right: 4px solid #2c303a;
+      min-width: 0;
+    }
+
+    .editor-pane:last-child {
+      border-right: none;
+    }
+
+    .pane-header {
+      background-color: #1a1b1f;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #aaaebc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #2c303a;
+    }
+
+    .badge {
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #000;
+    }
+
+    .badge-html { background-color: #ff3c41; color: white; }
+    .badge-css { background-color: #0ebeff; }
+    .badge-js { background-color: #fcd000; }
+    .badge-guide { background-color: #ae63e4; color: white; }
+
+    .code-textarea {
+      flex: 1;
+      width: 100%;
+      background-color: #1d1e22;
+      color: #f8f8f2;
+      border: none;
+      padding: 12px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+      tab-size: 2;
+    }
+
+    /* Area inferiore: Domande a sinistra + Anteprima a destra */
+    .bottom-container {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    .guide-pane {
+      width: 38%;
+      display: flex;
+      flex-direction: column;
+      background-color: #191a1e;
+      border-right: 6px solid #2c303a;
+    }
+
+    .guide-content {
+      flex: 1;
+      padding: 14px 18px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #e1e1e6;
+    }
+
+    .guide-content h3 {
+      color: #ae63e4;
+      font-size: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #2c303a;
+      padding-bottom: 4px;
+    }
+
+    .guide-content ol {
+      padding-left: 18px;
+      margin-bottom: 14px;
+    }
+
+    .guide-content li {
+      margin-bottom: 6px;
+    }
+
+    .guide-content code {
+      background-color: #2c303a;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #fcd000;
+      font-family: monospace;
+    }
+
+    .question-box {
+      background-color: #24262d;
+      border-left: 3px solid #ae63e4;
+      padding: 10px 12px;
+      margin-top: 10px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .question-item {
+      margin-bottom: 12px;
+    }
+
+    .question-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-item label {
+      display: block;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .answer-input {
+      width: 100%;
+      background-color: #131417;
+      color: #47cf73;
+      border: 1px solid #3c404d;
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 13px;
+      resize: vertical;
+      min-height: 44px;
+      outline: none;
+    }
+
+    .answer-input:focus {
+      border-color: #ae63e4;
+    }
+
+    .preview-container {
+      flex: 1;
+      background-color: white;
+      position: relative;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Laboratorio Web • 4ª Liceo</h1>
+      <span>Ambiente locale stile CodePen</span>
+    </div>
+
+    <div class="controls">
+      <label for="exercise-select" style="font-size: 13px; color: #ccc;">Esercizio:</label>
+      <select id="exercise-select" onchange="loadExercise()">
+        <option value="card">1. La mia Card Profilo</option>
+        <option value="button">2. Pulsante "NON CLICCARE"</option>
+        <option value="meme">3. Generatore di Meme</option>
+        <option value="empty">Foglio Bianco</option>
+      </select>
+      <button class="btn-reset" onclick="loadExercise()">Ripristina</button>
+      <button class="btn-run" onclick="runCode()">▶ Esegui</button>
+      <button class="btn-download" onclick="downloadWork()">⬇ Scarica il mio lavoro</button>
+    </div>
+  </header>
+
+  <!-- Parte superiore: 3 pannelli codice -->
+  <div class="editors-container">
+    <div class="editor-pane">
+      <div class="pane-header"><span class="badge badge-html">/</span> HTML</div>
+      <textarea id="html-code" class="code-textarea" spellcheck="false"></textarea>
+    </div>
+
+    <div class="editor-pane">
+      <div class="pane-header"><span class="badge badge-css">*</span> CSS</div>
+      <textarea id="css-code" class="code-textarea" spellcheck="false"></textarea>
+    </div>
+
+    <div class="editor-pane">
+      <div class="pane-header"><span class="badge badge-js">( )</span> JS</div>
+      <textarea id="js-code" class="code-textarea" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <!-- Parte inferiore: Domande a sinistra + Anteprima a destra -->
+  <div class="bottom-container">
+    <div class="guide-pane">
+      <div class="pane-header"><span class="badge badge-guide">?</span> CONSEGNE E RISPOSTE GUIDA</div>
+      <div id="guide-panel" class="guide-content"></div>
+    </div>
+
+    <div class="preview-container">
+      <iframe id="preview-frame" sandbox="allow-scripts" title="Anteprima del codice"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const exercises = {
+      card: {
+        html: `<div class="card">
+  <!-- MODIFICA QUI (1): Cambia il link con una foto -->
+  <img src="https://picsum.photos" alt="Avatar">
+  
+  <!-- MODIFICA QUI (2): Scrivi il tuo nome o nickname -->
+  <h1>Il tuo Nome</h1>
+  
+  <p>Studente di 4ª Liceo • Appassionato di tech</p>
+  <button id="btn">Saluta</button>
+  <p id="risposta"></p>
+</div>`,
+        css: `body {
+  font-family: sans-serif;
+  background: #1e1e2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  width: 280px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* MODIFICA QUI (3): Cambia 'dodgerblue' */
+  border: 4px solid dodgerblue;
+}
+
+button {
+  background: dodgerblue;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}`,
+        js: `document.getElementById("btn").onclick = function() {
+  // MODIFICA QUI (4): Cambia la frase al clic
+  document.getElementById("risposta").textContent = "Ciao a tutti! 🚀";
+};`,
+        tasks: [
+          "<strong>HTML:</strong> Sostituisci <code>Il tuo Nome</code> nel tag <code>&lt;h1&gt;</code>.",
+          "<strong>CSS:</strong> Cambia <code>dodgerblue</code> con un altro colore (es. <code>crimson</code>, <code>gold</code>).",
+          "<strong>JS:</strong> Personalizza il messaggio che appare quando clicchi il bottone."
+        ],
+        questions: [
+          "1. Nel CSS, quale proprietà rende rotonda l'immagine? Cosa succede se metti 10px al posto di 50%?",
+          "2. Come fa JavaScript a sapere quale elemento HTML deve modificare?",
+          "3. Sfida extra: hai aggiunto un link <a> sotto il bottone? Scrivi qui quale tag hai usato."
+        ]
+      },
+
+      button: {
+        html: `<div class="box">
+  <h1 id="titolo">Non toccare quel pulsante.</h1>
+  <button id="bottone-vietato">NON CLICCARE</button>
+</div>`,
+        css: `body {
+  background: #111;
+  color: white;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  text-align: center;
+}
+
+button {
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 20px 40px;
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 darkred;
+}`,
+        js: `let clic = 0;
+const btn = document.getElementById("bottone-vietato");
+const titolo = document.getElementById("titolo");
+
+btn.onclick = function() {
+  clic = clic + 1;
+
+  if (clic === 1) {
+    titolo.textContent = "Ti avevo detto di NON farlo!";
+  } else if (clic === 2) {
+    titolo.textContent = "Smettila subito!";
+    document.body.style.background = "darkred";
+  } else if (clic === 3) {
+    titolo.textContent = "Ok, hai rotto tutto. 💥";
+    btn.style.display = "none";
+  }
+};`,
+        tasks: [
+          "Prova a cliccare 3 volte sul pulsante rosso nell'anteprima a destra.",
+          "<strong>JS:</strong> Aggiungi un quarto livello (<code>else if (clic === 4)</code>) prima di far sparire il bottone!"
+        ],
+        questions: [
+          "1. A cosa serve la variabile 'let clic = 0;' dichiarata fuori dalla funzione?",
+          "2. Quale istruzione JavaScript fa sparire fisicamente il bottone al terzo clic?",
+          "3. Come cambieresti il colore del testo del titolo al secondo clic?"
+        ]
+      },
+
+      meme: {
+        html: `<div class="editor">
+  <div class="meme">
+    <img src="https://picsum.photos" alt="Meme">
+    <h2 id="testo-sopra">QUANDO IL CODICE FUNZIONA</h2>
+    <h2 id="testo-sotto">AL PRIMO COLPO</h2>
+  </div>
+
+  <input type="text" id="input-sopra" placeholder="Scrivi testo sopra...">
+  <input type="text" id="input-sotto" placeholder="Scrivi testo sotto...">
+</div>`,
+        css: `body {
+  background: #222;
+  font-family: Impact, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+  margin: 0;
+}
+
+.editor {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meme {
+  position: relative;
+  text-align: center;
+}
+
+img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+h2 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: white;
+  font-size: 20px;
+  text-shadow: 2px 2px 0 #000, -2px -2px 0 #000;
+  margin: 10px;
+}
+
+#testo-sopra { top: 0; }
+#testo-sotto { bottom: 5px; }
+
+input {
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+}`,
+        js: `document.getElementById("input-sopra").oninput = function(e) {
+  document.getElementById("testo-sopra").textContent = e.target.value.toUpperCase();
+};
+
+document.getElementById("input-sotto").oninput = function(e) {
+  document.getElementById("testo-sotto").textContent = e.target.value.toUpperCase();
+};`,
+        tasks: [
+          "Scrivi nelle caselle di testo sotto l'immagine per testare il meme.",
+          "<strong>HTML:</strong> Cambia l'URL dentro <code>src=\"...\"</code> con una nuova immagine."
+        ],
+        questions: [
+          "1. Nel CSS, perché i titoli <h2> stanno sopra la foto invece che sotto? (Guarda la proprietà position).",
+          "2. Cosa fa il metodo .toUpperCase() nel codice JavaScript?",
+          "3. Che differenza c'è tra l'evento onclick e oninput?"
+        ]
+      },
+
+      empty: {
+        html: `<h1>Ciao Mondo!</h1>`,
+        css: `body {\n  font-family: sans-serif;\n}`,
+        js: `console.log("Pronto!");`,
+        tasks: [
+          "Crea una struttura in <strong>HTML</strong> (titoli, paragrafi, bottoni).",
+          "Aggiungi colori e margini in <strong>CSS</strong>.",
+          "Rendi la pagina interattiva con <strong>JS</strong>."
+        ],
+        questions: [
+          "Descrivi brevemente cosa fa la pagina che hai creato:"
+        ]
+      }
+    };
+
+    const htmlInput = document.getElementById("html-code");
+    const cssInput = document.getElementById("css-code");
+    const jsInput = document.getElementById("js-code");
+    const guidePanel = document.getElementById("guide-panel");
+    const previewFrame = document.getElementById("preview-frame");
+
+    function loadExercise() {
+      const selected = document.getElementById("exercise-select").value;
+      const ex = exercises[selected];
+      
+      htmlInput.value = ex.html;
+      cssInput.value = ex.css;
+      jsInput.value = ex.js;
+
+      // Costruisce il pannello consegne + caselle di risposta
+      let htmlGuide = `<h3>Passaggi da completare:</h3><ol>`;
+      ex.tasks.forEach(task => {
+        htmlGuide += `<li>${task}</li>`;
+      });
+      htmlGuide += `</ol><div class="question-box"><h3>Domande di comprensione (scrivi qui):</h3>`;
+
+      ex.questions.forEach((q, index) => {
+        htmlGuide += `
+          <div class="question-item">
+            <label for="ans-${index}">${q}</label>
+            <textarea id="ans-${index}" class="answer-input" data-question="${q}" placeholder="Scrivi qui la tua risposta..."></textarea>
+          </div>
+        `;
+      });
+
+      htmlGuide += `</div>`;
+      guidePanel.innerHTML = htmlGuide;
+
+      runCode();
+    }
+
+    function runCode() {
+      const html = htmlInput.value;
+      const css = `<style>${cssInput.value}</style>`;
+      const js = `<script>${jsInput.value}<\/script>`;
+      
+      previewFrame.srcdoc = html + css + js;
+    }
+
+    function downloadWork() {
+      const studentName = prompt("Inserisci il tuo Nome e Cognome per nominare il file:", "Studente_4Liceo");
+      if (studentName === null) return;
+
+      const cleanName = studentName.trim().replace(/\s+/g, "_") || "Lavoro_Web";
+      const exerciseType = document.getElementById("exercise-select").value;
+      const fileName = `${cleanName}_${exerciseType}.html`;
+
+      // Raccoglie tutte le domande e le risposte scritte dallo studente
+      const answerElements = document.querySelectorAll(".answer-input");
+      let qaBlock = `<!-- ==========================================================\n`;
+      qaBlock += `     STUDENTE: ${studentName}\n`;
+      qaBlock += `     ESERCIZIO: ${exerciseType.toUpperCase()}\n`;
+      qaBlock += `     ==========================================================\n\n`;
+
+      answerElements.forEach(el => {
+        const questionText = el.getAttribute("data-question");
+        const answerText = el.value.trim() || "(Nessuna risposta inserita)";
+        qaBlock += `     DOMANDA: ${questionText}\n`;
+        qaBlock += `     RISPOSTA: ${answerText}\n\n`;
+      });
+
+      qaBlock += `     ========================================================== -->\n`;
+
+      const fullHtmlContent = `${qaBlock}<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progetto di ${studentName}</title>
+  <style>
+${cssInput.value}
+  </style>
+</head>
+<body>
+${htmlInput.value}
+
+  <script>
+${jsInput.value}
+  <\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([fullHtmlContent], { type: "text/html;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    let timeout;
+    [htmlInput, cssInput, jsInput].forEach(el => {
+      el.addEventListener("input", () => {
+        clearTimeout(timeout);
+        timeout = setTimeout(runCode, 500);
+      });
+    });
+
+    window.onload = loadExercise;
+  </script>
+</body>
+</html>
