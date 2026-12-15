@@ -570,5 +570,16 @@
     "ordine": 1,
     "attivo": true,
     "categoria": "Infografiche"
+  },
+  {
+    "classe": "Prima",
+    "titolo": "Verifica 1Asa – Codifica digitale dell’informazione (SEB)",
+    "descrizione": "10 esercizi a risposta aperta, 60 minuti indicativi, consegna PDF tramite server locale. Scaricare e aprire il file .seb dopo l’avvio del server sulla postazione.",
+    "tipo": "esercizio",
+    "file_path": "tracce/Prime/scarica_verifica_1Asa_seb.html",
+    "target_page": "tracce/Prime/scarica_verifica_1Asa_seb.html",
+    "ordine": 8,
+    "attivo": true,
+    "categoria": "Verifiche"
   }
 ]
