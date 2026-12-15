@@ -428,7 +428,6 @@
     "attivo": true,
     "categoria": "Infografiche"
   },
-  
   {
     "classe": "Test",
     "titolo": "Test d'ingresso",
@@ -525,6 +524,17 @@
     "file_path": "tracce/Quarte/esercitazione_oop_novembre.html",
     "target_page": "tracce/Quarte/esercitazione_oop_novembre.html",
     "ordine": 13,
+    "attivo": true,
+    "categoria": "Laboratorio Interattivo"
+  },
+  {
+    "classe": "Quarta",
+    "titolo": "Laboratorio interattivo HTML, CSS e JavaScript",
+    "descrizione": "Mini CodePen: tre esercizi guidati e un ambiente libero, con editor HTML, CSS e JavaScript, anteprima in tempo reale ed esportazione del lavoro.",
+    "tipo": "esercizio",
+    "file_path": "tracce/Quarte/codepen4.html",
+    "target_page": "tracce/Quarte/codepen4.html",
+    "ordine": 14,
     "attivo": true,
     "categoria": "Laboratorio Interattivo"
   },
