@@ -39,8 +39,8 @@ const Q=[
  {part:'D · Richiesta a sorpresa e uso futuro'},
  {id:'d14',type:'choice',text:'Quale variante della richiesta a sorpresa hai scelto?',options:['A · Ricomincia','B · Leggibilità','C · Istruzioni','Non l’ho svolta']},
  {id:'d15',type:'choice',text:'La modifica ha rotto qualcosa che prima funzionava?',options:['Sì, e l’ho sistemato','Sì, e non sono riuscito a sistemarlo','No','Non lo so']},
- {id:'d16',type:'text',text:'Che cosa userai nelle tue classi nei prossimi mesi?',optional:true},
- {id:'d17',type:'text',text:'Che cosa cambieresti nel corso?',optional:true}
+ {id:'d16',type:'text',text:'Che cosa userai nelle tue classi nei prossimi mesi? Non scrivere nomi di persone.',optional:true},
+ {id:'d17',type:'text',text:'Che cosa cambieresti nel corso? Non scrivere nomi di persone.',optional:true}
 ];
 const form=document.getElementById('questionnaire');
 if(!form)return;
