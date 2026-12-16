@@ -9,6 +9,7 @@ Sito didattico e progetto formativo per un corso di 24 ore articolato in sei lez
 - `corso-data.js`: contenuti delle lezioni (campi `schedule` e `classroom` aggiunti in v5).
 - `programma.md`: programma formativo completo in formato Markdown.
 - `prompt-kit.md`: modelli di prompt e checklist per i laboratori.
+- `corso-l6.js` + `corso-l6.css`: nella Lezione 6, richiesta di modifica a sorpresa (tre varianti con prove di accettazione e test di regressione) e questionario finale anonimo con pre-test retrospettivo. Le risposte arrivano in un Foglio Google tramite `questionario-apps-script.gs` (costante `ENDPOINT` in `corso-l6.js`); finché `ENDPOINT` è vuoto, il questionario non invia nulla.
 
 ## Pubblicazione
 Il progetto è statico e non richiede backend, database, chiavi API o dipendenze esterne. Se il repository pubblica già il sito tramite GitHub Pages dalla branch `main` e dalla cartella root, la pagina può essere raggiunta all'indirizzo:
@@ -18,7 +19,7 @@ Il progetto è statico e non richiede backend, database, chiavi API o dipendenze
 L'URL funzionerà solo se il dominio e GitHub Pages sono configurati per servire la cartella del repository; dopo il commit, verificare le impostazioni Pages e aprire il collegamento. Non sono state modificate le impostazioni di pubblicazione del repository.
 
 ## Principi
-- Nessuna raccolta di dati personali.
+- Nessuna raccolta di dati personali. Il questionario finale della Lezione 6 è anonimo e facoltativo: non registra nomi, email né indirizzi.
 - Nessun servizio esterno necessario per il funzionamento della pagina.
 - I collegamenti esterni sono solo risorse informative.
 - Le applicazioni create dai corsisti vanno collaudate prima dell'uso con gli studenti.

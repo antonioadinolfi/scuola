@@ -1,0 +1,33 @@
+/* Lezione 6 · richiesta a sorpresa e questionario · © 2026 Prof. Antonio Adinolfi · CC BY-NC-SA 4.0 */
+.cr-step{border-left:6px solid #14527a}
+.cr-reveal{background:#f6f9fc}
+.cr-reveal>summary{cursor:pointer;font-size:1.05rem;color:var(--navy)}
+.cr-reveal[open]>summary{margin-bottom:12px}
+.cr-request{margin:16px 0;padding:18px 22px;border-left:5px solid var(--gold);background:#fff9e9;border-radius:0 12px 12px 0}
+.cr-request p{margin:.3em 0}
+.cr-variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.cr-variant{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;margin:0}
+.cr-variant legend{font-weight:700;color:var(--navy);padding:0 6px}
+.cr-variant.cr-done{border-color:#2a9d8f;background:#edf8f4}
+.cr-ask{font-style:italic}
+.cr-tests{list-style:none;padding:0;margin:8px 0}
+.cr-tests li{margin:8px 0}
+.cr-tests label{display:block;position:relative;padding-left:28px;cursor:pointer}
+.cr-tests input{position:absolute;left:0;top:.15em;width:18px;height:18px;margin:0}
+.cr-tests em{display:block;color:#40566b}
+.cr-regression{border-top:1px dashed var(--line);padding-top:8px;font-weight:600}
+.cr-status{font-weight:600;color:#0f5f56;min-height:1.2em;margin:4px 0 0}
+.q-part{margin:26px 0 4px;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px}
+.q-part:first-child{margin-top:0}
+.q-item{border:0;border-bottom:1px solid var(--line);padding:12px 0;margin:0}
+.q-item legend{font-weight:600;padding:0;margin-bottom:8px}
+.q-num{color:var(--blue)}
+.q-item.q-missing{background:#fff4f2;border-left:4px solid #c0392b;padding-left:10px}
+.q-options{display:flex;flex-wrap:wrap;gap:6px 14px}
+.q-options label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.q-scale label{border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.q-scale label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.q-prepost{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}
+.q-when{min-width:130px;font-size:.92rem;color:#40566b}
+.q-item textarea{width:100%;border:1px solid #a9bfce;border-radius:10px;padding:10px}
+@media print{.cr-reveal{display:block}.q-form .actions{display:none}}
