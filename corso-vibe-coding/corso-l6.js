@@ -5,7 +5,7 @@
 
 /* Indirizzo della web app Apps Script che riceve le risposte (vedi questionario-apps-script.gs).
    Finché resta vuoto il questionario si compila ma non viene inviato. */
-const ENDPOINT='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbw7MurVf3XMmUivQ8AGf1zkgRjnYsWDCupKV3dzb1xVVkAIWggvPZUiquizojiaksSsAw/exec';
 const SENT_KEY='vibeQuestionario6Inviato';
 
 /* ---------- Richiesta di modifica: esito delle prove ---------- */
