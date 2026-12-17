@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Lezione 6 · Slide di sintesi dell’intero percorso Vibe Coding per docenti: ciclo, moduli, tecniche, regole, progetto finale e piano di sperimentazione.">
+<title>Lezione 6 · Il percorso in sintesi | Vibe Coding</title>
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">
+<link rel="stylesheet" href="./corso.css?v=18">
+<link rel="stylesheet" href="./corso-slides.css?v=1">
+<style>
+.prod-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0 8px;align-items:stretch}
+.prod,.prod:hover{text-decoration:none;color:inherit}.prod:hover{border-color:#176b87}.prod{border:1px solid var(--line);border-radius:14px;padding:12px 12px 14px;background:#f8fbfd;display:flex;flex-direction:column;gap:6px}
+.prod .pl{font:800 .74rem system-ui,sans-serif;letter-spacing:.06em;color:#146780;text-transform:uppercase}
+.prod b{font-size:.98rem;line-height:1.3;color:var(--navy)}
+.prod span{font-size:.86rem;color:#52657a;line-height:1.4}
+.prod .lvl{height:8px;border-radius:6px;background:#e6edf3;overflow:hidden;margin-top:auto}
+.prod .lvl i{display:block;height:100%;background:linear-gradient(90deg,#176b87,#f4b942)}
+.prod.final{background:#fff9e9;border-color:#f0d48a}
+.map-table td{text-align:center;font-size:1.15rem;color:#176b87}
+.map-table td.o{color:#9fb3c2}
+.map-table th small{display:block;font-weight:400;color:#52657a;font-size:.82rem}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;counter-reset:t}
+.tech{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:.93rem;line-height:1.4}
+.tech b{display:block;color:var(--navy)}
+.tech small{color:#52657a}
+.tech em{font-style:normal;font:700 .72rem system-ui,sans-serif;color:#146780;letter-spacing:.05em;text-transform:uppercase}
+.mode-cards .mc{border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.mode-cards .mc h3{margin:.1em 0 .3em;font-size:1.05rem}
+.mode-cards .mc .tag{font:800 1.6rem system-ui,sans-serif;color:#176b87}
+.mc.a{background:#eef6f9}.mc.b{background:#e3f4f1}.mc.c{background:#f3eefb}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.rule{border-left:5px solid #c4661b;background:#fdf6ef;border-radius:10px;padding:10px 12px;font-size:.94rem;line-height:1.4}
+.rule b{display:block;color:#7a3a10}
+.law{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.law div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;line-height:1.4;background:#f8fbfd}
+.law b{display:block;color:var(--navy)}
+.selfcheck{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.selfcheck li{margin:0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.selfcheck .sc-t{font-size:.95rem;line-height:1.35}
+.selfcheck .sc-b{display:flex;gap:6px}
+.selfcheck button{border:1px solid var(--line);background:#f5f7fa;border-radius:999px;padding:5px 11px;font:600 .8rem system-ui,sans-serif;cursor:pointer;color:#172b4d}
+.selfcheck button[aria-pressed="true"][data-v="2"]{background:#dff3ea;border-color:#3e9b74}
+.selfcheck button[aria-pressed="true"][data-v="1"]{background:#fff4d6;border-color:#d9a227}
+.selfcheck button[aria-pressed="true"][data-v="0"]{background:#fde5e0;border-color:#c4661b}
+.selfcheck .sc-go{grid-column:1/-1;font-size:.86rem;color:#7a3a10}
+.sc-sum{font-weight:600;color:#146780;min-height:1.4em}
+.val-q{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+.val-q div{border-radius:14px;padding:12px 14px;background:#eef6f9;border:1px solid #b9d4df}
+.val-q b{display:block;font-size:1.02rem;color:var(--navy)}
+.val-q span{font-size:.88rem;color:#52657a}
+.plan{counter-reset:p;list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.plan li{counter-increment:p;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;font-size:.92rem;line-height:1.4}
+.plan li::before{content:counter(p);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#176b87;color:#fff;font-weight:800;margin-bottom:6px}
+.plan li b{display:block;color:var(--navy)}
+@media(max-width:860px){.prod-grid{grid-template-columns:repeat(2,1fr)}.tech-grid,.rules,.law,.val-q{grid-template-columns:1fr}.plan{grid-template-columns:1fr}.selfcheck li{grid-template-columns:1fr}}
+@media print{.prod-grid{grid-template-columns:repeat(6,1fr)}.tech-grid{grid-template-columns:repeat(3,1fr)}.selfcheck button{padding:2px 6px}}
+</style>
+</head>
+<body class="deck-page">
+<a class="skip" href="#contenuti">Vai ai contenuti</a>
+<header>
+ <div class="wrap">
+  <div class="topbar"><a href="./lezione-6.html">← Torna alla Lezione 6</a><a href="./">Guida al corso →</a></div>
+  <div class="hero">
+   <div class="kicker">Lezione 6 · Chiusura del percorso · 20-30 minuti</div>
+   <h1>Il percorso in sintesi</h1>
+   <p>Ventiquattro ore in poche slide: il metodo, i tre moduli, gli strumenti di lavoro, le regole che non cambiano e il passaggio dalla formazione alla tua classe.</p>
+  </div>
+ </div>
+</header>
+
+<main class="wrap" id="contenuti">
+ <div class="deck-bar" aria-label="Opzioni della presentazione">
+  <div class="deck-mode" role="group" aria-label="Percorso da mostrare">
+   <span class="deck-mode-l">Percorso</span>
+   <button type="button" data-mode="aula"><span class="dot ess"></span>In aula · solo l’essenziale</button>
+   <button type="button" data-mode="completo"><span class="dot app"></span>Completo · con approfondimenti</button>
+  </div>
+  <div class="deck-tools">
+   <button type="button" class="deck-btn" id="notesToggle" aria-pressed="false">Mostra le note</button>
+   <button type="button" class="deck-btn" id="fullToggle">⛶ Schermo intero</button>
+   <button type="button" class="deck-btn" onclick="window.print()">Stampa / PDF</button>
+  </div>
+ </div>
+
+ <div class="deck" id="deck">
+
+  <!-- 1 · COPERTINA -->
+  <section class="slide cover" id="s1" data-level="essenziale" aria-labelledby="t1">
+   <div class="slide-body">
+    <div class="kicker">Vibe Coding per docenti · Lezione 6 · Sintesi</div>
+    <h2 id="t1">Dal bisogno didattico a un’app pubblicata</h2>
+    <p class="lead">Abbiamo imparato a far scrivere il codice all’IA senza cederle le decisioni che contano: che cosa insegnare, che cosa è corretto, che cosa è sicuro per gli studenti.</p>
+    <div class="cover-grid">
+     <div class="cover-card"><b>24</b><span>ore in sei incontri</span></div>
+     <div class="cover-card"><b>3</b><span>moduli: Vibe, Jam Session, Debugging</span></div>
+     <div class="cover-card"><b>12</b><span>tecniche di prompt</span></div>
+     <div class="cover-card"><b>1</b><span>web-app creata da zero e pubblicata</span></div>
+    </div>
+    <p class="muted">Usa le frecce ← → o i pulsanti in basso. Le slide con il cerchio arancione sono approfondimenti: con il percorso «In aula» vengono saltate.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p><strong>Quando usarla.</strong> All’inizio della Lezione 6, come ripresa prima della validazione (versione «In aula», circa 20 minuti), oppure in chiusura, prima del test finale e del questionario. In alternativa: slide 1-5 in apertura e slide 13-15 in chiusura.</p>
+    <p><strong>Tempi indicativi (25 minuti).</strong> 3 min apertura · 8 min metodo e moduli (2-5) · 6 min strumenti e regole (6-12) · 4 min progetto finale (13) · 4 min autovalutazione e piano (14-15).</p>
+   </details>
+  </section>
+
+  <!-- 2 · CHE COS'È -->
+  <section class="slide" id="s2" data-level="essenziale" aria-labelledby="t2">
+   <div class="slide-body">
+    <div class="kicker">Il punto di partenza</div>
+    <h2 id="t2">Che cosa abbiamo chiamato vibe coding</h2>
+    <p class="lead">Costruire prototipi dialogando con un modello che genera il codice. Nel corso lo abbiamo praticato come <strong>prototipazione verificata</strong>: il codice si genera, ma si prova, si spiega e si corregge.</p>
+    <figure class="slide-figure diagram-fig">
+     <svg viewBox="0 0 1000 200" role="img" aria-labelledby="d2t d2d">
+      <title id="d2t">Lo spettro dello sviluppo con l’IA</title>
+      <desc id="d2d">Una linea con tre posizioni. A sinistra il vibe coding puro, in cui si accetta il codice senza leggerlo. Al centro, evidenziata, la prototipazione verificata del corso: si prova ogni comportamento e si fa spiegare il codice. A destra lo sviluppo assistito, in cui il codice viene letto e rivisto riga per riga.</desc>
+      <defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f4b942"/><stop offset="1" stop-color="#176b87"/></linearGradient></defs>
+      <rect x="40" y="62" width="920" height="12" rx="6" fill="url(#g2)"/>
+      <circle cx="120" cy="68" r="15" fill="#fff" stroke="#d9a227" stroke-width="4"/>
+      <circle cx="500" cy="68" r="22" fill="#fff4d6" stroke="#c4661b" stroke-width="5"/>
+      <circle cx="880" cy="68" r="15" fill="#fff" stroke="#176b87" stroke-width="4"/>
+      <text x="500" y="30" text-anchor="middle" class="dg-w">IL CORSO È QUI</text>
+      <text x="120" y="120" text-anchor="middle" class="dg-t">Vibe coding puro</text>
+      <text x="120" y="144" text-anchor="middle" class="dg-s">si accetta il codice</text>
+      <text x="120" y="164" text-anchor="middle" class="dg-s">senza leggerlo</text>
+      <text x="500" y="120" text-anchor="middle" class="dg-t">Prototipazione verificata</text>
+      <text x="500" y="144" text-anchor="middle" class="dg-s">si prova ogni comportamento atteso,</text>
+      <text x="500" y="164" text-anchor="middle" class="dg-s">si fa spiegare il codice, si corregge per passi</text>
+      <text x="880" y="120" text-anchor="middle" class="dg-t">Sviluppo assistito</text>
+      <text x="880" y="144" text-anchor="middle" class="dg-s">il codice si legge</text>
+      <text x="880" y="164" text-anchor="middle" class="dg-s">e si rivede riga per riga</text>
+     </svg>
+    </figure>
+    <p><mark class="warn">L’IA propone un’implementazione; il docente resta responsabile</mark> della correttezza disciplinare, dell’affidabilità, dell’accessibilità e della tutela dei dati.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Riprendi la distinzione di Simon Willison vista nella guida al corso: se il codice viene rivisto, provato e compreso, non è più vibe coding «puro». Chiedi ai corsisti dove si collocavano il primo giorno e dove si collocano oggi.</p>
+   </details>
+  </section>
+
+  <!-- 3 · IL CICLO -->
+  <section class="slide" id="s3" data-level="essenziale" aria-labelledby="t3">
+   <div class="slide-body">
+    <div class="kicker">Il metodo · un giro alla volta</div>
+    <h2 id="t3">Il ciclo che abbiamo ripetuto in ogni lezione</h2>
+    <figure class="slide-figure diagram-fig">
+     <svg viewBox="0 0 1000 300" role="img" aria-labelledby="d3t d3d" style="overflow:visible">
+      <title id="d3t">Il ciclo del vibe coding</title>
+      <desc id="d3d">Sei passaggi in sequenza: bisogno didattico, specifica e prompt, generazione del codice da parte dell’IA, esecuzione nel browser, prova con confronto tra atteso e osservato, correzione circoscritta. Dalla correzione una freccia torna alla generazione: il ciclo si ripete e dopo ogni modifica si rifanno tutti i test. Solo quando i test sono superati il file entra in aula.</desc>
+      <defs><marker id="sar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#176b87"/></marker><marker id="sar3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4661b"/></marker></defs>
+      <g>
+       <rect x="10" y="60" width="140" height="100" rx="14" class="cb2"/><text x="80" y="92" text-anchor="middle" class="dg-k">1 · TU</text><text x="80" y="118" text-anchor="middle" class="dg-t">Bisogno</text><text x="80" y="140" text-anchor="middle" class="dg-s">didattico</text>
+       <rect x="176" y="60" width="140" height="100" rx="14" class="cb2"/><text x="246" y="92" text-anchor="middle" class="dg-k">2 · TU</text><text x="246" y="118" text-anchor="middle" class="dg-t">Specifica</text><text x="246" y="140" text-anchor="middle" class="dg-s">e prompt</text>
+       <rect x="342" y="60" width="140" height="100" rx="14" class="cb4"/><text x="412" y="92" text-anchor="middle" class="dg-k">3 · IA</text><text x="412" y="118" text-anchor="middle" class="dg-t">Genera</text><text x="412" y="140" text-anchor="middle" class="dg-s">il codice</text>
+       <rect x="508" y="60" width="140" height="100" rx="14" class="cb1"/><text x="578" y="92" text-anchor="middle" class="dg-k">4 · BROWSER</text><text x="578" y="118" text-anchor="middle" class="dg-t">Esegue</text><text x="578" y="140" text-anchor="middle" class="dg-s">la pagina</text>
+       <rect x="674" y="60" width="140" height="100" rx="14" class="cb2"/><text x="744" y="92" text-anchor="middle" class="dg-k">5 · TU</text><text x="744" y="118" text-anchor="middle" class="dg-t">Provi</text><text x="744" y="140" text-anchor="middle" class="dg-s">atteso / osservato</text>
+       <rect x="840" y="60" width="150" height="100" rx="14" class="cb2"/><text x="915" y="92" text-anchor="middle" class="dg-k">6 · TU</text><text x="915" y="118" text-anchor="middle" class="dg-t">Correggi</text><text x="915" y="140" text-anchor="middle" class="dg-s">una cosa alla volta</text>
+      </g>
+      <path d="M152 110 H170" marker-end="url(#sar3)" stroke="#176b87" stroke-width="2.5" fill="none"/>
+      <path d="M318 110 H336" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar3)"/>
+      <path d="M484 110 H502" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar3)"/>
+      <path d="M650 110 H668" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar3)"/>
+      <path d="M816 110 H834" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar3)"/>
+      <path d="M915 164 C915 236 412 236 412 168" stroke="#c4661b" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#sar3o)"/>
+      <text x="664" y="254" text-anchor="middle" class="dg-w">NUOVO GIRO · E DOPO OGNI MODIFICA RIPETI TUTTI I TEST</text>
+      <path d="M744 56 C744 20 860 20 940 20" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar3)"/>
+      <text x="842" y="14" text-anchor="middle" class="dg-l">test superati → il file entra in aula</text>
+      <text x="246" y="290" text-anchor="middle" class="dg-s">Costruzione: lavora l’IA, decidi tu</text>
+      <text x="744" y="290" text-anchor="middle" class="dg-s">Uso in classe: lavora il browser, l’IA non c’è</text>
+     </svg>
+    </figure>
+    <p>Ogni lezione ha ripetuto questo ciclo su un prodotto più impegnativo. <mark class="warn">Il modello scrive, non esegue</mark>: la prova la fai sempre tu.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Il ciclo completo, con il caso del quiz che non azzera il punteggio, è nella guida al corso, sezione «Segui un giro del ciclo». Sottolinea i due errori più frequenti visti nei laboratori: correggere più cose insieme e non ripetere i test già superati (test di regressione).</p>
+   </details>
+  </section>
+
+  <!-- 4 · MODULI E LEZIONI -->
+  <section class="slide" id="s4" data-level="essenziale" aria-labelledby="t4">
+   <div class="slide-body">
+    <div class="kicker">La struttura del programma</div>
+    <h2 id="t4">Tre moduli e un progetto finale, intrecciati nelle sei lezioni</h2>
+    <div class="table-wrap">
+     <table class="sum-table map-table">
+      <thead><tr><th scope="col">Programma</th><th scope="col">Intro</th><th scope="col">L1</th><th scope="col">L2</th><th scope="col">L3</th><th scope="col">L4</th><th scope="col">L5</th><th scope="col">L6</th></tr></thead>
+      <tbody>
+       <tr><th scope="row">Modulo 1 · Il «Vibe»<small>Ideazione: teoria del prompt e progettazione logica</small></th><td aria-label="prevalente">●</td><td aria-label="prevalente">●</td><td aria-label="prevalente">●</td><td></td><td></td><td></td><td></td></tr>
+       <tr><th scope="row">Modulo 2 · Jam Session<small>Sviluppo con LLM e agenti di codifica, in tempo reale</small></th><td></td><td class="o" aria-label="anche">○</td><td class="o" aria-label="anche">○</td><td aria-label="prevalente">●</td><td class="o" aria-label="anche">○</td><td aria-label="prevalente">●</td><td></td></tr>
+       <tr><th scope="row">Modulo 3 · Debugging &amp; Tuning<small>Affinamento critico e correzione guidata dall’IA</small></th><td></td><td class="o" aria-label="anche">○</td><td></td><td aria-label="prevalente">●</td><td aria-label="prevalente">●</td><td></td><td aria-label="prevalente">●</td></tr>
+       <tr><th scope="row">Progetto finale<small>Web-app creata da zero e pubblicata</small></th><td></td><td></td><td></td><td></td><td class="o" aria-label="anche">○</td><td aria-label="prevalente">●</td><td aria-label="prevalente">●</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="muted">● prevalente · ○ anche. I moduli non sono stati trattati in sequenza: ogni lezione ha ripetuto ideazione, sviluppo e correzione su un prodotto più impegnativo.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>È la stessa corrispondenza della guida al corso, «Le sei lezioni › Tre moduli e un progetto finale». Fai notare che il Modulo 3 non è «l’ultima parte»: il debugging è comparso già nella Lezione 1, con il primo quiz da provare.</p>
+   </details>
+  </section>
+
+  <!-- 5 · SEI PRODOTTI -->
+  <section class="slide" id="s5" data-level="essenziale" aria-labelledby="t5">
+   <div class="slide-body">
+    <div class="kicker">Che cosa abbiamo costruito</div>
+    <h2 id="t5">Sei prodotti, una complessità crescente</h2>
+    <div class="prod-grid">
+     <a class="prod" href="./lezione-1.html"><span class="pl">Lezione 1</span><b>Primo quiz interattivo</b><span>tre domande, feedback, punteggio e riavvio</span><span class="lvl"><i style="width:17%"></i></span></a>
+     <a class="prod" href="./lezione-2.html"><span class="pl">Lezione 2</span><b>Lezione interattiva</b><span>quattro passaggi, esercizio e feedback motivato</span><span class="lvl"><i style="width:33%"></i></span></a>
+     <a class="prod" href="./lezione-3.html"><span class="pl">Lezione 3</span><b>Simulazione guidata</b><span>parametri, unità, intervalli e risultato spiegato</span><span class="lvl"><i style="width:50%"></i></span></a>
+     <a class="prod" href="./lezione-4.html"><span class="pl">Lezione 4</span><b>Sito web statico</b><span>tre pagine, navigazione coerente, registro dei test</span><span class="lvl"><i style="width:67%"></i></span></a>
+     <a class="prod" href="./lezione-5.html"><span class="pl">Lezione 5</span><b>La tua applicazione</b><span>versione minima, iterazioni, pubblicazione</span><span class="lvl"><i style="width:84%"></i></span></a>
+     <a class="prod final" href="./lezione-6.html"><span class="pl">Lezione 6</span><b>Prototipo documentato</b><span>rapporto di verifica, scheda d’uso, piano</span><span class="lvl"><i style="width:100%"></i></span></a>
+    </div>
+    <p>Dal quiz alla tua app cambia la dimensione del prodotto, non il metodo: <strong>obiettivo → specifica → versione → prova → correzione</strong>.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Chiedi a due o tre corsisti di mostrare in 30 secondi il prodotto di una lezione che hanno riusato o adattato. Le schede sono collegamenti: in aula puoi aprire la lezione corrispondente.</p>
+   </details>
+  </section>
+
+  <!-- 6 · MODULO 1 -->
+  <section class="slide" id="s6" data-level="essenziale" aria-labelledby="t6">
+   <div class="slide-body">
+    <div class="kicker">Modulo 1 · Il «Vibe» · Ideazione</div>
+    <h2 id="t6">Il prompt è una specifica, non un desiderio</h2>
+    <div class="two-col good-bad">
+     <div class="gb bad">
+      <h3>Richiesta generica</h3>
+      <p>«Fammi un’app di storia per la mia classe, carina e intuitiva.»</p>
+      <ul>
+       <li>l’obiettivo lo sceglie il modello</li>
+       <li>«intuitiva» non si può provare</li>
+       <li>nessun criterio per dire se è corretta</li>
+      </ul>
+     </div>
+     <div class="gb good">
+      <h3>Richiesta verificabile</h3>
+      <ul>
+       <li><strong>Destinatari</strong> e prerequisiti</li>
+       <li><strong>Obiettivo</strong> osservabile: che cosa farà lo studente</li>
+       <li><strong>Funzioni</strong> e flusso: vede, fa, che cosa succede dopo</li>
+       <li><strong>Vincoli</strong>: un file, dati fittizi, niente invii</li>
+       <li><strong>Criteri di accettazione</strong> che si possono provare</li>
+      </ul>
+     </div>
+    </div>
+    <p>Prima distingui l’<strong>obiettivo didattico</strong> dalla <strong>funzione dell’app</strong>; poi trasforma il contenuto in un’attività che chiede una decisione allo studente.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Lezioni di riferimento: Introduttiva (il contesto orienta la risposta), Lezione 1 (obiettivo e prompt verificabile), Lezione 2 (percorso dell’utente, feedback, criteri di accettazione). Un criterio come «la risposta resta selezionata dopo il ritorno alla domanda» è provabile; «deve essere intuitiva» no.</p>
+   </details>
+  </section>
+
+  <!-- 7 · DODICI TECNICHE -->
+  <section class="slide" id="s7" data-level="essenziale" aria-labelledby="t7">
+   <div class="slide-body">
+    <div class="kicker">La cassetta degli attrezzi</div>
+    <h2 id="t7">Dodici tecniche di prompt, due per lezione</h2>
+    <div class="tech-grid">
+     <div class="tech"><em>L1</em><b>1. Arricchire il contesto</b><small>adattare la richiesta alla classe</small></div>
+     <div class="tech"><em>L1</em><b>2. Far fare le domande all’IA</b><small>scoprire ciò che non hai specificato</small></div>
+     <div class="tech"><em>L2</em><b>3. Assegnare ruolo e tono</b><small>decidere la voce dell’app</small></div>
+     <div class="tech"><em>L2</em><b>4. Dare uno schema da completare</b><small>risultati uniformi e controllabili</small></div>
+     <div class="tech"><em>L3</em><b>5. Ragionare passo per passo</b><small>vedere il procedimento prima del codice</small></div>
+     <div class="tech"><em>L3</em><b>6. Doppia risoluzione</b><small>un primo controllo di coerenza</small></div>
+     <div class="tech"><em>L4</em><b>7. Concatenare i prompt</b><small>costruire a tappe, verificando ogni parte</small></div>
+     <div class="tech"><em>L4</em><b>8. Chiedere più alternative</b><small>non fermarsi alla prima proposta</small></div>
+     <div class="tech"><em>L5</em><b>9. Il linguaggio della disciplina</b><small>rispettare lessico e regole della materia</small></div>
+     <div class="tech"><em>L5</em><b>10. Confrontare due prompt</b><small>scegliere tra formulazioni con una prova</small></div>
+     <div class="tech"><em>L6</em><b>11. Revisione di equità</b><small>individuare stereotipi ed esclusioni</small></div>
+     <div class="tech"><em>L6</em><b>12. Iterare dalle osservazioni</b><small>trasformare una prova in una modifica</small></div>
+    </div>
+    <p class="muted">Le tecniche dicono <em>come</em> chiedere; la specifica dice <em>che cosa</em>. Nessuna sostituisce la verifica.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Chiedi a ciascuno quale tecnica ha usato di più nel proprio project work e quale non ha mai usato. La tabella completa, con esempi da copiare, è nella guida al corso, sezione «Dodici tecniche di prompt».</p>
+   </details>
+  </section>
+
+  <!-- 8 · MODULO 2 -->
+  <section class="slide" id="s8" data-level="essenziale" aria-labelledby="t8">
+   <div class="slide-body">
+    <div class="kicker">Modulo 2 · Jam Session · Sviluppo</div>
+    <h2 id="t8">Generare per versioni, non tutto in una volta</h2>
+    <div class="three-col">
+     <div class="task"><h3>Rendi esplicito il modello</h3><p>Formula, unità, intervalli e ipotesi prima della grafica. Una bella animazione non dimostra che il modello sia corretto.</p></div>
+     <div class="task"><h3>Parti dalla versione minima</h3><p>Una sola azione centrale. Scrivi che cosa resta fuori; aggiungi una funzione solo quando risponde a un bisogno osservato.</p></div>
+     <div class="task"><h3>Documenta mentre costruisci</h3><p>Conserva prompt, versioni dei file e registro dei test. Il processo diventa osservabile e ripetibile da un collega.</p></div>
+    </div>
+    <div class="table-wrap" style="margin-top:14px">
+     <table class="sum-table">
+      <thead><tr><th scope="col">Strumento</th><th scope="col">Che cosa produce</th><th scope="col">Uso a scuola</th></tr></thead>
+      <tbody>
+       <tr><th scope="row">Assistenti con anteprima (Gemini Canvas, ChatGPT Canvas, Claude Artifacts)</th><td>pagine web autonome in un file</td><td>lo strumento del corso, con account istituzionale</td></tr>
+       <tr><th scope="row">Agenti di codifica (jam session, Lezione 5)</th><td>progetti con più file, modificati e provati in tempo reale</td><td>il docente guida e verifica ogni passo</td></tr>
+       <tr><th scope="row">Pubblicazione (GitHub Pages, Netlify Drop)</th><td>un indirizzo pubblico e un QR</td><td>solo siti statici e solo dopo i test</td></tr>
+      </tbody>
+     </table>
+    </div>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Lezioni di riferimento: 3 (simulazione e modello esplicito), 5 (versione minima, jam session con l’agente, pubblicazione). Ricorda il caso del generatore di frazioni: 2/4 e 1/2 sono equivalenti, e la regola va dichiarata nella specifica, non lasciata al modello.</p>
+   </details>
+  </section>
+
+  <!-- 9 · MODULO 3 -->
+  <section class="slide" id="s9" data-level="essenziale" aria-labelledby="t9">
+   <div class="slide-body">
+    <div class="kicker">Modulo 3 · Debugging &amp; Tuning</div>
+    <h2 id="t9">Il debugging è un’indagine</h2>
+    <figure class="slide-figure diagram-fig">
+     <svg viewBox="0 0 1000 150" role="img" aria-labelledby="d9t d9d">
+      <title id="d9t">Le cinque mosse del debugging</title>
+      <desc id="d9d">Cinque passaggi in sequenza: riproduci il difetto; scrivi risultato atteso e osservato; formula un’ipotesi sulla causa; chiedi all’IA una modifica minima conservando la versione precedente; ripeti lo stesso test e tutti quelli già superati.</desc>
+      <defs><marker id="sar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#176b87"/></marker></defs>
+      <rect x="6" y="20" width="176" height="110" rx="14" class="cb1"/><text x="94" y="56" text-anchor="middle" class="dg-k">1</text><text x="94" y="84" text-anchor="middle" class="dg-t">Riproduci</text><text x="94" y="106" text-anchor="middle" class="dg-s">il difetto</text>
+      <rect x="208" y="20" width="176" height="110" rx="14" class="cb1"/><text x="296" y="56" text-anchor="middle" class="dg-k">2</text><text x="296" y="84" text-anchor="middle" class="dg-t">Atteso / osservato</text><text x="296" y="106" text-anchor="middle" class="dg-s">non «non funziona»</text>
+      <rect x="410" y="20" width="176" height="110" rx="14" class="cb1"/><text x="498" y="56" text-anchor="middle" class="dg-k">3</text><text x="498" y="84" text-anchor="middle" class="dg-t">Ipotesi</text><text x="498" y="106" text-anchor="middle" class="dg-s">sulla causa</text>
+      <rect x="612" y="20" width="176" height="110" rx="14" class="cb4"/><text x="700" y="56" text-anchor="middle" class="dg-k">4</text><text x="700" y="84" text-anchor="middle" class="dg-t">Modifica minima</text><text x="700" y="106" text-anchor="middle" class="dg-s">conserva la versione</text>
+      <rect x="814" y="20" width="180" height="110" rx="14" class="cb2"/><text x="904" y="56" text-anchor="middle" class="dg-k">5</text><text x="904" y="84" text-anchor="middle" class="dg-t">Ripeti i test</text><text x="904" y="106" text-anchor="middle" class="dg-s">anche quelli superati</text>
+      <path d="M184 75 H202" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar9)"/><path d="M386 75 H404" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar9)"/><path d="M588 75 H606" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar9)"/><path d="M790 75 H808" stroke="#176b87" stroke-width="2.5" fill="none" marker-end="url(#sar9)"/>
+     </svg>
+    </figure>
+    <div class="two-col">
+     <div class="task"><h3>Che cosa provare</h3><ul><li>casi normali</li><li>valori limite</li><li>input non validi o campi vuoti</li><li>tastiera, smartphone, ingrandimento</li></ul></div>
+     <div class="check"><h3>Che cosa non basta</h3><ul><li>«l’ho testato» detto dall’IA</li><li>una pagina che si apre</li><li>l’IA come unica verifica del proprio codice: confronta con un calcolo o una fonte indipendente</li></ul></div>
+    </div>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Lezioni di riferimento: 3 (confronto con calcoli indipendenti), 4 (debugging come indagine, accessibilità), 6 (difetti bloccanti e miglioramenti facoltativi). Ricorda la vignetta «Ho testato il quiz» della lezione introduttiva: il modello genera codice e parole, non osserva il programma funzionare.</p>
+   </details>
+  </section>
+
+  <!-- 10 · SEI IDEE LLM -->
+  <section class="slide" id="s10" data-level="approfondimento" aria-labelledby="t10">
+   <div class="slide-body">
+    <div class="kicker">Ripasso · la lezione introduttiva</div>
+    <h2 id="t10">Sei idee sui modelli linguistici che spiegano i laboratori</h2>
+    <div class="table-wrap">
+     <table class="sum-table">
+      <thead><tr><th scope="col">Il concetto</th><th scope="col">Che cosa ne è seguito nel corso</th></tr></thead>
+      <tbody>
+       <tr><th scope="row">Una parola alla volta, per probabilità</th><td>due generazioni dello stesso prompt possono differire: i test si decidono prima</td></tr>
+       <tr><th scope="row">Plausibile non vuol dire vero</th><td>contenuti disciplinari, fonti e date si verificano sempre</td></tr>
+       <tr><th scope="row">Il contesto orienta la risposta</th><td>specifiche con destinatari, obiettivo, esempi e vincoli</td></tr>
+       <tr><th scope="row">La finestra di contesto è limitata</th><td>si lavora per passi e si riallega la specifica in una nuova chat</td></tr>
+       <tr><th scope="row">Scrive, non esegue</th><td>registro dei test con atteso, osservato ed esito</td></tr>
+       <tr><th scope="row">Il prompt esce dalla scuola</th><td>niente dati degli studenti; account istituzionale</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <div class="actions"><a class="button" href="./concetti-llm.html#s14">Rivedi la lezione introduttiva →</a></div>
+   </div>
+   <details class="notes"><summary>Per approfondire</summary>
+    <p>È la sintesi della lezione introduttiva, riletta alla luce dei laboratori. Utile se nel gruppo ci sono corsisti che non l’avevano seguita.</p>
+   </details>
+  </section>
+
+  <!-- 11 · TRE MODALITA' -->
+  <section class="slide" id="s11" data-level="essenziale" aria-labelledby="t11">
+   <div class="slide-body">
+    <div class="kicker">Il trasferimento in classe</div>
+    <h2 id="t11">Tre modi di portare il vibe coding agli studenti</h2>
+    <div class="three-col mode-cards">
+     <div class="mc a"><span class="tag">A</span><h3>Il docente costruisce, la classe usa</h3><p>Nessun account studente: la classe usa un’app che hai già verificato. Esempio: il quiz «con un errore nascosto».</p><p class="muted">Lezioni 1-2</p></div>
+     <div class="mc b"><span class="tag">B</span><h3>La classe valuta e collauda</h3><p>Prevedi, osserva, spiega; gli studenti cercano i limiti del modello e diventano collaudatori con una checklist.</p><p class="muted">Lezioni 2, 3, 6</p></div>
+     <div class="mc c"><span class="tag">C</span><h3>Gli studenti specificano o costruiscono</h3><p>Prima la specifica come compito di scrittura; poi coppie progettista/verificatore, solo con account istituzionali autorizzati.</p><p class="muted">Lezioni 4-5</p></div>
+    </div>
+    <p>Non tutte le classi devono usare l’IA per beneficiare del metodo: <strong>specificare, prevedere e verificare</strong> sono competenze anche senza account.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Per la modalità C ricorda il vincolo della L. 132/2025: per i minori di 14 anni serve il consenso di chi esercita la responsabilità genitoriale quando un sistema di IA tratta dati personali. Chiedi ai corsisti quale modalità useranno per prima: di solito la A o la B.</p>
+   </details>
+  </section>
+
+  <!-- 12 · REGOLE -->
+  <section class="slide" id="s12" data-level="essenziale" aria-labelledby="t12">
+   <div class="slide-body">
+    <div class="kicker">Le regole che non cambiano</div>
+    <h2 id="t12">Prima di portare un’app in aula</h2>
+    <div class="rules">
+     <div class="rule"><b>Nessun dato degli studenti nel prompt</b>nemmeno le iniziali; usa contenuti dimostrativi</div>
+     <div class="rule"><b>Account istituzionale</b>l’assistente fornito dalla scuola, con le sue tutele</div>
+     <div class="rule"><b>Nessuna credenziale nel codice</b>mai una chiave API in una pagina pubblica</div>
+     <div class="rule"><b>Nessun invio nascosto</b>controlla che il codice non mandi dati altrove</div>
+     <div class="rule"><b>Accessibile davvero</b>tastiera, telefono, ingrandimento, focus visibile</div>
+     <div class="rule"><b>Pubblica solo ciò che hai collaudato</b>e dichiara i limiti noti nella scheda d’uso</div>
+    </div>
+    <div class="law">
+     <div><b>AI Act, art. 4</b>Reg. (UE) 2024/1689: alfabetizzazione in materia di IA, applicabile dal 2 febbraio 2025</div>
+     <div><b>Linee guida MIM</b>DM n. 166 del 9 agosto 2025: introduzione dell’IA nelle istituzioni scolastiche</div>
+     <div><b>Legge 132/2025, art. 4</b>consenso dei minori all’uso di sistemi di IA che trattano dati personali</div>
+    </div>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>È la «Checklist rapida prima della prova in classe» della guida al corso, ridotta all’essenziale. Ricorda di verificare le policy d’istituto prima della sperimentazione.</p>
+   </details>
+  </section>
+
+  <!-- 13 · PROGETTO FINALE -->
+  <section class="slide" id="s13" data-level="essenziale" aria-labelledby="t13">
+   <div class="slide-body">
+    <div class="kicker">Il progetto finale · oggi</div>
+    <h2 id="t13">Tre domande di validazione e una griglia</h2>
+    <div class="val-q">
+     <div><b>Funziona?</b><span>comportamenti reali, test ripetibili da un collega sulla stessa versione</span></div>
+     <div><b>È corretto?</b><span>contenuto disciplinare verificato su fonti affidabili</span></div>
+     <div><b>Fa imparare?</b><span>l’attività esercita la competenza prevista; il gradimento da solo non lo dimostra</span></div>
+    </div>
+    <figure class="slide-figure diagram-fig">
+     <svg viewBox="0 0 1000 200" role="img" aria-labelledby="d13t d13d">
+      <title id="d13t">Griglia di valutazione del project work</title>
+      <desc id="d13d">Barre orizzontali: coerenza con l’obiettivo didattico 25 per cento; funzionalità e correttezza 25 per cento; uso consapevole dell’IA 20 per cento; test e affidabilità 15 per cento; usabilità, accessibilità e privacy 15 per cento.</desc>
+      <g font-family="system-ui,sans-serif">
+       <text x="330" y="30" text-anchor="end" class="dg-t">Coerenza con l’obiettivo didattico</text><rect x="346" y="14" width="560" height="22" rx="6" fill="#176b87"/><text x="916" y="31" class="dg-t">25%</text>
+       <text x="330" y="70" text-anchor="end" class="dg-t">Funzionalità e correttezza</text><rect x="346" y="54" width="560" height="22" rx="6" fill="#176b87"/><text x="916" y="71" class="dg-t">25%</text>
+       <text x="330" y="110" text-anchor="end" class="dg-t">Uso consapevole dell’IA</text><rect x="346" y="94" width="448" height="22" rx="6" fill="#3f8ea8"/><text x="804" y="111" class="dg-t">20%</text>
+       <text x="330" y="150" text-anchor="end" class="dg-t">Test e affidabilità</text><rect x="346" y="134" width="336" height="22" rx="6" fill="#6aaec4"/><text x="692" y="151" class="dg-t">15%</text>
+       <text x="330" y="190" text-anchor="end" class="dg-t">Usabilità, accessibilità e privacy</text><rect x="346" y="174" width="336" height="22" rx="6" fill="#6aaec4"/><text x="692" y="191" class="dg-t">15%</text>
+      </g>
+     </svg>
+    </figure>
+    <p class="muted">Nel rapporto di verifica distingui prove eseguite, risultati osservati e verifiche ancora aperte: si documenta solo ciò che si è provato.</p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Collega la slide ai passi 1-4 della Lezione 6: confronto con l’obiettivo, difetti ordinati per impatto (un punteggio sbagliato blocca, un colore può aspettare), test incrociato senza guidare l’utente, scheda d’uso con apertura, azioni, riavvio, dati salvati e limiti.</p>
+   </details>
+  </section>
+
+  <!-- 14 · AUTOVALUTAZIONE -->
+  <section class="slide" id="s14" data-level="essenziale" aria-labelledby="t14">
+   <div class="slide-body">
+    <div class="kicker">Autovalutazione · nessun dato salvato</div>
+    <h2 id="t14">A che punto sei con i sette risultati attesi?</h2>
+    <ul class="selfcheck" id="selfcheck">
+     <li data-l="./index.html#come-funziona" data-n="la guida al corso e la Lezione introduttiva"><span class="sc-t">Descrivo il ciclo del vibe coding e i limiti della generazione automatica</span></li>
+     <li data-l="./lezione-2.html" data-n="la Lezione 2"><span class="sc-t">Traduco un’esigenza didattica in requisiti e prompt strutturati</span></li>
+     <li data-l="./lezione-5.html" data-n="la Lezione 5"><span class="sc-t">Guido l’IA nella realizzazione di un’applicazione web semplice</span></li>
+     <li data-l="./lezione-3.html" data-n="la Lezione 3"><span class="sc-t">Comprendo gli elementi essenziali della logica del programma generato</span></li>
+     <li data-l="./lezione-4.html" data-n="la Lezione 4"><span class="sc-t">Testo casi normali, valori limite e input non validi</span></li>
+     <li data-l="./index.html#regole" data-n="il quadro di riferimento nella guida e la Lezione 4"><span class="sc-t">Individuo rischi di inaccuratezza, privacy, accessibilità e sicurezza</span></li>
+     <li data-l="./lezione-6.html" data-n="la Lezione 6"><span class="sc-t">Preparo un prototipo e una breve scheda d’uso per gli studenti</span></li>
+    </ul>
+    <p class="sc-sum" id="scSum" role="status" aria-live="polite"></p>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>In aula fai rispondere individualmente in silenzio per due minuti, poi chiedi per alzata di mano quale risultato è stato segnato più spesso «da consolidare»: è il punto da riprendere nel tempo rimasto. Le risposte non vengono salvate né inviate.</p>
+   </details>
+  </section>
+
+  <!-- 15 · DOPO IL CORSO -->
+  <section class="slide" id="s15" data-level="essenziale" aria-labelledby="t15">
+   <div class="slide-body">
+    <div class="kicker">Dalla formazione alla tua classe</div>
+    <h2 id="t15">Il piano di sperimentazione in cinque decisioni</h2>
+    <ol class="plan">
+     <li><b>Una classe pilota</b>e un’attività breve, di una o due ore</li>
+     <li><b>Un indicatore</b>collegato all’obiettivo, non al gradimento</li>
+     <li><b>Una modalità</b>A, B o C, coerente con account e consensi</li>
+     <li><b>Un’alternativa</b>se la rete o il dispositivo non collaborano</li>
+     <li><b>Una revisione</b>con le osservazioni degli studenti collaudatori</li>
+    </ol>
+    <p class="lead">Il tuo prodotto finale non è l’app: è <strong>un’app verificata, documentata e pronta per una prova controllata</strong> in classe.</p>
+    <div class="actions"><a class="button primary" href="./lezione-6.html#in-classe">Compila la scheda di sperimentazione →</a><a class="button" href="./lezione-6.html#questionario">Questionario finale</a></div>
+   </div>
+   <details class="notes"><summary>Note per chi presenta</summary>
+    <p>Chiudi con un giro rapido: ciascun corsista dice in una frase quale classe, quale attività e quale evidenza raccoglierà. Poi si passa al test finale e al questionario anonimo della Lezione 6.</p>
+   </details>
+  </section>
+
+  <!-- 16 · FONTI -->
+  <section class="slide" id="s16" data-level="approfondimento" aria-labelledby="t16">
+   <div class="slide-body">
+    <div class="kicker">Per approfondire</div>
+    <h2 id="t16">Fonti di riferimento del percorso</h2>
+    <ol class="sources">
+     <li><a href="https://simonwillison.net/2025/Mar/19/vibe-coding/" target="_blank" rel="noopener noreferrer">S. Willison, <em>Not all AI-assisted programming is vibe coding</em> (2025)</a> — la distinzione tra vibe coding e sviluppo assistito.</li>
+     <li><a href="https://www.unesco.org/en/articles/ai-competency-framework-teachers" target="_blank" rel="noopener noreferrer">UNESCO, <em>AI competency framework for teachers</em> (2024)</a> — competenze di IA, pedagogia e responsabilità professionale.</li>
+     <li><a href="https://joint-research-centre.ec.europa.eu/digcompedu_en" target="_blank" rel="noopener noreferrer">Commissione europea, JRC, <em>DigCompEdu</em></a> — il quadro europeo delle competenze digitali dei docenti.</li>
+     <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">Regolamento (UE) 2024/1689, <em>AI Act</em></a> — art. 4, alfabetizzazione in materia di IA.</li>
+     <li><a href="https://www.mim.gov.it/web/guest/-/decreto-ministeriale-n-166-del-9-agosto-2025" target="_blank" rel="noopener noreferrer">Ministero dell’Istruzione e del Merito, DM n. 166 del 9 agosto 2025</a> — Linee guida per l’introduzione dell’IA nelle istituzioni scolastiche.</li>
+     <li><a href="https://docs.github.com/it/pages" target="_blank" rel="noopener noreferrer">Documentazione di GitHub Pages</a> — pubblicazione di siti statici.</li>
+    </ol>
+    <p class="muted">Diagrammi e testi di queste slide sono originali del corso e sintetizzano i contenuti delle sei lezioni e della guida.</p>
+    <div class="actions"><a class="button" href="./">Guida al corso</a><a class="button primary" href="./lezione-6.html">Torna alla Lezione 6 →</a></div>
+   </div>
+  </section>
+
+ </div>
+
+ <nav class="deck-nav" aria-label="Navigazione delle slide">
+  <button type="button" class="button" id="prevSlide" aria-label="Slide precedente">←<span class="nl"> Precedente</span></button>
+  <div class="deck-pos"><span id="slideCount" aria-live="polite"></span><div class="deck-dots" id="deckDots"></div></div>
+  <button type="button" class="button primary" id="nextSlide" aria-label="Slide successiva"><span class="nl">Successiva </span>→</button>
+ </nav>
+</main>
+
+<footer><div class="wrap">Vibe Coding · Lezione 6 · Il percorso in sintesi · <a href="./">Guida al corso</a> · <a href="./#percorso">Mappa delle lezioni</a><p class="license"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="license noopener noreferrer"><span class="cc-badge" aria-label="Licenza Creative Commons BY-NC-SA 4.0"><b>cc</b>BY-NC-SA 4.0</span></a><span>© 2026 <span property="cc:attributionName">Prof. Antonio Adinolfi</span> · «Vibe Coding per docenti» è distribuito con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="license noopener noreferrer">Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 Internazionale</a>. Fanno eccezione i materiali di terzi indicati come tali.</span></p></div></footer>
+<script src="./corso-slides.js?v=1"></script>
+<script src="./corso-tools.js?v=1"></script>
+<script>
+(()=>{const box=document.getElementById('selfcheck'),sum=document.getElementById('scSum');if(!box)return;
+ const L=[['2','Sicuro'],['1','Da consolidare'],['0','Non ancora']];
+ box.querySelectorAll('li').forEach(li=>{const g=document.createElement('span');g.className='sc-b';g.setAttribute('role','group');g.setAttribute('aria-label','Il tuo livello');
+  L.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=t;b.setAttribute('aria-pressed','false');g.append(b)});li.append(g)});
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li');
+  li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  let go=li.querySelector('.sc-go');if(b.dataset.v==='2'){if(go)go.remove()}else{if(!go){go=document.createElement('span');go.className='sc-go';li.append(go)}go.innerHTML='Da riprendere: <a href="'+li.dataset.l+'">'+li.dataset.n+'</a>.'}
+  const vals=[...box.querySelectorAll('button[aria-pressed="true"]')].map(x=>+x.dataset.v);
+  const n=vals.length,ok=vals.filter(v=>v===2).length;
+  sum.textContent=n<7?'Hai risposto a '+n+' su 7.':(ok===7?'Tutti e sette i risultati raggiunti: sei pronto per la sperimentazione.':ok+' su 7 raggiunti con sicurezza. Parti dai punti da riprendere segnalati sopra.')});
+})();
+</script>
+</body>
+</html>
