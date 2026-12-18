@@ -10,7 +10,7 @@
 <style>
 :root{--ink:#142d38;--muted:#536b75;--teal:#075b68;--teal2:#e7f3f3;--gold:#f4c542;--orange:#ed8733;--paper:#f1f5f4;--white:#fff;--line:#d5e0df;--green:#18734d;--red:#b4473c;--navy:#0b3442;--shadow:0 18px 42px rgba(11,52,66,.16)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(100deg,rgba(5,28,40,.97) 0%,rgba(7,65,75,.88) 58%,rgba(7,65,75,.48) 100%),url("https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg") center 42%/cover;color:white;padding:48px 20px 34px;border-bottom:7px solid var(--gold);min-height:260px;display:flex;align-items:center}
+header{background:linear-gradient(100deg,rgba(5,28,40,.97) 0%,rgba(7,65,75,.88) 58%,rgba(7,65,75,.48) 100%),url("immagini/briefing.svg") center 42%/cover;color:white;padding:48px 20px 34px;border-bottom:7px solid var(--gold);min-height:260px;display:flex;align-items:center}
 .wrap{max-width:1220px;margin:auto;padding:0 24px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:800;color:#b9e3e7}
 h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.08;margin:.45rem 0}.subtitle{max-width:720px;color:#e0f0f2;margin:0}
 nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}.tab{border:1px solid #ffffff70;background:#ffffff12;color:white;border-radius:999px;padding:12px 19px;font-weight:800;cursor:pointer;font-size:1rem;transition:transform .18s,background .18s}.tab[aria-selected=true]{background:white;color:#123b4a}
@@ -55,10 +55,10 @@ footer{color:var(--muted);font-size:.88rem;padding:10px 0 25px}.small{font-size:
   <div class="eyebrow">EDUCAZIONE CIVICA · CLASSI TERZE</div>
   <h1>Quiz di Educazione civica – Classi terze</h1>
   <p class="subtitle">Conoscere i rischi, riconoscere gli infortuni, scegliere comportamenti responsabili. La sicurezza è una responsabilità condivisa.</p>
-  <nav aria-label="Sezioni dell'attività">
-   <button class="tab" data-tab="intro" aria-selected="true">1 · Esplora</button>
-   <button class="tab" data-tab="quiz" aria-selected="false">2 · Sfida cooperativa</button>
-   <button class="tab" data-tab="finale" aria-selected="false">3 · Il mio profilo</button>
+  <nav role="tablist" aria-label="Sezioni dell'attività">
+   <button class="tab" role="tab" data-tab="intro" aria-selected="true">1 · Esplora</button>
+   <button class="tab" role="tab" data-tab="quiz" aria-selected="false">2 · Sfida cooperativa</button>
+   <button class="tab" role="tab" data-tab="finale" aria-selected="false">3 · Il mio profilo</button>
   </nav>
  </div>
 </header>
@@ -69,10 +69,10 @@ footer{color:var(--muted);font-size:.88rem;padding:10px 0 25px}.small{font-size:
   <h2>Prima di iniziare: osserva, ragiona, previeni</h2>
   <p class="intro-lead">La sicurezza si impara guardando ciò che accade, riconoscendo i segnali e scegliendo insieme come agire.</p>
   <div class="visual-strip" aria-label="Immagini di formazione e sicurezza">
-   <figure><img src="https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg" alt="Lavoratori in formazione sulla sicurezza in un'officina"><figcaption>La sicurezza si costruisce insieme</figcaption></figure>
-   <figure><img src="https://cnu.edu/_images/academics/biology/bce-lab-1920x1080.jpg" alt="Attività di laboratorio con guanti e occhiali protettivi"><figcaption>Proteggersi in laboratorio</figcaption></figure>
-   <figure><img src="https://www.3m.com.au/wps/wcm/connect/c67d338b-7f06-44b1-ab8c-6f7a70a5ec12/3m-protecta-harness-application-image.jpg?CACHEID=ROOTWORKSPACE-c67d338b-7f06-44b1-ab8c-6f7a70a5ec12-oZR0b7o&MOD=AJPERES" alt="Lavoratore con imbracatura anticaduta in cantiere"><figcaption>Prevenire le cadute</figcaption></figure>
-   <figure><img src="https://www.all-in-dienstleistungen.de/images/blog/evakuierungsuebung-betrieb-planen-durchfuehren/cover.png" alt="Esercitazione di evacuazione in un ambiente di lavoro"><figcaption>Gestire le emergenze</figcaption></figure>
+   <figure><img src="immagini/briefing.svg" alt="Lavoratori con casco durante un briefing sulla sicurezza"><figcaption>La sicurezza si costruisce insieme</figcaption></figure>
+   <figure><img src="immagini/laboratorio.svg" alt="Attività di laboratorio con guanti e occhiali protettivi"><figcaption>Proteggersi in laboratorio</figcaption></figure>
+   <figure><img src="immagini/anticaduta.svg" alt="Lavoratore con imbracatura anticaduta su una copertura con parapetto"><figcaption>Prevenire le cadute</figcaption></figure>
+   <figure><img src="immagini/evacuazione.svg" alt="Esercitazione di evacuazione verso l'uscita di emergenza"><figcaption>Gestire le emergenze</figcaption></figure>
   </div>
   <p>Un infortunio non è semplicemente un incidente qualsiasi. Nel quadro assicurativo italiano, è una lesione originata da una causa violenta in occasione di lavoro, che provoca la morte o una menomazione della capacità lavorativa.</p>
   <div class="grid">
@@ -121,7 +121,7 @@ footer{color:var(--muted);font-size:.88rem;padding:10px 0 25px}.small{font-size:
   <div class="meta"><span id="teamLabel">Squadra</span><span id="counter">Domanda 1 di 10</span></div>
   <div class="progress" role="progressbar" aria-label="Avanzamento quiz" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="bar" id="bar"></div></div>
   <span class="tag" id="category">NORMATIVA</span>
-  <img class="quiz-photo" id="quizPhoto" src="https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg" alt="Immagine tematica sulla sicurezza sul lavoro">
+  <img class="quiz-photo" id="quizPhoto" src="immagini/briefing.svg" alt="Immagine tematica sulla sicurezza sul lavoro">
   <h2 id="question">Domanda</h2>
   <p class="muted" id="scenario"></p>
   <div class="options" id="options"></div>
@@ -161,9 +161,9 @@ footer{color:var(--muted);font-size:.88rem;padding:10px 0 25px}.small{font-size:
 <footer class="wrap">
  <p class="small"><a href="../">← Scheda del project work</a> · Project work finale del corso «Vibe Coding per docenti» · prototipo didattico.</p>
  <p><b>Fonti per approfondire:</b> D.Lgs. 81/2008 (Normattiva); Ministero del Lavoro – infortunio sul lavoro; INAIL – infortuni e malattie professionali. Contenuto didattico introduttivo: non sostituisce formazione obbligatoria, procedure aziendali o consulenza specialistica.</p>
- <p>Versione didattica 1.2 · layout ottimizzato per LIM · Il quiz funziona offline; le fotografie sono caricate da siti esterni e richiedono una connessione. Nessun dato viene inviato a un server.</p>
- <p class="small">Crediti immagini: La Voce di Genova (briefing industriale); Christopher Newport University (laboratorio); 3M (protezione anticaduta); All-in Dienstleistungen (esercitazione di evacuazione); Dräger e All Trades Safety (immagini DPI); RJ Quality Consulting (laboratorio). Le immagini restano di proprietà dei rispettivi titolari.</p>
- <p class="small">© 2026 Prof. Antonio Adinolfi · Testi e codice distribuiti con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="license noopener noreferrer">Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 Internazionale</a>. Le fotografie sono escluse dalla licenza.</p>
+ <p>Versione didattica 1.3 · layout ottimizzato per LIM · Il quiz funziona interamente offline, immagini comprese. Nessun dato viene inviato a un server.</p>
+ <p class="small">Illustrazioni originali realizzate per questo progetto e distribuite con la stessa licenza del quiz.</p>
+ <p class="small">© 2026 Prof. Antonio Adinolfi · Testi e codice distribuiti con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="license noopener noreferrer">Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 Internazionale</a>.</p>
 </footer>
 <script>
 "use strict";
@@ -195,16 +195,16 @@ $("start").addEventListener("click",()=>{teamName=$("team").value.trim()||"Squad
 function renderQuestion(){
  const q=questions[idx];selected=null;answered=false;
  const safetyVisuals={
-  "CLASSIFICAZIONE":"https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg",
-  "NORMATIVA":"https://d48-a.sdn.cz/d_48/c_img_p9_A/nCTUX1iX5CFdAHCzXGAvsMb/3e61.jpeg?fl=res%2C1200%2C900%2C1",
-  "RESPONSABILITÀ":"https://www.draeger.com/Media/Content/Content/D-5025-2025.jpg",
-  "PREVENZIONE":"https://koala.sh/api/image/v2-l3qpv-in8oo.jpg?dream=&height=832&width=1216",
-  "PROTEZIONE":"https://alltradesgroup.net.au/cdn/shop/files/PPE.jpg?v=1769990344&width=800",
-  "EMERGENZA":"https://www.all-in-dienstleistungen.de/images/blog/evakuierungsuebung-betrieb-planen-durchfuehren/cover.png",
-  "EDUCAZIONE CIVICA":"https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg",
-  "SCENARIO":"https://www.3m.com.au/wps/wcm/connect/c67d338b-7f06-44b1-ab8c-6f7a70a5ec12/3m-protecta-harness-application-image.jpg?CACHEID=ROOTWORKSPACE-c67d338b-7f06-44b1-ab8c-6f7a70a5ec12-oZR0b7o&MOD=AJPERES"
+  "CLASSIFICAZIONE":"immagini/briefing.svg",
+  "NORMATIVA":"immagini/normativa.svg",
+  "RESPONSABILITÀ":"immagini/macchina.svg",
+  "PREVENZIONE":"immagini/etichetta.svg",
+  "PROTEZIONE":"immagini/dpi.svg",
+  "EMERGENZA":"immagini/evacuazione.svg",
+  "EDUCAZIONE CIVICA":"immagini/civica.svg",
+  "SCENARIO":"immagini/anticaduta.svg"
  };
- $("quizPhoto").src=safetyVisuals[q.cat]||safetyVisuals["CLASSIFICAZIONE"];
+ $("quizPhoto").src=safetyVisuals[q.cat]||safetyVisuals["CLASSIFICAZIONE"];$("quizPhoto").alt="Illustrazione: "+q.cat.toLowerCase();
  $("teamLabel").textContent=teamName;$("counter").textContent=`Domanda ${idx+1} di ${questions.length}`;$("category").textContent=q.cat;
  $("question").textContent=q.q;$("scenario").textContent=q.s;
  $("bar").style.width=`${idx/questions.length*100}%`;document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow",idx);
@@ -223,10 +223,11 @@ $("profileBtn").addEventListener("click",()=>{if(surveyAnswers.some(x=>x===null)
  if(total>=10){title="Il Guardiano della prevenzione";desc="Hai una bussola della sicurezza ben orientata: riconosci i segnali di rischio, chiedi chiarimenti e consideri anche la protezione degli altri.";strength="Sai fermarti davanti a un pericolo, dare valore alle procedure e segnalare anche i quasi-infortuni.";focus="Condividere le buone pratiche senza sostituirti ai ruoli e alle responsabilità delle figure competenti.";mission="Diventa un alleato della prevenzione: proponi al gruppo una breve osservazione dei rischi prima di iniziare un'attività.";cls="green";ring="#24845a";}
  else if(total>=6){title="Il Radar in allenamento";desc="Individui diversi rischi, ma in alcune situazioni la fretta, l'abitudine o il comportamento del gruppo possono rendere meno chiara la scelta.";strength="Hai già sviluppato attenzione e prudenza in alcune situazioni: questa è una buona base da consolidare.";focus="Trasformare la consapevolezza in azione: chiedere, segnalare e non normalizzare le scorciatoie insicure.";mission="La prossima volta che noti un rischio, prova a descriverlo in modo concreto e a indicare a chi segnalarlo.";cls="amber";ring="#d49a22";}
  else{title="Il Decisore da rallentare";desc="Le risposte suggeriscono che, in alcune circostanze, potresti dare troppo peso alla velocità, alla comodità o alla pressione del gruppo.";strength="Hai l'occasione di allenare una competenza importante: fermarti un momento prima di agire e valutare le conseguenze.";focus="Riconoscere il pericolo, chiedere istruzioni e ricordare che una scorciatoia può esporre anche altre persone.";mission="Prima di iniziare un'attività, prenditi dieci secondi: che cosa potrebbe andare storto, chi potrebbe essere coinvolto e quale procedura seguire?";cls="orange";ring="#df7834";}
- const pct=Math.round(total/12*100);const image="https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg";
- $("profileResult").classList.remove("hidden");$("profileResult").innerHTML=`<div class="profile ${cls}"><span class="tag">Il tuo profilo di sicurezza</span><div class="profile-head"><div><h3>${title}</h3><p>${desc}</p></div><div class="score-ring" style="--pct:${pct}%;--ring-color:${ring}" role="img" aria-label="Punteggio ${total} su 12"><span>${total}<small style="font-size:.75rem">/12</small></span></div></div><img class="profile-hero" src="${image}" alt="Gruppo di lavoratori che partecipa a un briefing di sicurezza"><div class="profile-grid"><div class="profile-note"><b>Il tuo punto di forza</b>${strength}</div><div class="profile-note"><b>La competenza da allenare</b>${focus}</div></div><div class="mission"><b>La tua prossima missione</b><p>${mission}</p></div><p class="small muted">Indice orientativo basato sulle sei risposte: non è una diagnosi, una valutazione della personalità o una certificazione di idoneità. Le persone possono cambiare comportamento in base al contesto e alla formazione.</p><div class="actions"><button class="secondary" type="button" onclick="window.print()">Stampa il mio profilo</button></div></div>`;$("profileResult").scrollIntoView({behavior:"smooth",block:"center"});});
-$("restart").addEventListener("click",()=>{idx=0;score=0;surveyAnswers=Array(surveyItems.length).fill(null);$("team").value="";showTab("intro");});
+ const pct=Math.round(total/12*100);const image="immagini/briefing.svg";
+ $("profileResult").classList.remove("hidden");$("profileResult").innerHTML=`<div class="profile ${cls}"><span class="tag">Il tuo profilo di sicurezza</span><div class="profile-head"><div><h3>${title}</h3><p>${desc}</p></div><div class="score-ring" style="--pct:${pct}%;--ring-color:${ring}" role="img" aria-label="Punteggio ${total} su 12"><span>${total}<small style="font-size:.75rem">/12</small></span></div></div><img class="profile-hero" src="${image}" alt="Gruppo di lavoratori con casco durante un briefing di sicurezza"><div class="profile-grid"><div class="profile-note"><b>Il tuo punto di forza</b>${strength}</div><div class="profile-note"><b>La competenza da allenare</b>${focus}</div></div><div class="mission"><b>La tua prossima missione</b><p>${mission}</p></div><p class="small muted">Indice orientativo basato sulle sei risposte: non è una diagnosi, una valutazione della personalità o una certificazione di idoneità. Le persone possono cambiare comportamento in base al contesto e alla formazione.</p><div class="actions"><button class="secondary" type="button" onclick="window.print()">Stampa il mio profilo</button></div></div>`;$("profileResult").scrollIntoView({behavior:"smooth",block:"center"});});
+$("restart").addEventListener("click",()=>{idx=0;score=0;teamName="Squadra";$("team").value="";$("quizSummary").innerHTML=`<span class="tag">RISULTATO DELLA SQUADRA</span><h2>Sfida non ancora svolta</h2><p>Completate la sfida cooperativa per vedere qui il risultato della squadra.</p>`;renderSurvey();showTab("intro");});
 $("print").addEventListener("click",()=>window.print());
+$("quizSummary").innerHTML=`<span class="tag">RISULTATO DELLA SQUADRA</span><h2>Sfida non ancora svolta</h2><p>Completate la sfida cooperativa per vedere qui il risultato della squadra.</p>`;
 renderSurvey();
 </script>
 </body>
