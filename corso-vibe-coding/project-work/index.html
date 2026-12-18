@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Project work finale del corso Vibe Coding per docenti: quiz cooperativo di Educazione civica sulla sicurezza sul lavoro per le classi terze, web-app creata da zero e pubblicata.">
+<title>Project work finale · Quiz di Educazione civica | Vibe Coding</title>
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">
+<link rel="stylesheet" href="../corso.css?v=18">
+<style>
+.pw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.pw-card{background:#fff;border:1px solid #d5dfe8;border-top:6px solid var(--mc,#2a9d8f);border-radius:14px;padding:14px 16px}
+.pw-card h3{margin:2px 0 6px;font-size:1.05rem}.pw-card .kicker{margin:0}.pw-card ul{margin:6px 0 0;padding-left:1.15em}.pw-card li{margin-bottom:4px}
+.pw-card.m1{--mc:#0f5f56}.pw-card.m2{--mc:#8a3f0f}.pw-card.m3{--mc:#14527a}.pw-card.pf{--mc:#5b2c83}
+.pw-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.pw-facts div{background:#f4f8fb;border:1px solid #d5dfe8;border-radius:12px;padding:10px 12px}
+.pw-facts b{display:block;font-size:1.25rem;color:#102a43}
+.pw-frame{width:100%;height:min(78vh,760px);border:1px solid #a9bfce;border-radius:14px;background:#fff}
+.pw-check{columns:2;column-gap:28px}.pw-check li{break-inside:avoid;margin-bottom:6px}
+@media(max-width:700px){.pw-check{columns:1}.pw-frame{height:70vh}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenuti">Vai ai contenuti</a>
+<header><div class="wrap">
+ <div class="topbar"><a href="../">← Vibe Coding · Guida al corso</a><a href="../index.html#programma">Programma del corso</a></div>
+ <div class="hero">
+  <div class="kicker">Progetto finale · Project work</div>
+  <h1>Quiz di Educazione civica sulla sicurezza sul lavoro</h1>
+  <div class="mod-chips" aria-label="Moduli del programma"><a class="mod-chip pf prev" href="../index.html#programma">Progetto finale · Web-app pubblicata</a><a class="mod-chip m1" href="../index.html#programma">Modulo 1 · Il «Vibe»</a><a class="mod-chip m2" href="../index.html#programma">Modulo 2 · Jam Session</a><a class="mod-chip m3" href="../index.html#programma">Modulo 3 · Debugging &amp; Tuning</a></div>
+  <p>Una web-app per le classi terze, creata da zero e pubblicata: la classe esplora i concetti di base, affronta in squadra dieci scenari e chiude con una scheda di autovalutazione individuale. È l’esempio di riferimento del prodotto che si consegna alla fine del corso.</p>
+  <div class="actions"><a class="button primary" href="./quiz-sicurezza-terze/" target="_blank" rel="noopener">Apri la web-app ↗</a><a class="button ghost" href="#moduli">Come leggerla nei tre moduli ↓</a><a class="button ghost" href="#prova">Provala qui ↓</a></div>
+ </div>
+</div></header>
+
+<main class="wrap" id="contenuti">
+
+<section class="section" id="in-breve">
+ <div class="kicker">Il progetto in breve</div>
+ <h2>Che cosa fa e per chi è</h2>
+ <p class="lead">Il quiz porta in Educazione civica un tema concreto: la sicurezza è un diritto, un dovere e una responsabilità condivisa, con ruoli diversi per datore di lavoro, dirigenti e lavoratori.</p>
+ <div class="pw-facts">
+  <div><b>Classi terze</b>Destinatari, lavoro in squadra alla LIM</div>
+  <div><b>3 schede</b>Esplora · Sfida cooperativa · Il mio profilo</div>
+  <div><b>10 scenari</b>Con spiegazione dopo ogni risposta</div>
+  <div><b>6 situazioni</b>Autovalutazione individuale</div>
+  <div><b>1 file HTML</b>Nessun server, nessun dato inviato</div>
+ </div>
+ <div class="pw-grid">
+  <article class="pw-card m1"><div class="kicker">Scheda 1</div><h3>Esplora</h3><p>Pericolo, rischio, prevenzione e protezione; infortunio e malattia professionale; gli articoli essenziali del D.Lgs. 81/2008 (17, 18, 20, 28, 37, 43-44).</p></article>
+  <article class="pw-card m2"><div class="kicker">Scheda 2</div><h3>Sfida cooperativa</h3><p>Dieci domande in otto categorie, dalla classificazione degli eventi all’emergenza. Prima del voto ogni componente espone una ragione; il punteggio misura le risposte del gruppo, non le persone.</p></article>
+  <article class="pw-card m3"><div class="kicker">Scheda 3</div><h3>Il mio profilo</h3><p>Sei situazioni realistiche, tre profili orientativi e una «missione» di miglioramento. Il risultato resta sul dispositivo e la condivisione è volontaria.</p></article>
+ </div>
+</section>
+
+<section class="section" id="moduli">
+ <div class="kicker">Il project work nel programma</div>
+ <h2>Come leggerlo nei tre moduli</h2>
+ <p>Ogni modulo del corso lascia tracce osservabili nel prodotto finito. Usa questa lettura come modello per presentare il tuo project work.</p>
+ <div class="pw-grid">
+  <article class="pw-card m1"><div class="kicker">Modulo 1 · Il «Vibe»</div><h3>Una specifica riconoscibile</h3><ul><li>Destinatari e contesto dichiarati: classi terze, LIM, lavoro di gruppo.</li><li>Un percorso in tre fasi, con obiettivi diversi: conoscere, decidere insieme, riflettere da soli.</li><li>Regole esplicite: nessun nome richiesto, nessun dato inviato.</li></ul></article>
+  <article class="pw-card m2"><div class="kicker">Modulo 2 · Jam Session</div><h3>Un’app che funziona davvero</h3><ul><li>Domande, risposte e spiegazioni sono dati separati dal codice: per cambiarle non serve toccare la logica.</li><li>Punteggio di squadra, barra di avanzamento e profilo calcolati nel browser.</li><li>Funziona offline; solo le fotografie richiedono la connessione.</li></ul></article>
+  <article class="pw-card m3"><div class="kicker">Modulo 3 · Debugging &amp; Tuning</div><h3>Le tracce della revisione</h3><ul><li>Spiegazioni prudenti: la qualificazione concreta «dipende dai fatti e dai requisiti».</li><li>Layout ottimizzato per la LIM, focus visibile, annunci per lettori di schermo, rispetto della riduzione del movimento.</li><li>Il nome della squadra viene ripulito prima di essere mostrato.</li></ul></article>
+  <article class="pw-card pf"><div class="kicker">Progetto finale</div><h3>Pubblicata e citabile</h3><ul><li>Un indirizzo pubblico che chiunque può aprire dal proprio dispositivo.</li><li>Fonti normative e crediti delle immagini nel piè di pagina.</li><li>Una dichiarazione esplicita: contenuto introduttivo, non sostituisce la formazione obbligatoria.</li></ul></article>
+ </div>
+</section>
+
+<section class="section" id="prova">
+ <div class="kicker">Prova la web-app</div>
+ <h2>Usala come la userebbe la classe</h2>
+ <p>Gioca la sfida dall’inizio alla fine, poi compila la scheda di autovalutazione. Per proiettarla alla LIM aprila a tutto schermo in una nuova scheda.</p>
+ <div class="actions"><a class="button primary" href="./quiz-sicurezza-terze/" target="_blank" rel="noopener">Apri a tutto schermo ↗</a></div>
+ <iframe class="pw-frame" src="./quiz-sicurezza-terze/" title="Quiz di Educazione civica sulla sicurezza sul lavoro, classi terze" loading="lazy"></iframe>
+</section>
+
+<section class="section" id="il-tuo">
+ <div class="kicker">Dal modello al tuo progetto</div>
+ <h2>Prima di consegnare il tuo project work</h2>
+ <div class="panel">
+  <ul class="pw-check">
+   <li>Destinatari, obiettivo e attività sono scritti nella pagina, non solo nel prompt.</li>
+   <li>La pagina iniziale si chiama <code>index.html</code> e i percorsi sono relativi.</li>
+   <li>L’app funziona all’indirizzo pubblico, da computer, telefono e LIM.</li>
+   <li>Nessun dato personale, nessuna password o chiave nel codice.</li>
+   <li>Nessuna funzione che simula invii o salvataggi inesistenti.</li>
+   <li>Contenuti disciplinari verificati sulle fonti, citate nella pagina.</li>
+   <li>Immagini e testi di terzi con fonte e licenza che ne consenta l’uso.</li>
+   <li>Una riga «prototipo didattico» e la licenza nel piè di pagina.</li>
+  </ul>
+  <div class="actions"><a class="button" href="../lezione-5.html#pubblica">Pubblicazione · Lezione 5 →</a><a class="button" href="../lezione-6.html">Validazione · Lezione 6 →</a></div>
+ </div>
+</section>
+
+</main>
+<footer><div class="wrap">Vibe Coding · Project work finale · <a href="../">Guida al corso</a> · <a href="../index.html#programma">Programma</a><p class="license"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="license noopener noreferrer"><span class="cc-badge" aria-label="Licenza Creative Commons BY-NC-SA 4.0"><b>cc</b>BY-NC-SA 4.0</span></a><span>© 2026 <span property="cc:attributionName">Prof. Antonio Adinolfi</span> · «Vibe Coding per docenti» è distribuito con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="license noopener noreferrer">Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 Internazionale</a>. Fanno eccezione i materiali di terzi indicati come tali, tra cui le fotografie della web-app.</span></p></div></footer>
+</body>
+</html>

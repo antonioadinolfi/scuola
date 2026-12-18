@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b4a">
+<meta name="robots" content="noindex, nofollow">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">
+<title>Quiz Educazione civica classi terze | Sicurezza sul lavoro</title>
+<style>
+:root{--ink:#142d38;--muted:#536b75;--teal:#075b68;--teal2:#e7f3f3;--gold:#f4c542;--orange:#ed8733;--paper:#f1f5f4;--white:#fff;--line:#d5e0df;--green:#18734d;--red:#b4473c;--navy:#0b3442;--shadow:0 18px 42px rgba(11,52,66,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(100deg,rgba(5,28,40,.97) 0%,rgba(7,65,75,.88) 58%,rgba(7,65,75,.48) 100%),url("https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg") center 42%/cover;color:white;padding:48px 20px 34px;border-bottom:7px solid var(--gold);min-height:260px;display:flex;align-items:center}
+.wrap{max-width:1220px;margin:auto;padding:0 24px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:800;color:#b9e3e7}
+h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.08;margin:.45rem 0}.subtitle{max-width:720px;color:#e0f0f2;margin:0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}.tab{border:1px solid #ffffff70;background:#ffffff12;color:white;border-radius:999px;padding:12px 19px;font-weight:800;cursor:pointer;font-size:1rem;transition:transform .18s,background .18s}.tab[aria-selected=true]{background:white;color:#123b4a}
+main{padding:34px 0 58px}.panel{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,42px);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}.panel h2{color:var(--navy)}
+h2{font-size:clamp(1.65rem,3vw,2.25rem);margin:0 0 12px}h3{font-size:1.08rem;margin:0 0 8px}p{margin:.5rem 0 1rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.tile{background:linear-gradient(145deg,#fbfdfd,#f0f6f5);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 16px rgba(11,52,66,.055)}.tile strong{color:var(--teal)}.tile strong{display:block;color:var(--teal);font-size:1.05rem}
+button,input{font:inherit}.primary,.secondary{border:0;border-radius:11px;padding:14px 22px;font-weight:850;cursor:pointer;font-size:1.03rem;transition:transform .18s,box-shadow .18s}.primary{background:linear-gradient(110deg,var(--teal),#147b78);color:white;box-shadow:0 5px 14px #075b6830}.secondary{background:var(--teal2);color:var(--teal);border:1px solid #c5e0e3}.primary:disabled{opacity:.45;cursor:not-allowed}.primary:hover:not(:disabled),.secondary:hover,.tab:hover{transform:translateY(-2px)}
+button:focus-visible,input:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+label{display:block;font-weight:700;margin:12px 0 6px}input[type=text]{width:100%;max-width:420px;padding:11px;border:1px solid #aebfc6;border-radius:9px}
+.progress{height:11px;background:#e2ebea;border-radius:99px;overflow:hidden;margin:12px 0 20px;border:1px solid #d5e0df}.bar{height:100%;background:linear-gradient(90deg,var(--teal),#35a18b,var(--gold));width:0;transition:width .2s}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.options{display:grid;gap:10px;margin:18px 0}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:18px;border:1.5px solid var(--line);background:white;border-radius:12px;cursor:pointer;color:var(--ink)}.option:hover{border-color:var(--teal)}.option[aria-pressed=true]{border-color:var(--teal);background:var(--teal2)}.letter{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#edf2f4;font-weight:800;color:var(--teal)}
+.feedback{border-radius:12px;padding:14px;margin:14px 0;background:#f0f7f2;border-left:4px solid var(--green)}.feedback.bad{background:#fff3f1;border-color:var(--red)}.hidden{display:none!important}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.callout{background:#fff8e9;border:1px solid #f0d99e;border-radius:12px;padding:14px}.tag{display:inline-block;background:#e5f0ef;color:#14525b;padding:5px 11px;border-radius:99px;font-size:.76rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}.scale button{padding:11px 6px;border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer}.scale button[aria-pressed=true]{background:var(--teal2);border:2px solid var(--teal);font-weight:800}
+.profile{border-radius:20px;padding:clamp(18px,4vw,28px);border:1px solid var(--line);background:linear-gradient(145deg,#fff,#f2f7f6);box-shadow:var(--shadow)}.profile h3{font-size:clamp(1.35rem,3vw,1.9rem);margin:10px 0}.score{font-size:2rem;font-weight:850;color:var(--teal)}.profile-head{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.score-ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ring-color,var(--teal)) var(--pct),#e0e9e7 0);position:relative;flex-shrink:0}.score-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:white}.score-ring span{position:relative;font-size:1.55rem;font-weight:900;color:var(--navy)}.profile-hero{width:100%;height:210px;object-fit:cover;border-radius:15px;margin:14px 0}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.profile-note{padding:15px;border-radius:14px;background:#fff;border:1px solid var(--line)}.profile-note b{display:block;color:var(--teal);margin-bottom:5px}.profile.green{border-top:7px solid #24845a}.profile.amber{border-top:7px solid #e0a52e}.profile.orange{border-top:7px solid #df7834}.profile.green .score-ring{--ring-color:#24845a}.profile.amber .score-ring{--ring-color:#d49a22}.profile.orange .score-ring{--ring-color:#df7834}.mission{background:#fff7e5;border:1px solid #f0d48b;border-radius:14px;padding:15px;margin-top:14px}.visual-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.visual-strip figure{margin:0;position:relative;overflow:hidden;border-radius:18px;min-height:190px;background:#dce7e5}.visual-strip img{width:100%;height:100%;min-height:190px;object-fit:cover;display:block}.visual-strip figcaption{position:absolute;bottom:0;left:0;right:0;padding:24px 12px 10px;color:white;font-weight:800;background:linear-gradient(transparent,rgba(6,35,45,.85))}.quiz-photo{width:100%;height:clamp(190px,27vw,300px);object-fit:cover;border-radius:14px;margin:0 0 16px}.intro-lead{font-size:clamp(1.15rem,2vw,1.35rem);max-width:900px}.option:disabled{cursor:default;opacity:.9}
+footer{color:var(--muted);font-size:.88rem;padding:10px 0 25px}.small{font-size:.88rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.visual-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){header{min-height:0;padding:28px 12px}.wrap{padding-left:16px;padding-right:16px}.visual-strip{grid-template-columns:1fr 1fr}.visual-strip figure:first-child{grid-column:1/-1}.profile-head{grid-template-columns:1fr auto}.score-ring{width:88px;height:88px}.profile-grid{grid-template-columns:1fr}}
+@media(max-width:540px){header{padding-top:22px}.tab{flex:1}.scale{grid-template-columns:1fr}.panel{border-radius:14px}.visual-strip{grid-template-columns:1fr}.visual-strip figure:first-child{grid-column:auto}.visual-strip figure,.visual-strip img{min-height:135px}.profile-head{grid-template-columns:1fr}.score-ring{width:92px;height:92px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* LIM: gerarchia visiva netta, testi leggibili a distanza e contrasto elevato */
+.eyebrow{font-size:.84rem;color:#d4f1ef}
+.tag{background:#e8f2f1;color:#07515c;border:1px solid #c9dfdd;padding:7px 13px}
+.panel h2{letter-spacing:-.025em}
+.view .panel{position:relative}
+.view .panel h2:after{content:"";display:block;width:74px;height:5px;border-radius:8px;background:var(--gold);margin-top:12px}
+.visual-strip figure:after{content:"";position:absolute;inset:0;border:1px solid #ffffff30;border-radius:inherit;pointer-events:none}
+.visual-strip figure{box-shadow:0 10px 24px #092f3c24}
+.options{gap:13px}.option{font-size:1.08rem;line-height:1.45;border-radius:16px;min-height:64px;align-items:center}
+.option[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--teal)}
+.progress{height:14px}
+.callout{font-size:1.04rem;border-left:6px solid var(--gold)}
+.profile{padding:clamp(22px,4vw,38px)}
+@media(min-width:900px){.view#intro .panel{padding:38px 44px}.view#quiz .panel{padding:36px 46px}.view#finale .panel{padding:34px 42px}}
+@media print{header{background:#123b4a!important;print-color-adjust:exact}.view.hidden{display:none!important}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="eyebrow">EDUCAZIONE CIVICA · CLASSI TERZE</div>
+  <h1>Quiz di Educazione civica – Classi terze</h1>
+  <p class="subtitle">Conoscere i rischi, riconoscere gli infortuni, scegliere comportamenti responsabili. La sicurezza è una responsabilità condivisa.</p>
+  <nav aria-label="Sezioni dell'attività">
+   <button class="tab" data-tab="intro" aria-selected="true">1 · Esplora</button>
+   <button class="tab" data-tab="quiz" aria-selected="false">2 · Sfida cooperativa</button>
+   <button class="tab" data-tab="finale" aria-selected="false">3 · Il mio profilo</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+<section id="intro" class="view">
+ <div class="panel">
+  <span class="tag">PRESENTAZIONE</span>
+  <h2>Prima di iniziare: osserva, ragiona, previeni</h2>
+  <p class="intro-lead">La sicurezza si impara guardando ciò che accade, riconoscendo i segnali e scegliendo insieme come agire.</p>
+  <div class="visual-strip" aria-label="Immagini di formazione e sicurezza">
+   <figure><img src="https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg" alt="Lavoratori in formazione sulla sicurezza in un'officina"><figcaption>La sicurezza si costruisce insieme</figcaption></figure>
+   <figure><img src="https://cnu.edu/_images/academics/biology/bce-lab-1920x1080.jpg" alt="Attività di laboratorio con guanti e occhiali protettivi"><figcaption>Proteggersi in laboratorio</figcaption></figure>
+   <figure><img src="https://www.3m.com.au/wps/wcm/connect/c67d338b-7f06-44b1-ab8c-6f7a70a5ec12/3m-protecta-harness-application-image.jpg?CACHEID=ROOTWORKSPACE-c67d338b-7f06-44b1-ab8c-6f7a70a5ec12-oZR0b7o&MOD=AJPERES" alt="Lavoratore con imbracatura anticaduta in cantiere"><figcaption>Prevenire le cadute</figcaption></figure>
+   <figure><img src="https://www.all-in-dienstleistungen.de/images/blog/evakuierungsuebung-betrieb-planen-durchfuehren/cover.png" alt="Esercitazione di evacuazione in un ambiente di lavoro"><figcaption>Gestire le emergenze</figcaption></figure>
+  </div>
+  <p>Un infortunio non è semplicemente un incidente qualsiasi. Nel quadro assicurativo italiano, è una lesione originata da una causa violenta in occasione di lavoro, che provoca la morte o una menomazione della capacità lavorativa.</p>
+  <div class="grid">
+   <div class="tile"><strong>Pericolo</strong>Una fonte o situazione che può causare un danno: per esempio una parte di macchina non protetta.</div>
+   <div class="tile"><strong>Rischio</strong>La probabilità che il pericolo produca un danno e la gravità delle sue conseguenze.</div>
+   <div class="tile"><strong>Prevenzione</strong>Misure che riducono la probabilità che accada un evento dannoso.</div>
+   <div class="tile"><strong>Protezione</strong>Misure che limitano le conseguenze se il rischio si manifesta.</div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Infortunio o malattia professionale?</h2>
+  <div class="grid">
+   <div class="tile"><strong>Infortunio</strong>È legato a una causa lesiva concentrata nel tempo, in occasione di lavoro: ad esempio una caduta o un taglio durante un'attività lavorativa.</div>
+   <div class="tile"><strong>Malattia professionale</strong>È causata o concausata dall'esposizione a fattori nocivi legati al lavoro, spesso con sviluppo graduale nel tempo.</div>
+  </div>
+  <p class="muted small">La valutazione concreta dei casi dipende dalle circostanze e dalle regole assicurative applicabili.</p>
+ </div>
+ <div class="panel">
+  <h2>La cornice normativa essenziale</h2>
+  <ul>
+   <li><b>D.Lgs. 81/2008</b>: principale riferimento per la tutela della salute e sicurezza nei luoghi di lavoro.</li>
+   <li><b>Art. 17 e 28</b>: valutazione dei rischi e documento di valutazione dei rischi (DVR).</li>
+   <li><b>Art. 18</b>: obblighi del datore di lavoro e del dirigente.</li>
+   <li><b>Art. 20</b>: ogni lavoratore deve prendersi cura della propria sicurezza e di quella altrui, secondo formazione, istruzioni e mezzi ricevuti.</li>
+   <li><b>Art. 37</b>: formazione dei lavoratori.</li>
+   <li><b>Artt. 43–44</b>: gestione delle emergenze e tutela in caso di pericolo grave e immediato.</li>
+  </ul>
+  <div class="callout"><b>Idea chiave di educazione civica:</b> la sicurezza non è un favore né un ostacolo alla produttività. È un diritto, un dovere e una responsabilità collettiva. Le responsabilità dei diversi soggetti non sono però identiche né intercambiabili.</div>
+ </div>
+ <div class="panel">
+  <h2>Come si gioca</h2>
+  <ol>
+   <li>Formate una squadra e scegliete un nome.</li>
+   <li>Leggete ogni scenario e discutete prima di votare.</li>
+   <li>Selezionate una risposta condivisa: il sistema mostra spiegazione e punteggio.</li>
+   <li>Alla fine, ciascuno compila la scheda individuale di autovalutazione.</li>
+  </ol>
+  <label for="team">Nome della squadra (facoltativo)</label>
+  <input id="team" type="text" maxlength="30" placeholder="Es. I PrevenTivi" autocomplete="off">
+  <div class="actions"><button class="primary" id="start">Inizia la sfida</button></div>
+ </div>
+</section>
+
+<section id="quiz" class="view hidden">
+ <div class="panel">
+  <div class="meta"><span id="teamLabel">Squadra</span><span id="counter">Domanda 1 di 10</span></div>
+  <div class="progress" role="progressbar" aria-label="Avanzamento quiz" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="bar" id="bar"></div></div>
+  <span class="tag" id="category">NORMATIVA</span>
+  <img class="quiz-photo" id="quizPhoto" src="https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg" alt="Immagine tematica sulla sicurezza sul lavoro">
+  <h2 id="question">Domanda</h2>
+  <p class="muted" id="scenario"></p>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+  <div class="actions">
+   <button class="primary" id="confirm" disabled>Conferma risposta</button>
+   <button class="secondary hidden" id="next">Prossima domanda</button>
+  </div>
+ </div>
+ <p class="muted small">Modalità cooperativa: prima del voto, ogni componente espone una ragione a sostegno della scelta. Il punteggio misura le risposte del gruppo, non il valore delle persone.</p>
+</section>
+
+<section id="finale" class="view hidden">
+ <div class="panel" id="quizSummary" aria-live="polite"></div>
+ <div class="panel">
+  <span class="tag">AUTOVALUTAZIONE INDIVIDUALE</span>
+  <h2>La tua bussola della sicurezza</h2>
+  <p>Sei situazioni concrete per riflettere sulle tue scelte: non cercare la risposta che fa bella figura, ma quella che descrive davvero come reagiresti.</p>
+  <p>Leggi le situazioni e scegli l'opzione che descrive più realisticamente ciò che faresti. Non ci sono nomi da inserire: il risultato resta su questo dispositivo.</p>
+  <div class="callout"><b>Un momento personale, non un'etichetta.</b> Compila la scheda individualmente. Il profilo serve a riflettere, non a classificare te o i compagni: se vorrai, potrai condividere con la classe soltanto la tua missione di miglioramento.</div>
+  <div id="survey"></div>
+  <div class="actions"><button class="primary" id="profileBtn" disabled>Mostra il mio profilo</button></div>
+  <div id="profileResult" class="hidden" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <h2>Discussione conclusiva</h2>
+  <ol>
+   <li>Quale rischio viene più facilmente sottovalutato quando si ha fretta?</li>
+   <li>Che cosa dovrebbe fare un lavoratore se nota un dispositivo di sicurezza manomesso?</li>
+   <li>Perché la prevenzione tutela anche colleghi, clienti e comunità?</li>
+  </ol>
+  <p class="muted small">Il profilo è uno spunto didattico, non uno strumento psicologico o una valutazione clinica. La condivisione è volontaria: non si confrontano né si rendono pubblici i profili individuali.</p>
+  <div class="actions"><button class="secondary" id="restart">Ricomincia l'attività</button><button class="secondary" id="print">Stampa / salva in PDF</button></div>
+ </div>
+</section>
+</main>
+<footer class="wrap">
+ <p class="small"><a href="../">← Scheda del project work</a> · Project work finale del corso «Vibe Coding per docenti» · prototipo didattico.</p>
+ <p><b>Fonti per approfondire:</b> D.Lgs. 81/2008 (Normattiva); Ministero del Lavoro – infortunio sul lavoro; INAIL – infortuni e malattie professionali. Contenuto didattico introduttivo: non sostituisce formazione obbligatoria, procedure aziendali o consulenza specialistica.</p>
+ <p>Versione didattica 1.2 · layout ottimizzato per LIM · Il quiz funziona offline; le fotografie sono caricate da siti esterni e richiedono una connessione. Nessun dato viene inviato a un server.</p>
+ <p class="small">Crediti immagini: La Voce di Genova (briefing industriale); Christopher Newport University (laboratorio); 3M (protezione anticaduta); All-in Dienstleistungen (esercitazione di evacuazione); Dräger e All Trades Safety (immagini DPI); RJ Quality Consulting (laboratorio). Le immagini restano di proprietà dei rispettivi titolari.</p>
+ <p class="small">© 2026 Prof. Antonio Adinolfi · Testi e codice distribuiti con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="license noopener noreferrer">Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 Internazionale</a>. Le fotografie sono escluse dalla licenza.</p>
+</footer>
+<script>
+"use strict";
+const questions = [
+ {cat:"CLASSIFICAZIONE",q:"Un magazziniere scivola su un pavimento bagnato mentre svolge il proprio turno e si frattura un polso. Qual è la classificazione più appropriata?",s:"Considera il legame con il lavoro e la natura dell'evento.",a:["Infortunio sul lavoro, se ricorrono i requisiti assicurativi","Malattia professionale, perché ogni danno sul lavoro è una malattia","Evento privato, perché una caduta non può essere lavorativa"],c:0,e:"La caduta è un evento lesivo riconducibile a una causa concentrata nel tempo e avvenuto in occasione di lavoro. La qualificazione assicurativa concreta dipende dai fatti e dai requisiti previsti."},
+ {cat:"CLASSIFICAZIONE",q:"Una lavoratrice sviluppa, dopo anni di esposizione professionale a un agente nocivo, una patologia riconosciuta come correlata al lavoro. Di che cosa si tratta?",s:"Confronta l'andamento tipico dei due fenomeni.",a:["Sempre di infortunio","Di malattia professionale","Di un semplice rischio, non di un danno"],c:1,e:"La malattia professionale è collegata a fattori nocivi dell'attività lavorativa e può manifestarsi gradualmente. Non va confusa con l'infortunio, normalmente legato a una causa lesiva concentrata nel tempo."},
+ {cat:"NORMATIVA",q:"Qual è il principale testo normativo italiano di riferimento per salute e sicurezza nei luoghi di lavoro?",s:"Individua la norma quadro.",a:["Codice della strada","D.Lgs. 81/2008","Codice del consumo"],c:1,e:"Il D.Lgs. 81/2008 è il Testo unico in materia di tutela della salute e della sicurezza nei luoghi di lavoro, con successive modifiche e integrazioni."},
+ {cat:"NORMATIVA",q:"Chi deve valutare tutti i rischi ed elaborare il relativo documento, secondo il quadro generale del D.Lgs. 81/2008?",s:"Attenzione: alcuni obblighi fondamentali non sono delegabili.",a:["Il datore di lavoro","Ogni lavoratore da solo","Il cliente dell'azienda"],c:0,e:"La valutazione di tutti i rischi e l'elaborazione del DVR rientrano tra gli obblighi non delegabili del datore di lavoro (art. 17), secondo le condizioni previste dalla legge."},
+ {cat:"RESPONSABILITÀ",q:"Un lavoratore nota che una protezione di una macchina è stata rimossa. Qual è il comportamento corretto?",s:"Scenario realistico: la produzione è in ritardo e un collega dice di continuare.",a:["Continuare, facendo più attenzione","Segnalare subito la situazione e attenersi alle procedure, evitando l'uso insicuro","Chiedere a un collega di sorvegliare la macchina mentre si lavora"],c:1,e:"Non si deve utilizzare in modo insicuro una macchina con protezioni rimosse. Occorre segnalare la condizione e seguire le procedure e le istruzioni ricevute. L'art. 20 richiede collaborazione e uso corretto delle attrezzature."},
+ {cat:"PREVENZIONE",q:"In laboratorio, un contenitore è privo di etichetta e non si conosce il contenuto. Che cosa fai?",s:"La curiosità non sostituisce l'identificazione della sostanza.",a:["Lo apro per riconoscerne l'odore","Lo travaso in un contenitore qualsiasi","Non lo manipolo e avviso il docente o il responsabile"],c:2,e:"Una sostanza non identificata può comportare rischi chimici. Non manipolarla: avvisa il responsabile e segui le procedure previste."},
+ {cat:"PROTEZIONE",q:"Un dispositivo di protezione individuale (DPI) è:",s:"Pensa alla funzione concreta del dispositivo.",a:["Un'attrezzatura destinata a essere indossata o tenuta dal lavoratore per proteggerlo da uno o più rischi","Un sostituto universale della prevenzione alla fonte","Un accessorio facoltativo scelto solo per comodità"],c:0,e:"Il DPI protegge la persona da rischi specifici. Non sostituisce la valutazione dei rischi né le misure di prevenzione e protezione collettiva che devono essere adottate secondo la normativa."},
+ {cat:"EMERGENZA",q:"Durante un'attività si sviluppa fumo in un locale. Qual è la scelta più responsabile?",s:"Non improvvisare interventi per i quali non si è formati.",a:["Nascondere l'accaduto per evitare interruzioni","Dare l'allarme e seguire il piano di emergenza e le indicazioni degli addetti","Tornare a recuperare gli oggetti personali"],c:1,e:"In emergenza occorre dare l'allarme e seguire il piano e le indicazioni degli addetti. Non si deve ritardare l'evacuazione per recuperare oggetti né improvvisare interventi non sicuri."},
+ {cat:"EDUCAZIONE CIVICA",q:"Un collega inesperto viene invitato a usare un'attrezzatura senza aver ricevuto istruzioni adeguate. Come dovrebbe reagire il gruppo?",s:"La sicurezza riguarda anche le persone esposte alle conseguenze delle nostre azioni.",a:["Lasciarlo provare: imparerà facendo","Fermare l'attività non sicura e rivolgersi al responsabile per istruzioni e formazione adeguate","Registrare un video per scherzo"],c:1,e:"L'attività deve essere svolta con formazione, informazione e istruzioni adeguate. L'art. 37 disciplina la formazione; l'art. 20 richiama il rispetto delle istruzioni e la cura della sicurezza propria e altrui."},
+ {cat:"SCENARIO",q:"In un cantiere simulato, una scorciatoia permette di risparmiare tempo ma comporta lavorare vicino a un bordo non protetto. Che cosa prevale?",s:"Discutete: la pressione sui tempi può giustificare l'esposizione a un rischio?",a:["La velocità, se tutti lo fanno","La scelta sicura: fermarsi, segnalare e adottare le misure previste prima di procedere","La responsabilità del solo lavoratore più giovane"],c:1,e:"La pressione produttiva o il comportamento del gruppo non rendono accettabile un'esposizione evitabile. Occorre seguire le procedure e le misure predisposte. La responsabilità va valutata in base ai ruoli e alle circostanze, non attribuita automaticamente a una sola persona."}
+];
+const surveyItems=[
+ {q:"Se noto un cavo elettrico danneggiato in un ambiente di lavoro…",o:["Lo segnalo e non lo uso finché la situazione non è gestita","Lo evito, ma non dico nulla","Lo uso con attenzione se ho fretta"],v:[2,1,0]},
+ {q:"Se un collega mi propone di disattivare una protezione per fare prima…",o:["Mi oppongo e segnalo il rischio secondo le procedure","Esito, ma potrei accettare se gli altri sono d'accordo","Accetto se sembra una cosa veloce"],v:[2,1,0]},
+ {q:"Se non ho capito un'istruzione di sicurezza…",o:["Chiedo chiarimenti prima di iniziare","Provo a intuire come fare","Imito gli altri senza chiedere"],v:[2,1,0]},
+ {q:"Se assisto a un quasi-incidente senza feriti…",o:["Lo comunico: può aiutare a prevenire un danno futuro","Ne parlo solo con i compagni","Lo considero irrilevante perché nessuno si è fatto male"],v:[2,1,0]},
+ {q:"Quando indosso un DPI…",o:["Verifico che sia quello adatto e lo uso correttamente","Lo indosso soprattutto se qualcuno controlla","A volte lo tolgo se rallenta il lavoro"],v:[2,1,0]},
+ {q:"Se il gruppo minimizza un pericolo che ho notato…",o:["Spiego il rischio e cerco supporto per gestirlo","Resto in silenzio, ma cerco di stare attento","Mi adeguo al gruppo"],v:[2,1,0]}
+];
+let idx=0,score=0,selected=null,answered=false,teamName="Squadra";
+const $=id=>document.getElementById(id);
+function showTab(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==name));document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+$("start").addEventListener("click",()=>{teamName=$("team").value.trim()||"Squadra";idx=0;score=0;renderQuestion();showTab("quiz");});
+function renderQuestion(){
+ const q=questions[idx];selected=null;answered=false;
+ const safetyVisuals={
+  "CLASSIFICAZIONE":"https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg",
+  "NORMATIVA":"https://d48-a.sdn.cz/d_48/c_img_p9_A/nCTUX1iX5CFdAHCzXGAvsMb/3e61.jpeg?fl=res%2C1200%2C900%2C1",
+  "RESPONSABILITÀ":"https://www.draeger.com/Media/Content/Content/D-5025-2025.jpg",
+  "PREVENZIONE":"https://koala.sh/api/image/v2-l3qpv-in8oo.jpg?dream=&height=832&width=1216",
+  "PROTEZIONE":"https://alltradesgroup.net.au/cdn/shop/files/PPE.jpg?v=1769990344&width=800",
+  "EMERGENZA":"https://www.all-in-dienstleistungen.de/images/blog/evakuierungsuebung-betrieb-planen-durchfuehren/cover.png",
+  "EDUCAZIONE CIVICA":"https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg",
+  "SCENARIO":"https://www.3m.com.au/wps/wcm/connect/c67d338b-7f06-44b1-ab8c-6f7a70a5ec12/3m-protecta-harness-application-image.jpg?CACHEID=ROOTWORKSPACE-c67d338b-7f06-44b1-ab8c-6f7a70a5ec12-oZR0b7o&MOD=AJPERES"
+ };
+ $("quizPhoto").src=safetyVisuals[q.cat]||safetyVisuals["CLASSIFICAZIONE"];
+ $("teamLabel").textContent=teamName;$("counter").textContent=`Domanda ${idx+1} di ${questions.length}`;$("category").textContent=q.cat;
+ $("question").textContent=q.q;$("scenario").textContent=q.s;
+ $("bar").style.width=`${idx/questions.length*100}%`;document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow",idx);
+ $("options").innerHTML="";$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("confirm").classList.remove("hidden");$("confirm").disabled=true;$("confirm").textContent="Conferma risposta";
+ q.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="option";b.setAttribute("aria-pressed","false");const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);const text=document.createElement("span");text.textContent=answer;b.append(letter,text);b.addEventListener("click",()=>{if(answered)return;selected=i;document.querySelectorAll(".option").forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));$("confirm").disabled=false;});$("options").append(b);});
+ $("confirm").focus();
+}
+$("confirm").addEventListener("click",()=>{if(selected===null||answered)return;answered=true;const q=questions[idx],ok=selected===q.c;if(ok)score++;$("feedback").classList.remove("hidden");$("feedback").classList.toggle("bad",!ok);$("feedback").innerHTML=`<b>${ok?"Risposta corretta.":"Non è la risposta più adeguata."}</b> ${q.e}<br><span class="small">Risposta corretta: ${String.fromCharCode(65+q.c)}.</span>`;document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;if(j===q.c)b.style.borderColor="var(--green)";});$("confirm").classList.add("hidden");$("next").classList.remove("hidden");$("next").textContent=idx===questions.length-1?"Vai alla scheda finale":"Prossima domanda";$("bar").style.width=`${(idx+1)/questions.length*100}%`;document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow",idx+1);});
+$("next").addEventListener("click",()=>{if(idx<questions.length-1){idx++;renderQuestion();}else{showTab("finale");$("quizSummary").innerHTML=`<span class="tag">RISULTATO DELLA SQUADRA</span><h2>${teamName.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}</h2><p class="score">${score}/${questions.length}</p><p>Risposte corrette: ${score} su ${questions.length}. Usate gli errori come punto di partenza per il confronto: quale rischio era stato sottovalutato?</p>`;renderSurvey();}});
+let surveyAnswers=Array(surveyItems.length).fill(null);
+function renderSurvey(){surveyAnswers=Array(surveyItems.length).fill(null);$("survey").innerHTML="";$("profileResult").classList.add("hidden");$("profileBtn").disabled=true;
+ surveyItems.forEach((item,i)=>{const box=document.createElement("div");box.className="tile";const h=document.createElement("h3");h.textContent=`${i+1}. ${item.q}`;box.append(h);const choices=document.createElement("div");choices.className="scale";
+ item.o.forEach((opt,j)=>{const b=document.createElement("button");b.type="button";b.textContent=opt;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{surveyAnswers[i]=j;choices.querySelectorAll("button").forEach((x,k)=>x.setAttribute("aria-pressed",String(j===k)));$("profileBtn").disabled=surveyAnswers.some(x=>x===null);});choices.append(b);});box.append(choices);$("survey").append(box);});
+}
+$("profileBtn").addEventListener("click",()=>{if(surveyAnswers.some(x=>x===null))return;let total=0;surveyAnswers.forEach((a,i)=>total+=surveyItems[i].v[a]);let title,desc,strength,focus,mission,cls,ring;
+ if(total>=10){title="Il Guardiano della prevenzione";desc="Hai una bussola della sicurezza ben orientata: riconosci i segnali di rischio, chiedi chiarimenti e consideri anche la protezione degli altri.";strength="Sai fermarti davanti a un pericolo, dare valore alle procedure e segnalare anche i quasi-infortuni.";focus="Condividere le buone pratiche senza sostituirti ai ruoli e alle responsabilità delle figure competenti.";mission="Diventa un alleato della prevenzione: proponi al gruppo una breve osservazione dei rischi prima di iniziare un'attività.";cls="green";ring="#24845a";}
+ else if(total>=6){title="Il Radar in allenamento";desc="Individui diversi rischi, ma in alcune situazioni la fretta, l'abitudine o il comportamento del gruppo possono rendere meno chiara la scelta.";strength="Hai già sviluppato attenzione e prudenza in alcune situazioni: questa è una buona base da consolidare.";focus="Trasformare la consapevolezza in azione: chiedere, segnalare e non normalizzare le scorciatoie insicure.";mission="La prossima volta che noti un rischio, prova a descriverlo in modo concreto e a indicare a chi segnalarlo.";cls="amber";ring="#d49a22";}
+ else{title="Il Decisore da rallentare";desc="Le risposte suggeriscono che, in alcune circostanze, potresti dare troppo peso alla velocità, alla comodità o alla pressione del gruppo.";strength="Hai l'occasione di allenare una competenza importante: fermarti un momento prima di agire e valutare le conseguenze.";focus="Riconoscere il pericolo, chiedere istruzioni e ricordare che una scorciatoia può esporre anche altre persone.";mission="Prima di iniziare un'attività, prenditi dieci secondi: che cosa potrebbe andare storto, chi potrebbe essere coinvolto e quale procedura seguire?";cls="orange";ring="#df7834";}
+ const pct=Math.round(total/12*100);const image="https://www.lavocedigenova.it/typo3temp/pics/s_9f1155a6df.jpg";
+ $("profileResult").classList.remove("hidden");$("profileResult").innerHTML=`<div class="profile ${cls}"><span class="tag">Il tuo profilo di sicurezza</span><div class="profile-head"><div><h3>${title}</h3><p>${desc}</p></div><div class="score-ring" style="--pct:${pct}%;--ring-color:${ring}" role="img" aria-label="Punteggio ${total} su 12"><span>${total}<small style="font-size:.75rem">/12</small></span></div></div><img class="profile-hero" src="${image}" alt="Gruppo di lavoratori che partecipa a un briefing di sicurezza"><div class="profile-grid"><div class="profile-note"><b>Il tuo punto di forza</b>${strength}</div><div class="profile-note"><b>La competenza da allenare</b>${focus}</div></div><div class="mission"><b>La tua prossima missione</b><p>${mission}</p></div><p class="small muted">Indice orientativo basato sulle sei risposte: non è una diagnosi, una valutazione della personalità o una certificazione di idoneità. Le persone possono cambiare comportamento in base al contesto e alla formazione.</p><div class="actions"><button class="secondary" type="button" onclick="window.print()">Stampa il mio profilo</button></div></div>`;$("profileResult").scrollIntoView({behavior:"smooth",block:"center"});});
+$("restart").addEventListener("click",()=>{idx=0;score=0;surveyAnswers=Array(surveyItems.length).fill(null);$("team").value="";showTab("intro");});
+$("print").addEventListener("click",()=>window.print());
+renderSurvey();
+</script>
+</body>
+</html>
