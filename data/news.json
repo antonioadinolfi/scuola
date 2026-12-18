@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T04:40:31+00:00",
+  "updatedAt": "2026-12-18T12:15:49+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -46,6 +46,18 @@
       "source": "Liceo Cortese",
       "items": [
         {
+          "title": "Fragili e potenti: l’adolescenza tra identità, scuola e digitale. Incontro con l’autore Giovanni Di Cicco",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/18/fragili-e-potenti-ladolescenza-tra-identita-scuola-e-digitale-incontro-con-lautore-giovanni-di-cicco/",
+          "pubDate": "Fri, 18 Dec 2026 11:31:41 +0000",
+          "description": "Un dialogo aperto sulla crescita, le sfide del digitale e il ruolo di scuola e famiglia nella costruzione dell&#8217;identità giovanile. L&#8217;iniziativa, pro…"
+        },
+        {
+          "title": "Ci casco o scelgo? Pressioni, desideri e comportamenti a rischio",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/18/ci-casco-o-scelgo-pressioni-desideri-e-comportamenti-a-rischio/",
+          "pubDate": "Fri, 18 Dec 2026 11:00:59 +0000",
+          "description": "Il 14 e il 16 Dicembre 2026 si sono svolte, presso l’aula magna del Liceo Scientifico ”N. Cortese” di Maddaloni, due giornate dedicate all’informazione, alla ri…"
+        },
+        {
           "title": "RobiCor con la 1Bcr",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/17/robicor-con-la-1bcr/",
           "pubDate": "Thu, 17 Dec 2026 19:29:35 +0000",
@@ -68,18 +80,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/15/dal-banco-alla-piazza-i-nostri-volontari-in-campo-oggi-per-telethon/",
           "pubDate": "Tue, 15 Dec 2026 18:33:54 +0000",
           "description": "Non ci sono banchi, campanelle o aule a fare da cornice, ma l&#8217;entusiasmo è lo stesso di sempre, se non ancora più grande. La mattina di domenica 13 dicemb…"
-        },
-        {
-          "title": "Orientamento e futuro: i ragazzi del Liceo “Nino Cortese” incontrano ISE Accademia",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/15/orientamento-e-futuro-i-ragazzi-del-liceo-nino-cortese-incontrano-ise-accademia/",
-          "pubDate": "Tue, 15 Dec 2026 18:23:03 +0000",
-          "description": "Una mattinata dedicata al dialogo tra scuola, formazione specialistica e territorio ha visto protagonisti gli studenti del Liceo Scientifico &#8220;Nino Cortese…"
-        },
-        {
-          "title": "Sabato 19 dicembre si aprono le porte del Cortese",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/14/sabato-19-dicembre-si-aprono-le-porte-del-cortese/",
-          "pubDate": "Mon, 14 Dec 2026 18:46:14 +0000",
-          "description": "Vuoi scoprire da vicino il Liceo Scientifico &#8220;Nino Cortese&#8221;? Ti aspettiamo sabato 19 dicembre dalle 10:00 alle 12:00 per trascorrere una Giornata al…"
         }
       ]
     },
@@ -87,46 +87,58 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Docente fuma cannabis con studente in gita a Vienna: confermato il licenziamento. Il Tribunale: “La vigilanza non si spegne fuori da scuola",
-          "link": "https://www.orizzontescuola.it/docente-fuma-cannabis-con-studente-in-gita-a-vienna-confermato-il-licenziamento-il-tribunale-la-vigilanza-non-si-spegne-fuori-da-scuola/",
-          "pubDate": "Thu, 17 Dec 2026 19:01:37 +0000",
-          "description": "La sezione lavoro del Tribunale di Milano ha confermato il licenziamento di un insegnante di sostegno sorpreso a consumare cannabis con uno studente durante una…"
+          "title": "“Bocciatura legittima con 4 in italiano, greco, latino e scienze”, il TAR dice no al ricorso della famiglia: “Lo scrutinio si basa sulle insufficienze e non sulle carenze del PDP”",
+          "link": "https://www.orizzontescuola.it/bocciatura-legittima-con-4-in-italiano-greco-latino-e-scienze-il-tar-dice-no-al-ricorso-della-famiglia-lo-scrutinio-si-basa-sulle-insufficienze-e-non-sulle-carenze-del-pdp/",
+          "pubDate": "Fri, 18 Dec 2026 11:37:23 +0000",
+          "description": "Il Tribunale amministrativo regionale della Lombardia, sezione staccata di Brescia (Sezione Seconda), ha respinto il ricorso presentato dai genitori di una stud…"
         },
         {
-          "title": "Recite natalizie a scuola, i docenti possono rifiutarsi di partecipare fuori orario? Quando devono essere retribuite, 40+40 ore, giorno libero e festivi. I chiarimenti dell’avvocato",
-          "link": "https://www.orizzontescuola.it/recite-natalizie-a-scuola-i-docenti-possono-rifiutarsi-di-partecipare-fuori-orario-quando-devono-essere-retribuite-4040-ore-giorno-libero-e-festivi-i-chiarimenti-dellavvocato/",
-          "pubDate": "Thu, 17 Dec 2026 18:58:27 +0000",
-          "description": "A chiarirlo è stato l'avvocato Alessandro De Martino durante una puntata di Diritto in cattedra , la rubrica di Orizzonte Scuola dedicata ai diritti, ai doveri…"
+          "title": "Anno 1, n. 45 Mondo ATA – Graduatorie di terza fascia ATA: aggiornamento tra qualche mese. La checklist per prepararsi. Iscriviti gratuitamente",
+          "link": "https://www.orizzontescuola.it/anno-1-n-45-mondo-ata-graduatorie-di-terza-fascia-aggiornamento-tra-qualche-mese-come-prepararsi-iscriviti-gratuitamente/",
+          "pubDate": "Fri, 18 Dec 2026 11:25:31 +0000",
+          "description": "Mondo ATA è la newsletter pensata per chi lavora nella scuola, per chi è in graduatoria e per chi aspira a entrarci. Niente confusione, solo ciò che serve davve…"
         },
         {
-          "title": "Voto studenti, docenti e ATA fuori sede 2027: domanda entro il 31 dicembre. Modello e circolare con le istruzioni",
-          "link": "https://www.orizzontescuola.it/voto-studenti-docenti-e-ata-fuori-sede-2027-domanda-entro-il-31-dicembre-modello-e-circolare-con-le-istruzioni/",
-          "pubDate": "Thu, 17 Dec 2026 18:46:19 +0000",
-          "description": "Scade il 31 dicembre il termine per presentare la domanda di iscrizione nell’elenco degli elettori fuori sede per gli studenti e i lavoratori, compresi docenti…"
+          "title": "Vincenzo Schettini e i social: “Internet, così come l’abbiamo conosciuto, sta lentamente morendo”",
+          "link": "https://www.orizzontescuola.it/vincenzo-schettini-e-i-social-internet-cosi-come-labbiamo-conosciuto-sta-lentamente-morendo/",
+          "pubDate": "Fri, 18 Dec 2026 11:00:56 +0000",
+          "description": "\"Internet, così come l'abbiamo conosciuto, sta lentamente morendo\". Vincenzo Schettini lo dice guardando in camera, in un video pubblicato sui social. L'articol…"
         },
         {
-          "title": "Crepet: “La scuola che promuove tutti è un disastro”. Così tra chat e assenza di ascolto si è rotto il patto con le famiglie: “Genitori, ascoltate i figli invece di scrivere ai prof”",
-          "link": "https://www.orizzontescuola.it/crepet-la-scuola-che-promuove-tutti-e-un-disastro-cosi-tra-chat-e-assenza-di-ascolto-si-e-rotto-il-patto-con-le-famiglie-genitori-ascoltate-i-figli-invece-di-scrivere-ai-prof/",
-          "pubDate": "Thu, 17 Dec 2026 18:41:52 +0000",
-          "description": "Lo smartphone vibra sul tavolo di cucina. È la notifica del registro elettronico: un cinque in matematica, arrivato ancora prima che il ragazzo abbia varcato la…"
+          "title": "Immissioni in ruolo nel 2027 da GPS: requisiti, punteggio e domanda per le assunzioni. Le nostre 10 FAQ",
+          "link": "https://www.orizzontescuola.it/immissioni-in-ruolo-nel-2027-da-gps-requisiti-punteggio-e-domanda-per-le-assunzioni-le-nostre-10-faq/",
+          "pubDate": "Fri, 18 Dec 2026 10:45:10 +0000",
+          "description": "Che posizione bisogna avere in prima fascia GPS per poter partecipare alle assunzioni del 2027/28? Ho XXXX punti e non ho mai insegnato: potrò essere assunto? Q…"
         },
         {
-          "title": "“Aura” è la parola giovanile del 2026: significa fascino e carisma. Seguono “flexare” e “malessere”",
-          "link": "https://www.orizzontescuola.it/aura-e-la-parola-giovanile-del-2026-significa-fascino-e-carisma-seguono-flexare-e-malessere/",
-          "pubDate": "Thu, 17 Dec 2026 18:21:55 +0000",
-          "description": "Dopo “chill”, vincitrice nel 2025, è “aura” la parola giovanile del 2026. A decretarlo è la seconda edizione dell’iniziativa ideata dal linguista Massimo Arcang…"
+          "title": "Compiti dei figli e genitori che perdono la pazienza, Enrico Galiano e il rischio di “fare il Gradgrind” di Dickens: come accorgersene e rimediare",
+          "link": "https://www.orizzontescuola.it/compiti-dei-figli-e-genitori-che-perdono-la-pazienza-enrico-galiano-e-il-rischio-di-fare-il-gradgrind-di-dickens-come-accorgersene-e-rimediare/",
+          "pubDate": "Fri, 18 Dec 2026 10:31:40 +0000",
+          "description": "A scuola è un'insegnante paziente, capace di spiegare una cosa anche dieci volte senza arrabbiarsi. A casa, quando aiuta il figlio con i compiti, lui si distrae…"
         },
         {
-          "title": "Docente muore in classe a Torino: la storia di Bogdan Bryl, l’artista venuto dall’Ucraina che portava l’arte a scuola",
-          "link": "https://www.orizzontescuola.it/docente-muore-in-classe-a-torino-la-storia-di-bogdan-bryl-lartista-venuto-dallucraina-che-portava-larte-a-scuola/",
-          "pubDate": "Thu, 17 Dec 2026 18:09:24 +0000",
-          "description": "Era entrato in punta di piedi nella vita dell’istituto comprensivo Carolina Picchio di Torino, e se ne è andato in silenzio, lasciando dietro di sé un vuoto pro…"
+          "title": "Personale amministrativo, previsto un calo occupazionale del 20%. L’IA sostituirà molte competenze",
+          "link": "https://www.orizzontescuola.it/personale-amministrativo-previsto-un-calo-occupazionale-del-20-lia-sostituira-molte-competenze/",
+          "pubDate": "Fri, 18 Dec 2026 10:27:59 +0000",
+          "description": "Nel settore dell'istruzione, della formazione e dei servizi per l'impiego, il numero degli assistenti amministrativi potrebbe diminuire del 25% entro il 2032. A…"
         }
       ]
     },
     {
       "source": "Agenda Digitale",
       "items": [
+        {
+          "title": "Ragazzi, social e AI: perché il benessere digitale va oltre i divieti",
+          "link": "https://www.agendadigitale.eu/scuola-digitale/ragazzi-social-e-ai-perche-il-benessere-digitale-va-oltre-i-divieti/",
+          "pubDate": "Fri, 18 Dec 2026 09:00:00 +0000",
+          "description": "Le competenze digitali dei giovani non dipendono soltanto dal tempo trascorso online: contano la qualità delle esperienze, le relazioni e la capacità di valutar…"
+        },
+        {
+          "title": "A scuola con i robot: così bambini di lingue diverse imparano insieme",
+          "link": "https://www.agendadigitale.eu/scuola-digitale/a-scuola-con-i-robot-cosi-bambini-di-lingue-diverse-imparano-insieme/",
+          "pubDate": "Fri, 18 Dec 2026 08:19:00 +0000",
+          "description": "Al Lycée Français Jean Giono di Torino, bambini di età e lingue diverse sperimentano la robotica educativa attraverso il sostegno tra pari e l’osservazione dei…"
+        },
         {
           "title": "Curriculum personalizzato con l’AI: il rischio nascosto dietro la scuola su misura",
           "link": "https://www.agendadigitale.eu/scuola-digitale/curriculum-personalizzato-con-lai-il-rischio-nascosto-dietro-la-scuola-su-misura/",
@@ -150,18 +162,6 @@
           "link": "https://www.agendadigitale.eu/scuola-digitale/ai-a-scuola-perche-uno-studente-non-e-la-somma-dei-suoi-dati/",
           "pubDate": "Tue, 15 Dec 2026 08:37:00 +0000",
           "description": "Le piattaforme educative raccolgono dati e formulano previsioni sulle difficoltà e sui percorsi degli studenti. Ma una classificazione può influenzare le aspett…"
-        },
-        {
-          "title": "L’AI arriva in classe: come aiutare gli studenti a usarla con spirito critico",
-          "link": "https://www.agendadigitale.eu/scuola-digitale/lai-arriva-in-classe-come-aiutare-gli-studenti-a-usarla-con-spirito-critico/",
-          "pubDate": "Mon, 14 Dec 2026 12:58:00 +0000",
-          "description": "L’AI generativa entra nella vita di bambini e ragazzi attraverso piattaforme e applicazioni già diffuse. A scuola può sostenere la comprensione e offrire nuovi…"
-        },
-        {
-          "title": "Schermi a scuola, cosa sfugge a chi vuole limitarne l’uso",
-          "link": "https://www.agendadigitale.eu/scuola-digitale/schermi-a-scuola-cosa-sfugge-a-chi-vuole-limitarne-luso/",
-          "pubDate": "Mon, 14 Dec 2026 12:30:00 +0000",
-          "description": "Due studenti passano tre ore al computer. Uno risolve un problema complesso, l’altro inganna il tempo. Per Hari Subramonyam, ricercatore alla Stanford Universit…"
         }
       ]
     }
