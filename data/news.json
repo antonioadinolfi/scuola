@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T04:32:07+00:00",
+  "updatedAt": "2026-12-19T11:41:58+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -46,6 +46,12 @@
       "source": "Liceo Cortese",
       "items": [
         {
+          "title": "𝒆𝑻𝒘𝒊𝒏𝒏𝒊𝒏𝒈 𝒂𝒍 𝑪𝒐𝒓𝒕𝒆𝒔𝒆: 𝒍𝒂 𝒗𝒐𝒄𝒆 𝒅𝒆𝒍𝒍𝒂 𝟑 𝑩𝒄𝒓",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/19/%f0%9d%92%86%f0%9d%91%bb%f0%9d%92%98%f0%9d%92%8a%f0%9d%92%8f%f0%9d%92%8f%f0%9d%92%8a%f0%9d%92%8f%f0%9d%92%88-%f0%9d%92%82%f0%9d%92%8d-%f0%9d%91%aa%f0%9d%92%90%f0%9d%92%93%f0%9d%92%95%f0%9d%92%86/",
+          "pubDate": "Sat, 19 Dec 2026 08:16:44 +0000",
+          "description": "Gli studenti della 3 Bcr, guidati dalla prof.ssa Grazia Pettrone, raccontano cos’è eTwinning e i progetti che, sotto il coordinamento delle prof.sse Signoriello…"
+        },
+        {
           "title": "Fragili e potenti: l’adolescenza tra identità, scuola e digitale. Incontro con l’autore Giovanni Di Cicco",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/18/fragili-e-potenti-ladolescenza-tra-identita-scuola-e-digitale-incontro-con-lautore-giovanni-di-cicco/",
           "pubDate": "Fri, 18 Dec 2026 11:31:41 +0000",
@@ -74,12 +80,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/17/open-class-al-cortese-un-giorno-da-liceali/",
           "pubDate": "Thu, 17 Dec 2026 12:35:33 +0000",
           "description": "Grande successo per l&#8217;Open Class che si è tenuto venerdì 12 dicembre nei locali e nei laboratori del Liceo Scientifico &#8220;Nino Cortese&#8221; di Madda…"
-        },
-        {
-          "title": "Dal banco alla piazza: i nostri volontari in campo oggi per Telethon",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/15/dal-banco-alla-piazza-i-nostri-volontari-in-campo-oggi-per-telethon/",
-          "pubDate": "Tue, 15 Dec 2026 18:33:54 +0000",
-          "description": "Non ci sono banchi, campanelle o aule a fare da cornice, ma l&#8217;entusiasmo è lo stesso di sempre, se non ancora più grande. La mattina di domenica 13 dicemb…"
         }
       ]
     },
@@ -87,40 +87,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Supplenze docenti 2026/27: cominciano gli interpelli con presa di servizio dal 7 gennaio",
-          "link": "https://www.orizzontescuola.it/scuole-alla-ricerca-di-docenti-tramite-interpello-ecco-gli-avvisi-in-aggiornamento/",
-          "pubDate": "Fri, 18 Dec 2026 21:23:03 +0000",
-          "description": "Supplenze docenti: gli interpelli dell'anno scolastico 2026/27. Numerose scuola alla ricerca di insegnanti, anche per supplenze al 30 giugno e 31 agosto. L'arti…"
+          "title": "Vacanze di Natale, i consigli della psicoanalista per trasformarle in un vero momento di riposo per tutta la famiglia",
+          "link": "https://www.orizzontescuola.it/vacanze-di-natale-i-consigli-della-psicoanalista-per-trasformarle-in-un-vero-momento-di-riposo-per-tutta-la-famiglia/",
+          "pubDate": "Sat, 19 Dec 2026 11:31:13 +0000",
+          "description": "Qualche ora al giorno senza impegni, bambini liberi di annoiarsi, il telefono lontano dalla tavola. Sono alcuni dei consigli che la psicoanalista Adelia Lucatti…"
         },
         {
-          "title": "Percorsi abilitanti IV ciclo 2026/27: ecco i BANDI delle Università [AGGIORNATO]",
-          "link": "https://www.orizzontescuola.it/percorsi-abilitanti-iv-ciclo-2026-27-ecco-le-pagine-delle-universita/",
-          "pubDate": "Fri, 18 Dec 2026 20:33:59 +0000",
-          "description": "Percorsi abilitanti a.s. 2026/27: pubblicato il decreto Ministeriale MUR che avvia il quarto ciclo. Il percorso parte con la novità introdotta dal Decreto Scuol…"
+          "title": "“OrizzonteScuola7”, la newsletter settimanale di OrizzonteScuola. Iscriviti gratuitamente",
+          "link": "https://www.orizzontescuola.it/orizzontescuola7-la-newsletter-settimanale-di-orizzontescuola-iscriviti-gratuitamente/",
+          "pubDate": "Sat, 19 Dec 2026 11:00:13 +0000",
+          "description": "Nasce, per gli affezionati lettori della nostra testata, un nuovo servizio. Ogni Venerdì nella tua email potrai ricevere gratuitamente una newsletter con le not…"
         },
         {
-          "title": "Sicilia Express delle feste, domani il via da Torino: biglietti da 29,90 euro, 2.200 posti e intrattenimento a bordo",
-          "link": "https://www.orizzontescuola.it/sicilia-express-delle-feste-domani-il-via-da-torino-biglietti-da-2990-euro-2-200-posti-e-intrattenimento-a-bordo/",
-          "pubDate": "Fri, 18 Dec 2026 20:21:58 +0000",
-          "description": "Tutto pronto per il ritorno a casa dei fuorisede siciliani per le festività natalizie. Domani, sabato 19 dicembre, partirà da Torino il primo Sicilia Express de…"
+          "title": "Bocciatura alla scuola media, il TAR la conferma: legittimo il voto contrario della docente che aveva dato la sufficienza all’alunna",
+          "link": "https://www.orizzontescuola.it/bocciatura-alla-scuola-media-il-tar-la-conferma-legittimo-il-voto-contrario-della-docente-che-aveva-dato-la-sufficienza-allalunna/",
+          "pubDate": "Sat, 19 Dec 2026 10:35:18 +0000",
+          "description": "Una studentessa di seconda media, sette materie sotto la sufficienza e un consiglio di classe che, a maggioranza, decide di non ammetterla all'anno successivo.…"
         },
         {
-          "title": "Scuola, l’allarme demografico: persi 800mila alunni e chiuse 1.571 sedi. Anief: “Stop ai tagli, si investa in classi meno numerose e nei piccoli comuni”",
-          "link": "https://www.orizzontescuola.it/scuola-lallarme-demografico-persi-800mila-alunni-e-chiuse-1-571-sedi-anief-stop-ai-tagli-si-investa-in-classi-meno-numerose-e-nei-piccoli-comuni/",
-          "pubDate": "Fri, 18 Dec 2026 20:09:40 +0000",
-          "description": "Il calo demografico sta ridisegnando la geografia dell'istruzione in Italia, con effetti particolarmente pesanti nel Mezzogiorno e nelle aree interne. L'articol…"
+          "title": "Intelligenza artificiale a scuola, tutelare la libertà di insegnamento e impedire la raccolta di informazioni sulla vita privata dei docenti. Il Ministero richiama lo Statuto dei lavoratori",
+          "link": "https://www.orizzontescuola.it/intelligenza-artificiale-a-scuola-tutelare-la-liberta-di-insegnamento-e-impedire-la-raccolta-di-informazioni-sulla-vita-privata-dei-docenti-il-ministero-richiama-lo-statuto-dei-lavoratori/",
+          "pubDate": "Sat, 19 Dec 2026 10:15:24 +0000",
+          "description": "Il Ministero dell'Istruzione e del Merito affronta espressamente la questione nell'Allegato tecnico al Decreto ministeriale n. 215 del 6 novembre 2026, dedicato…"
         },
         {
-          "title": "Invalidità civile e legge 104, dal 1° gennaio nuova procedura: per pensioni e indennità non basta il certificato medico, necessari anche i dati socioeconomici. Chiarimento INPS",
-          "link": "https://www.orizzontescuola.it/invalidita-civile-e-legge-104-dal-1-gennaio-nuova-procedura-per-le-prestazioni-economiche-non-basta-il-certificato-medico-necessari-anche-i-dati-socioeconomici-chiarimento-inps/",
-          "pubDate": "Fri, 18 Dec 2026 19:32:11 +0000",
-          "description": "Dal 1° gennaio 2027 la nuova modalità di accertamento della condizione di disabilità sarà operativa sull’intero territorio nazionale, comprese le province non a…"
+          "title": "Crollo di un pannello in una scuola a Empoli, il pm dispone il sequestro dell’edificio: niente lezioni dal 21 al 23 dicembre",
+          "link": "https://www.orizzontescuola.it/crollo-di-un-pannello-in-una-scuola-a-empoli-il-pm-dispone-il-sequestro-delledificio-niente-lezioni-dal-21-al-23-dicembre/",
+          "pubDate": "Sat, 19 Dec 2026 10:02:05 +0000",
+          "description": "Resterà chiusa fino alle vacanze invernali la scuola primaria di Empoli dove venerdì mattina, come abbiamo raccontato, si sono staccati alcuni pannelli del cont…"
         },
         {
-          "title": "Personale ATA, ulteriore rinvio al 2028/29 per l’operatore scolastico e il funzionario. BOZZA decreto Milleproroghe",
-          "link": "https://www.orizzontescuola.it/personale-ata-operatore-scolastico-e-funzionario-ulteriore-rinvio-al-2028-29-bozza-decreto-milleproroghe/",
-          "pubDate": "Fri, 18 Dec 2026 19:21:05 +0000",
-          "description": "Nuovo rinvio per l’attuazione dei nuovi ordinamenti professionali del personale ATA. La bozza del decreto Milleproroghe prevede un ulteriore slittamento dall’an…"
+          "title": "Istruzione, la Svezia spende il 7,2% del PIL, l’Italia il 4%: terzultima in Europa come nel 2023. Peggio solo Grecia e Irlanda",
+          "link": "https://www.orizzontescuola.it/istruzione-la-svezia-spende-il-72-del-pil-litalia-il-4-terzultima-in-europa-come-nel-2023-peggio-solo-grecia-e-irlanda/",
+          "pubDate": "Sat, 19 Dec 2026 09:30:11 +0000",
+          "description": "Nel 2024 l'Italia ha speso per l'istruzione 89,2 miliardi di euro: in cifra assoluta è il terzo Paese dell'Unione europea, dopo Germania e Francia. La classific…"
         }
       ]
     },
