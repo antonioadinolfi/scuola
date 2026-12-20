@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T07:46:00+00:00",
+  "updatedAt": "2026-12-20T14:10:37+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -46,6 +46,12 @@
       "source": "Liceo Cortese",
       "items": [
         {
+          "title": "INCONTRO CON L’AUTORE",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/20/incontro-con-lautore/",
+          "pubDate": "Sun, 20 Dec 2026 09:21:11 +0000",
+          "description": "Un incontro che resterà impresso nella mente e nel cuore dei nostri ragazzi. Si è tenuto in Aula Magna l&#8217;incontro con il dottore, professore, Dirigente e…"
+        },
+        {
           "title": "𝒆𝑻𝒘𝒊𝒏𝒏𝒊𝒏𝒈 𝒂𝒍 𝑪𝒐𝒓𝒕𝒆𝒔𝒆: 𝒍𝒂 𝒗𝒐𝒄𝒆 𝒅𝒆𝒍𝒍𝒂 𝟑 𝑩𝒄𝒓",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/19/%f0%9d%92%86%f0%9d%91%bb%f0%9d%92%98%f0%9d%92%8a%f0%9d%92%8f%f0%9d%92%8f%f0%9d%92%8a%f0%9d%92%8f%f0%9d%92%88-%f0%9d%92%82%f0%9d%92%8d-%f0%9d%91%aa%f0%9d%92%90%f0%9d%92%93%f0%9d%92%95%f0%9d%92%86/",
           "pubDate": "Sat, 19 Dec 2026 08:16:44 +0000",
@@ -74,12 +80,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/17/ora-del-codice-coding-e-game-design-la-sfida-della-5dsa/",
           "pubDate": "Thu, 17 Dec 2026 19:16:30 +0000",
           "description": "L&#8217;ora del codice ha rappresentato un momento di grande entusiasmo per gli studenti della classe 5DSA, i quali hanno realizzato un piccolo videogioco web‑b…"
-        },
-        {
-          "title": "OPEN CLASS AL CORTESE: UN GIORNO DA LICEALI",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/17/open-class-al-cortese-un-giorno-da-liceali/",
-          "pubDate": "Thu, 17 Dec 2026 12:35:33 +0000",
-          "description": "Grande successo per l&#8217;Open Class che si è tenuto venerdì 12 dicembre nei locali e nei laboratori del Liceo Scientifico &#8220;Nino Cortese&#8221; di Madda…"
         }
       ]
     },
@@ -87,40 +87,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Entro il 2032 previsti 217 milioni di nuovi posti di lavoro e 128 milioni di posti destinati a scomparire: come cambia il mercato del lavoro",
-          "link": "https://www.orizzontescuola.it/entro-il-2032-previsti-217-milioni-di-nuovi-posti-di-lavoro-e-128-milioni-di-posti-destinati-a-scomparire-come-cambia-il-mercato-del-lavoro/",
-          "pubDate": "Sun, 20 Dec 2026 07:30:58 +0000",
-          "description": "È lo scenario delineato dal Future of Jobs Report 2027 del World Economic Forum, pubblicato a dicembre 2026, che raccoglie le aspettative di oltre 1.500 grandi…"
+          "title": "Concorso scuola 2027, posti e domanda su inPA: le scelte prima della scadenza. QUESTION TIME con Quattrocchi. LIVE Lunedì 21 dicembre alle 14:30",
+          "link": "https://www.orizzontescuola.it/concorso-scuola-2027-posti-e-domanda-su-inpa-le-scelte-prima-della-scadenza-question-time-con-quattrocchi-live-lunedi-21-dicembre-alle-1430/",
+          "pubDate": "Sun, 20 Dec 2026 14:06:33 +0000",
+          "description": "La pubblicazione dei bandi del concorso scuola 2027 su inPA, avvenuta l'11 dicembre scorso, ha aperto la fase delle scelte per migliaia di aspiranti docenti. Il…"
         },
         {
-          "title": "Percorsi abilitanti 60 e 30 CFU: ancora 1.626 posti in 11 regioni. Pubblicati i calendari, iscrizioni entro il 21, 22 e 23 dicembre",
-          "link": "https://www.orizzontescuola.it/percorsi-abilitanti-60-e-30-cfu-ancora-1-626-posti-in-11-regioni-pubblicati-i-calendari-iscrizioni-entro-il-21-22-e-23-dicembre/",
-          "pubDate": "Sun, 20 Dec 2026 06:45:01 +0000",
-          "description": "Contenuto promozionale – MasterMnemosine.it Sono aperte le iscrizioni ai percorsi abilitanti da 60 CFU (Allegato 1) e 30 CFU per triennalisti (Allegato 2) per l…"
+          "title": "“Prof, tanto io sono quello che disturba”: cosa si nasconde davvero dietro le battute in classe secondo Stefania Unida ed Enrico Galiano",
+          "link": "https://www.orizzontescuola.it/__trashed-2/",
+          "pubDate": "Sun, 20 Dec 2026 14:00:48 +0000",
+          "description": "“Prof, tanto io sono quello che disturba”: è una frase che nelle aule risuona spesso, ma dietro quella battuta apparentemente strafottente può nascondersi molto…"
         },
         {
-          "title": "Anno scolastico 2027/28: Natale e Capodanno di sabato. Ponti in primavera, con il 25 aprile e il 2 giugno",
-          "link": "https://www.orizzontescuola.it/anno-scolastico-2027-28-natale-e-capodanno-di-sabato-ponti-in-primavera-con-il-25-aprile-e-il-2-giugno/",
-          "pubDate": "Sat, 19 Dec 2026 19:53:13 +0000",
-          "description": "Non sarà un anno scolastico particolarmente generoso di ponti il 2027/2028. Diverse festività nazionali cadranno nel fine settimana, mentre altre coincideranno…"
+          "title": "Pensioni: torna Quota 64, confermata Ape Sociale, rivalutazione assegni medio-alti. Cosa prevede la Manovra 2027",
+          "link": "https://www.orizzontescuola.it/pensioni-torna-quota-64-confermata-ape-sociale-rivalutazione-assegni-medio-alti-cosa-prevede-la-manovra-2027/",
+          "pubDate": "Sun, 20 Dec 2026 14:00:02 +0000",
+          "description": "Dopo lo stop registrato nel 2026, torna lo schema per la pensione anticipata, storico cavallo di battaglia della Lega, con l'introduzione di Quota 64. La misura…"
         },
         {
-          "title": "Graduatorie ATA: come si calcolano i punti di diplomi, lauree, certificazioni e servizi. Le differenze tra terza fascia e 24 mesi",
-          "link": "https://www.orizzontescuola.it/graduatorie-ata-come-si-calcolano-i-punti-di-diplomi-lauree-certificazioni-e-servizi-le-differenze-tra-terza-fascia-e-24-mesi/",
-          "pubDate": "Sat, 19 Dec 2026 18:21:07 +0000",
-          "description": "La valutazione dei titoli del personale ATA non segue un unico sistema valido per ogni graduatoria. Il D.M. 21 maggio 2024, n. 89, disciplina la terza fascia pe…"
+          "title": "Bonus fino a 1500 euro per scuole private: misura prorogata fino al 2029. Stanziati 40 milioni di euro. Lo prevede la Manovra 2027",
+          "link": "https://www.orizzontescuola.it/bonus-fino-a-1500-euro-per-scuole-private-misura-prorogata-fino-al-2029-stanziati-40-milioni-di-euro-lo-prevede-la-manovra-2027/",
+          "pubDate": "Sun, 20 Dec 2026 13:53:27 +0000",
+          "description": "Proroga in arrivo per il bonus studente fino a 1.500 euro destinato alle famiglie che iscrivono i figli alle scuole private. Un emendamento alla legge di bilanc…"
         },
         {
-          "title": "Panini senza prosciutto alla festa di Natale, alcune madri insorgono: per loro è discriminazione verso i bambini cristiani",
-          "link": "https://www.orizzontescuola.it/panini-senza-prosciutto-alla-festa-di-natale-alcune-madri-insorgono-per-loro-e-discriminazione-verso-i-bambini-cristiani/",
-          "pubDate": "Sat, 19 Dec 2026 17:27:43 +0000",
-          "description": "Una scuola primaria pubblica di Lanzarote, alle Canarie, ha chiesto alle famiglie di mandare i figli alla festa di Natale di martedì 22 dicembre con del cibo da…"
+          "title": "“Noi non mettiamo il sostegno, altrimenti il bambino si sente diverso”: perché negare il supporto non elimina la diversità, ma crea isolamento",
+          "link": "https://www.orizzontescuola.it/noi-non-mettiamo-il-sostegno-altrimenti-il-bambino-si-sente-diverso-perche-negare-il-supporto-non-elimina-la-diversita-ma-crea-isolamento/",
+          "pubDate": "Sun, 20 Dec 2026 13:30:42 +0000",
+          "description": "Il tema dell'inclusione scolastica e del reale utilizzo delle risorse destinate alla disabilità torna al centro del dibattito attraverso un intervento pubblicat…"
         },
         {
-          "title": "La scuola per diventare pastori: candidature da tutta Italia, prevalgono le donne. A insegnare anche gli allevatori e un docente di lettere",
-          "link": "https://www.orizzontescuola.it/la-scuola-per-diventare-pastori-candidature-da-tutta-italia-prevalgono-le-donne-a-insegnare-anche-gli-allevatori-e-un-docente-di-lettere/",
-          "pubDate": "Sat, 19 Dec 2026 16:54:41 +0000",
-          "description": "L’iniziativa, finanziata nell’ambito del PR FSE+ Toscana 2021–2027, Priorità 3 \"Inclusione sociale\", nasce nell’Anno internazionale dei pascoli e dei pastori co…"
+          "title": "Rinfresco di Natale offerto ai genitori, gli insegnanti possono essere obbligati ad autotassarsi? Attenzione anche alla trasparenza",
+          "link": "https://www.orizzontescuola.it/rinfresco-di-natale-offerto-ai-genitori-gli-insegnanti-possono-essere-obbligati-ad-autotassarsi-attenzione-anche-alla-trasparenza/",
+          "pubDate": "Sun, 20 Dec 2026 12:28:57 +0000",
+          "description": "Ne ha parlato l'avvocato Alessandro De Martino durante Diritto in cattedra , la rubrica di Orizzonte Scuola condotta da Francesco Bunetto, rispondendo a una dom…"
         }
       ]
     },
