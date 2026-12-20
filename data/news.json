@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T19:52:07+00:00",
+  "updatedAt": "2026-12-20T23:12:01+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -87,6 +87,12 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "Storia di una ladra di libri: il potere delle parole contro la violenza e l’odio. Insegnare con i film",
+          "link": "https://www.orizzontescuola.it/storia-di-una-ladra-di-libri-il-potere-delle-parole-contro-la-violenza-e-lodio-insegnare-con-i-film/",
+          "pubDate": "Sun, 20 Dec 2026 21:00:38 +0000",
+          "description": "In un mondo in cui le parole vengono utilizzate per diffondere odio, paura e discriminazione, una bambina scopre nella lettura uno strumento di libertà, conosce…"
+        },
+        {
           "title": "Esami di certificazione linguistica per il personale scolastico: è vietato svolgere le prove da casa",
           "link": "https://www.orizzontescuola.it/esami-di-certificazione-linguistica-per-il-personale-scolastico-e-vietato-svolgere-le-prove-da-casa/",
           "pubDate": "Sun, 20 Dec 2026 19:40:59 +0000",
@@ -115,12 +121,6 @@
           "link": "https://www.orizzontescuola.it/concorso-docenti-2027-tanti-posti-per-le-classi-scientifiche-e-tecnologiche-il-dettaglio/",
           "pubDate": "Sun, 20 Dec 2026 18:28:14 +0000",
           "description": "Nel Question Time del 12 dicembre 2026 su Orizzonte Scuola, condotto da Andrea Carlino con la partecipazione di Chiara Cozzetto, rappresentante della segreteria…"
-        },
-        {
-          "title": "Tablet in comodato d’uso o libri cartacei, scelgono le famiglie. Meno didattica frontale e voti non punitivi: il modello di scuola sperimentato da quattro anni in Sicilia",
-          "link": "https://www.orizzontescuola.it/tablet-in-comodato-duso-o-libri-cartacei-scelgono-le-famiglie-meno-didattica-frontale-e-voti-non-punitivi-il-modello-di-scuola-sperimentato-da-quattro-anni-in-sicilia/",
-          "pubDate": "Sun, 20 Dec 2026 18:00:00 +0000",
-          "description": "La visita del vice direttore di Orizzonte Scuola Antonio Fundarò all’Istituto comprensivo “Rettore Filippo Evola” di Balestrate, in provincia di Palermo, offre…"
         }
       ]
     },
