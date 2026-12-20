@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T00:35:29+00:00",
+  "updatedAt": "2026-12-20T07:46:00+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -87,6 +87,18 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "Entro il 2032 previsti 217 milioni di nuovi posti di lavoro e 128 milioni di posti destinati a scomparire: come cambia il mercato del lavoro",
+          "link": "https://www.orizzontescuola.it/entro-il-2032-previsti-217-milioni-di-nuovi-posti-di-lavoro-e-128-milioni-di-posti-destinati-a-scomparire-come-cambia-il-mercato-del-lavoro/",
+          "pubDate": "Sun, 20 Dec 2026 07:30:58 +0000",
+          "description": "È lo scenario delineato dal Future of Jobs Report 2027 del World Economic Forum, pubblicato a dicembre 2026, che raccoglie le aspettative di oltre 1.500 grandi…"
+        },
+        {
+          "title": "Percorsi abilitanti 60 e 30 CFU: ancora 1.626 posti in 11 regioni. Pubblicati i calendari, iscrizioni entro il 21, 22 e 23 dicembre",
+          "link": "https://www.orizzontescuola.it/percorsi-abilitanti-60-e-30-cfu-ancora-1-626-posti-in-11-regioni-pubblicati-i-calendari-iscrizioni-entro-il-21-22-e-23-dicembre/",
+          "pubDate": "Sun, 20 Dec 2026 06:45:01 +0000",
+          "description": "Contenuto promozionale – MasterMnemosine.it Sono aperte le iscrizioni ai percorsi abilitanti da 60 CFU (Allegato 1) e 30 CFU per triennalisti (Allegato 2) per l…"
+        },
+        {
           "title": "Anno scolastico 2027/28: Natale e Capodanno di sabato. Ponti in primavera, con il 25 aprile e il 2 giugno",
           "link": "https://www.orizzontescuola.it/anno-scolastico-2027-28-natale-e-capodanno-di-sabato-ponti-in-primavera-con-il-25-aprile-e-il-2-giugno/",
           "pubDate": "Sat, 19 Dec 2026 19:53:13 +0000",
@@ -109,18 +121,6 @@
           "link": "https://www.orizzontescuola.it/la-scuola-per-diventare-pastori-candidature-da-tutta-italia-prevalgono-le-donne-a-insegnare-anche-gli-allevatori-e-un-docente-di-lettere/",
           "pubDate": "Sat, 19 Dec 2026 16:54:41 +0000",
           "description": "L’iniziativa, finanziata nell’ambito del PR FSE+ Toscana 2021–2027, Priorità 3 \"Inclusione sociale\", nasce nell’Anno internazionale dei pascoli e dei pastori co…"
-        },
-        {
-          "title": "Mancano 16mila lavoratori del settore alimentare. “La scuola riscopra il valore dei mestieri artigiani”, l’appello di Confartigianato",
-          "link": "https://www.orizzontescuola.it/mancano-16mila-lavoratori-del-settore-alimentare-la-scuola-riscopra-il-valore-dei-mestieri-artigiani-lappello-di-confartigianato/",
-          "pubDate": "Sat, 19 Dec 2026 16:42:41 +0000",
-          "description": "Rafforzare il legame tra scuola, formazione professionale e imprese per garantire il futuro delle produzioni alimentari italiane. È l’appello lanciato da Confar…"
-        },
-        {
-          "title": "Il servizio da precario deve essere valutato ai fini della mobilità",
-          "link": "https://www.orizzontescuola.it/il-servizio-da-precario-deve-essere-valutato-ai-fini-della-mobilita/",
-          "pubDate": "Sat, 19 Dec 2026 16:38:19 +0000",
-          "description": "Il Tribunale di Ravenna ha accolto il ricorso di un docente riconoscendo che il servizio svolto come docente di sostegno a tempo determinato conta per maturare…"
         }
       ]
     },
