@@ -1,9 +1,27 @@
 {
-  "updatedAt": "2026-12-21T14:39:15+00:00",
+  "updatedAt": "2026-12-21T22:52:55+00:00",
   "feeds": [
     {
       "source": "CNR",
       "items": [
+        {
+          "title": "Batterie agli ioni di litio,  il machine learning aiuta a capire il degrado degli anodi al silicio",
+          "link": "https://www.cnr.it/it/news/14929/batterie-agli-ioni-di-litio-il-machine-learning-aiuta-a-capire-il-degrado-degli-anodi-al-silicio",
+          "pubDate": "Mon, 21 Dec 2026 16:30:01 +0100",
+          "description": "21/12/2026 . Un nuovo metodo computazionale sviluppato da Cnr Nano, Universit&agrave; di Modena e Reggio Emilia ed EPFL combina fisica quantistica e intelligenz…"
+        },
+        {
+          "title": "Scuola e Ricerca: il public engagement per la cultura scientifica del futuro. Al via la seconda edizione",
+          "link": "https://www.cnr.it/it/news/14928/scuola-e-ricerca-il-public-engagement-per-la-cultura-scientifica-del-futuro-al-via-la-seconda-edizione",
+          "pubDate": "Mon, 21 Dec 2026 12:19:45 +0100",
+          "description": "21/12/2026 . Dal 2 al 5 maggio 2027, a San Vincenzo (Livorno), si svolger&agrave; la seconda conferenza nazionale promossa da CNR, INFN, INAF e INGV per rafforz…"
+        },
+        {
+          "title": "Endometriosi: dal sangue mestruale una nuova prospettiva per la diagnosi precoce",
+          "link": "https://www.cnr.it/it/news/14925/endometriosi-dal-sangue-mestruale-una-nuova-prospettiva-per-la-diagnosi-precoce",
+          "pubDate": "Fri, 18 Dec 2026 16:52:02 +0100",
+          "description": "18/12/2026 . Il progetto&nbsp;SELENE&nbsp;(Screening Evidence-based su Lab-on-chip per l&rsquo;Esame Noninvasivo dell&rsquo;Endometriosi) nasce con l&rsquo;obie…"
+        },
         {
           "title": "Pianificazione urbana e prospettive di genere: il contributo del Cnr-Iridis all'alta formazione per cittÃ  e territori inclusivi",
           "link": "https://www.cnr.it/it/news/14923/pianificazione-urbana-e-prospettive-di-genere-il-contributo-del-cnr-iridis-all-alta-formazione-per-citta-e-territori-inclusivi",
@@ -21,24 +39,6 @@
           "link": "https://www.cnr.it/it/news/14887/christmas-lecture-cnr-irsa-2026-a-50-anni-dalla-legge-merli-cosa-e-cambiato-e-cosa-resta-attuale",
           "pubDate": "Wed, 09 Dec 2026 15:11:32 +0100",
           "description": "18/12/2026 . Anche nel 2026 il CNR-IRSA rinnova l&rsquo;appuntamento con la Christmas Lecture, l&rsquo;iniziativa annuale dedicata all&rsquo;approfondimento e a…"
-        },
-        {
-          "title": "Endometriosi: dal sangue mestruale una nuova prospettiva per la diagnosi precoce",
-          "link": "https://www.cnr.it/it/news/14925/endometriosi-dal-sangue-mestruale-una-nuova-prospettiva-per-la-diagnosi-precoce",
-          "pubDate": "Fri, 18 Dec 2026 16:52:02 +0100",
-          "description": "18/12/2026 . Il progetto&nbsp;SELENE&nbsp;(Screening Evidence-based su Lab-on-chip per l&rsquo;Esame Noninvasivo dell&rsquo;Endometriosi) nasce con l&rsquo;obie…"
-        },
-        {
-          "title": "Bruno Venditto, ricercatore dell'ISMed-CNR, eletto Vicepresidente del COMITES di Pretoria",
-          "link": "https://www.cnr.it/it/news/14917/bruno-venditto-ricercatore-dell-ismed-cnr-eletto-vicepresidente-del-comites-di-pretoria",
-          "pubDate": "Thu, 17 Dec 2026 16:07:22 +0100",
-          "description": "17/12/2026 . Un'opportunit&agrave; per rafforzare le relazioni scientifiche e istituzionali tra l'Italia e l'Africa australe, 17 dicembre 2026"
-        },
-        {
-          "title": "Cordoglio del CNR per la scomparsa di Sesto Viticoli",
-          "link": "https://www.cnr.it/it/news/14916/cordoglio-del-cnr-per-la-scomparsa-di-sesto-viticoli",
-          "pubDate": "Thu, 17 Dec 2026 13:28:29 +0100",
-          "description": "17/12/2026 . Ricercatore e dirigente del CNR, con una lunga e significativa esperienza professionale, ha ricoperto un ruolo di primo piano in importanti fasi de…"
         }
       ]
     },
@@ -87,40 +87,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Concorso 2027 per chi è già in ruolo: effetti sul punteggio per trasferimento, passaggio di ruolo e graduatoria interna. Tabelle A e B",
-          "link": "https://www.orizzontescuola.it/concorso-2027-per-chi-e-gia-in-ruolo-effetti-sul-punteggio-per-trasferimento-passaggio-di-ruolo-e-graduatoria-interna-tabelle-a-e-b/",
-          "pubDate": "Mon, 21 Dec 2026 14:29:52 +0000",
-          "description": "Partecipare a un nuovo concorso ordinario quando si è già di ruolo è una scelta consentita, ma non sempre produce i vantaggi sperati in termini di punteggio. A…"
+          "title": "Caro biglietti per Natale, la protesta degli studenti fuori sede a Termini: “Il diritto a tornare a casa non è tutelato”",
+          "link": "https://www.orizzontescuola.it/caro-biglietti-per-natale-la-protesta-degli-studenti-fuori-sede-a-termini-il-diritto-a-tornare-a-casa-non-e-tutelato/",
+          "pubDate": "Mon, 21 Dec 2026 19:59:17 +0000",
+          "description": "Puntuale come ogni vigilia di Natale, il rientro verso casa si trasforma in un salasso per migliaia di studenti e lavoratori fuori sede. A riaccendere i riflett…"
         },
         {
-          "title": "Enrico Galiano e la differenza tra “io disturbo” e “io sono quello che disturba”: a 13 anni “è un bel problema” confondere le due cose",
-          "link": "https://www.orizzontescuola.it/enrico-galiano-e-la-differenza-tra-io-disturbo-e-io-sono-quello-che-disturba-a-13-anni-e-un-bel-problema-confondere-le-due-cose/",
-          "pubDate": "Mon, 21 Dec 2026 14:18:09 +0000",
-          "description": "“Prof, tanto io sono quello che disturba.” Chi insegna l'ha sentita chissà quante volte, magari detta con un mezzo sorriso, mentre il resto della classe ride. E…"
+          "title": "Manovra 2027, via libera della Camera: salvati quasi 7mila posti per docenti e ATA, buono paritarie 1500 euro fino al 2029, fondo per acquisto strumenti musicali nei conservatori",
+          "link": "https://www.orizzontescuola.it/manovra-2027-via-libera-della-camera-salvati-quasi-7mila-posti-buono-paritarie-1500-euro-fino-al-2029-piu-fondi-al-benessere-psicologico-fondo-per-acquisto-strumenti-musicali-nei-conservatori/",
+          "pubDate": "Mon, 21 Dec 2026 19:50:21 +0000",
+          "description": "Via libera, da parte della Camera dei Deputati, al disegno di legge sulla Manovra 2027. C'è l'ok alla fiducia sull'articolo 1 del provvedimento. I voti favorevo…"
         },
         {
-          "title": "Iscrizioni studenti 2027-2028, dal 12 gennaio (ore 8) al 16 febbraio (ore 20). Date da confermare. In arrivo la circolare con tempi e modalità",
-          "link": "https://www.orizzontescuola.it/iscrizioni-scuola-2027-2028-dal-12-gennaio-ore-8-al-16-febbraio-ore-20-date-da-confermare-in-arrivo-la-circolare-con-tempi-e-modalita/",
-          "pubDate": "Mon, 21 Dec 2026 13:45:02 +0000",
-          "description": "Si è tenuto l’incontro di informativa con le Organizzazioni sindacali dedicato alla bozza della Nota ministeriale che disciplinerà le iscrizioni alle scuole del…"
+          "title": "“Rispettare gli altri senza rinunciare a far rispettare se stessi”: come educare i bambini a riconoscere i limiti altrui e i propri",
+          "link": "https://www.orizzontescuola.it/rispettare-gli-altri-senza-rinunciare-a-far-rispettare-se-stessi-come-educare-i-bambini-a-riconoscere-i-limiti-altrui-e-i-propri/",
+          "pubDate": "Mon, 21 Dec 2026 18:42:57 +0000",
+          "description": "Insegnare ai più piccoli a rispettare gli altri è un obiettivo educativo condiviso, ma da solo rischia di essere incompleto. A sottolinearlo è la pedagogista Ma…"
         },
         {
-          "title": "A scuola anche nei luoghi di cura: il progetto “FuoriClasse” si allarga a tutta l’Emilia-Romagna",
-          "link": "https://www.orizzontescuola.it/a-scuola-anche-nei-luoghi-di-cura-il-progetto-fuoriclasse-si-allarga-a-tutta-lemilia-romagna/",
-          "pubDate": "Mon, 21 Dec 2026 13:09:43 +0000",
-          "description": "Una diagnosi oncologica non deve mettere in pausa il diritto allo studio né il legame con la quotidianità. È questo il principio alla base dell'ampliamento del…"
+          "title": "Concorso scuola 2027, a cosa fare attenzione per la compilazione della domanda. QUESTION TIME con Varengo (Cisl Scuola) LIVE Martedì 22 dicembre alle 14:30",
+          "link": "https://www.orizzontescuola.it/concorso-scuola-2027-a-cosa-fare-attenzione-per-la-compilazione-della-domanda-question-time-con-varengo-cisl-scuola-live-martedi-22-dicembre-alle-1430/",
+          "pubDate": "Mon, 21 Dec 2026 18:20:41 +0000",
+          "description": "I bandi del concorso scuola 2027 sono su inPA dall'11 dicembre scorso, con domande fino alle 23:59 del 30 dicembre, ma la partita che la Cisl Scuola aveva apert…"
         },
         {
-          "title": "Educazione civica e libertà di insegnamento, l’amministrazione può disporre un’ispezione sui contenuti di un progetto scolastico?",
-          "link": "https://www.orizzontescuola.it/educazione-civica-e-liberta-di-insegnamento-lamministrazione-puo-disporre-unispezione-sui-contenuti-di-un-progetto-scolastico/",
-          "pubDate": "Mon, 21 Dec 2026 12:00:35 +0000",
-          "description": "La questione è stata affrontata dall'avvocato Alessandro De Martino durante Diritto in cattedra , la rubrica di approfondimento giuridico di Orizzonte Scuola co…"
+          "title": "Privacy a scuola, inviato ai genitori il verbale di scrutinio con voti e dati sulla salute degli altri alunni: sanzione di 6mila euro del Garante",
+          "link": "https://www.orizzontescuola.it/privacy-a-scuola-inviato-ai-genitori-il-verbale-di-scrutinio-con-voti-e-dati-sulla-salute-degli-altri-alunni-sanzione-di-6mila-euro-del-garante/",
+          "pubDate": "Mon, 21 Dec 2026 17:29:02 +0000",
+          "description": "Una scuola ha trasmesso ai genitori di uno studente, in risposta a una richiesta di accesso agli atti, il verbale integrale dello scrutinio, contenente voti, cr…"
         },
         {
-          "title": "Iscrizioni alle scuole superiori, cresce l’orientamento ma resiste il “mito” del liceo: 1 studente su 7 è ancora indeciso",
-          "link": "https://www.orizzontescuola.it/iscrizioni-alle-scuole-superiori-cresce-lorientamento-ma-resiste-il-mito-del-liceo-1-studente-su-7-e-ancora-indeciso/",
-          "pubDate": "Mon, 21 Dec 2026 11:52:15 +0000",
-          "description": "Il conto alla rovescia per le iscrizioni scolastiche è ufficialmente iniziato: tra poco meno di un mese, oltre mezzo milione di studenti di terza media dovrà co…"
+          "title": "Mattarella: giovani “ben preparati dal nostro sistema di istruzione” vanno all’estero per necessità, servono interventi contro “un autentico impoverimento dell’Italia”",
+          "link": "https://www.orizzontescuola.it/mattarella-giovani-ben-preparati-dal-nostro-sistema-di-istruzione-vanno-allestero-per-necessita-servono-interventi-contro-un-autentico-impoverimento-dellitalia/",
+          "pubDate": "Mon, 21 Dec 2026 17:07:38 +0000",
+          "description": "Nell'Italia di oggi gli over 65 sono il 25,2% della popolazione, mentre i ragazzi sotto i 14 anni sono appena l'11,6%: meno della metà. Sono dati Istat, e Sergi…"
         }
       ]
     },
