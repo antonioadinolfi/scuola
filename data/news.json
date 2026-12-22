@@ -1,14 +1,20 @@
 {
-  "updatedAt": "2026-12-22T15:40:12+00:00",
+  "updatedAt": "2026-12-22T21:17:01+00:00",
   "feeds": [
     {
       "source": "CNR",
       "items": [
         {
-          "title": "Batterie agli ioni di litio, il machine learning aiuta a capire il degrado degli anodi al silicio",
-          "link": "https://www.cnr.it/it/news/14929/batterie-agli-ioni-di-litio-il-machine-learning-aiuta-a-capire-il-degrado-degli-anodi-al-silicio",
-          "pubDate": "Mon, 21 Dec 2026 16:30:01 +0100",
-          "description": "21/12/2026 . Un nuovo metodo computazionale sviluppato da Cnr Nano, Università di Modena e Reggio Emilia ed EPFL combina fisica quantistica e intelligenza artif…"
+          "title": "Scomparsa di Luigi Donato: il ricordo della direttrice di CNR-IN Michela Fagiolini",
+          "link": "https://www.cnr.it/it/news/14935/scomparsa-di-luigi-donato-il-ricordo-della-direttrice-di-cnr-in-michela-fagiolini",
+          "pubDate": "Tue, 22 Dec 2026 15:38:51 +0100",
+          "description": "22/12/2026 . Di seguito il messaggio di cordoglio di Michela Fagiolini, direttrice dell'Istituto di neuroscience del Cnr, per la scomparsa di Luigi Donato"
+        },
+        {
+          "title": "Scuola e Ricerca: il public engagement per la cultura scientifica del futuro. Al via la seconda edizione",
+          "link": "https://www.cnr.it/it/news/14928/scuola-e-ricerca-il-public-engagement-per-la-cultura-scientifica-del-futuro-al-via-la-seconda-edizione",
+          "pubDate": "Mon, 21 Dec 2026 12:19:45 +0100",
+          "description": "21/12/2026 . Dal 2 al 5 maggio 2027, a San Vincenzo (Livorno), si svolgerà la seconda conferenza nazionale promossa da CNR, INFN, INAF e INGV per rafforzare il…"
         },
         {
           "title": "Primi abitanti della Sicilia, UniPa guida il progetto PRIN 2026 FIRST-SICILY",
@@ -17,10 +23,10 @@
           "description": "21/12/2026 . Oltre 1,3 milioni di euro per studiare l’arrivo di Homo sapiens nell’isola. Il progetto riunisce cinque unità di ricerca coordinate da ricercatrici…"
         },
         {
-          "title": "Scuola e Ricerca: il public engagement per la cultura scientifica del futuro. Al via la seconda edizione",
-          "link": "https://www.cnr.it/it/news/14928/scuola-e-ricerca-il-public-engagement-per-la-cultura-scientifica-del-futuro-al-via-la-seconda-edizione",
-          "pubDate": "Mon, 21 Dec 2026 12:19:45 +0100",
-          "description": "21/12/2026 . Dal 2 al 5 maggio 2027, a San Vincenzo (Livorno), si svolgerà la seconda conferenza nazionale promossa da CNR, INFN, INAF e INGV per rafforzare il…"
+          "title": "Batterie agli ioni di litio, il machine learning aiuta a capire il degrado degli anodi al silicio",
+          "link": "https://www.cnr.it/it/news/14929/batterie-agli-ioni-di-litio-il-machine-learning-aiuta-a-capire-il-degrado-degli-anodi-al-silicio",
+          "pubDate": "Mon, 21 Dec 2026 16:30:01 +0100",
+          "description": "21/12/2026 . Un nuovo metodo computazionale sviluppato da Cnr Nano, Università di Modena e Reggio Emilia ed EPFL combina fisica quantistica e intelligenza artif…"
         },
         {
           "title": "CNR - ISMAR sviluppa e testa nuovi metodi per la mappatura e la raccolta dei rifiuti marini dai fondali",
@@ -33,12 +39,6 @@
           "link": "https://www.cnr.it/it/news/14925/endometriosi-dal-sangue-mestruale-una-nuova-prospettiva-per-la-diagnosi-precoce",
           "pubDate": "Fri, 18 Dec 2026 16:52:02 +0100",
           "description": "18/12/2026 . Il progetto SELENE (Screening Evidence-based su Lab-on-chip per l’Esame Noninvasivo dell’Endometriosi) nasce con l’obiettivo di sviluppare una stra…"
-        },
-        {
-          "title": "Pianificazione urbana e prospettive di genere: il contributo del Cnr-Iridis all'alta formazione per città e territori inclusivi",
-          "link": "https://www.cnr.it/it/news/14923/pianificazione-urbana-e-prospettive-di-genere-il-contributo-del-cnr-iridis-all-alta-formazione-per-citta-e-territori-inclusivi",
-          "pubDate": "Fri, 18 Dec 2026 12:36:57 +0100",
-          "description": "18/12/2026 . Sono aperte le candidature alla quinta edizione del Master universitario di II livello \"Città di genere. Metodi e tecniche di pianificazione e prog…"
         }
       ]
     },
@@ -87,40 +87,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Cede il controsoffitto di un bagno a scuola, nessun ferito. Gli studenti: “Solo una pura fatalità ha evitato una tragedia”",
-          "link": "https://www.orizzontescuola.it/cede-il-controsoffitto-di-un-bagno-a-scuola-nessun-ferito-gli-studenti-solo-una-pura-fatalita-ha-evitato-una-tragedia/",
-          "pubDate": "Tue, 22 Dec 2026 15:34:28 +0000",
-          "description": "Questa mattina, 22 dicembre, verso le 11, in un liceo di Milano c'è stato il cedimento del controsoffitto di un bagno al secondo piano. Nessuno è, per fortuna,…"
+          "title": "Non solo informatica e intelligenza artificiale: agricoltura, edilizia, sanità e assistenza tra i settori con la maggiore crescita occupazionale. Quali prospettive",
+          "link": "https://www.orizzontescuola.it/non-solo-informatica-e-intelligenza-artificiale-agricoltura-edilizia-sanita-e-assistenza-tra-i-settori-con-la-maggiore-crescita-occupazionale-quali-prospettive/",
+          "pubDate": "Tue, 22 Dec 2026 20:57:05 +0000",
+          "description": "Se gli specialisti informatici e dell'intelligenza artificiale occupano le prime posizioni per velocità di crescita, il maggior numero di nuovi posti di lavoro…"
         },
         {
-          "title": "Premi nazionali eTwinning 2026, dieci progetti vincitori dall’infanzia alle superiori. Voucher alle scuole per l’acquisto di materiale didattico",
-          "link": "https://www.orizzontescuola.it/premi-nazionali-etwinning-2026-dieci-progetti-vincitori-dallinfanzia-alle-superiori-voucher-alle-scuole-per-lacquisto-di-materiale-didattico/",
-          "pubDate": "Tue, 22 Dec 2026 15:34:02 +0000",
-          "description": "Sono stati annunciati i vincitori dei Premi nazionali eTwinning 2026, i riconoscimenti assegnati ai migliori progetti di collaborazione internazionale realizzat…"
+          "title": "Manovra 2027, sì della Camera con 210 voti favorevoli e 139 contrari: ora tocca al Senato",
+          "link": "https://www.orizzontescuola.it/manovra-2027-si-della-camera-con-210-voti-favorevoli-e-139-contrari-ora-tocca-al-senato/",
+          "pubDate": "Tue, 22 Dec 2026 20:54:22 +0000",
+          "description": "La Camera dei deputati ha dato il via libera alla Manovra 2027, con 210 voti favorevoli e 139 contrari. Il testo ora passa al Senato per la seconda lettura. L'a…"
         },
         {
-          "title": "Compiti di Natale fuori schema: Enrico Galiano propone 11 tracce creative tra memoria familiare e scrittura creativa",
-          "link": "https://www.orizzontescuola.it/compiti-di-natale-fuori-schema-enrico-galiano-propone-11-tracce-creative-tra-memoria-familiare-e-scrittura-creativa/",
-          "pubDate": "Tue, 22 Dec 2026 15:30:29 +0000",
-          "description": "Con l’avvicinarsi delle vacanze di Natale si riapre puntualmente il confronto sui compiti scolastici. Se molti docenti scelgono di non assegnarne affatto — conc…"
+          "title": "La Newsletter di “Gestire la scuola”: ore 8 e 30 del mattino nella tua e-mail le notizie utili a Dirigenti, collaboratori del DS, DSGA e segreterie",
+          "link": "https://www.orizzontescuola.it/la-newsletter-plus-ore-8-del-mattino-nella-tua-e-mail-lo-strumento-di-lavoro-per-chi-gestisce-la-scuola/",
+          "pubDate": "Tue, 22 Dec 2026 20:28:42 +0000",
+          "description": "Dal lunedì al venerdì (possibili edizioni straordinarie il sabato e la domenica), ricevi nella tua casella di posta elettronica gli aggiornamenti quotidiani. Di…"
         },
         {
-          "title": "Docenti, sei giorni di ferie per motivi personali o familiari durante le lezioni: il dirigente può negarle se la sostituzione comporta costi. Aggiornato alla sentenza Tribunale di Taranto n. 1559/2025",
-          "link": "https://www.orizzontescuola.it/docenti-sei-giorni-di-ferie-per-motivi-personali-o-familiari-durante-le-lezioni-il-dirigente-puo-negarle-se-la-sostituzione-comporta-costi-normativa-e-sentenze/",
-          "pubDate": "Tue, 22 Dec 2026 15:29:00 +0000",
-          "description": "Un docente ha necessità di assentarsi mentre le lezioni sono regolarmente in corso. Le ragioni sono personali o familiari, vengono rappresentate nella domanda e…"
+          "title": "Iscrizioni studenti superiori 2027/2028, arrivano i licei tecnologici e professionali. Nuovi quadri orari già dalle classi prime e seconde. Tutti gli indirizzi",
+          "link": "https://www.orizzontescuola.it/iscrizioni-studenti-superiori-2027-2028-arrivano-i-licei-tecnologici-e-professionali-nuovi-quadri-orari-gia-dalle-classi-prime-e-seconde-tutti-gli-indirizzi/",
+          "pubDate": "Tue, 22 Dec 2026 20:20:22 +0000",
+          "description": "La riforma dei licei tecnologici interessa già le classi prime e seconde del prossimo anno scolastico. L'articolo Iscrizioni studenti superiori 2027/2028, arriv…"
         },
         {
-          "title": "Concorso docenti 2027, manuale Studio Rapido AGGIORNATO. Aggiornamenti gratuiti e simulatore online incluso",
-          "link": "https://www.orizzontescuola.it/concorso-docenti-2027-arriva-il-nuovo-manuale-studio-rapido-normativa-aggiornata-lezione-simulata-e-simulatore-online-incluso/",
-          "pubDate": "Tue, 22 Dec 2026 15:05:16 +0000",
-          "description": "Pubblicati i bandi per Infanzia-Primaria (scopri i posti messi a bando) e Secondaria I e II grado (scopri i posti messi a bando) Preparati con noi Un programma…"
+          "title": "Iscrizioni studenti 2027/2028, cambiano i criteri di formazione delle classi per gli alunni stranieri: due anni di infanzia e tre anni di frequenza scolastica. Quando intervengono gli Uffici territoriali",
+          "link": "https://www.orizzontescuola.it/iscrizioni-studenti-2027-2028-cambiano-i-criteri-di-formazione-delle-classi-per-gli-alunni-stranieri-due-anni-di-infanzia-e-tre-anni-di-frequenza-scolastica-quando-intervengono-gli-uffici-territori/",
+          "pubDate": "Tue, 22 Dec 2026 20:13:12 +0000",
+          "description": "La circolare ministeriale sulle iscrizioni recepisce le disposizioni dell'articolo 13 del decreto-legge 170/2026, convertito nella legge 219/2026, finalizzate a…"
         },
         {
-          "title": "Il Collegio 10, i ragazzi di oggi catapultati nel 2006 senza cellulari e social, tra prime piattaforme online ed esami di riparazione",
-          "link": "https://www.orizzontescuola.it/il-collegio-10-i-ragazzi-di-oggi-catapultati-nel-2006-senza-cellulari-e-social-tra-prime-piattaforme-online-ed-esami-di-riparazione/",
-          "pubDate": "Tue, 22 Dec 2026 14:50:01 +0000",
-          "description": "Niente smartphone, niente social, niente comodità di oggi: per 20 ragazzi tra i 14 e i 17 anni l'orologio torna indietro fino al 2006. Da oggi, 22 dicembre, Il…"
+          "title": "Iscrizioni studenti scuola media 2027/2028, arriva il latino facoltativo: un’ora aggiuntiva dalle classi seconde. Orari e percorsi musicali",
+          "link": "https://www.orizzontescuola.it/iscrizioni-studenti-scuola-media-2027-2028-arriva-il-latino-facoltativo-unora-aggiuntiva-dalle-classi-seconde-orari-e-percorsi-musicali/",
+          "pubDate": "Tue, 22 Dec 2026 20:00:56 +0000",
+          "description": "Il latino entra nella scuola secondaria di primo grado a partire dall'anno scolastico 2027/2028. La novità è contenuta nella circolare ministeriale sulle iscriz…"
         }
       ]
     },
