@@ -21,6 +21,8 @@ feed non deve far fallire il job GitHub Actions.
 import json
 import re
 import sys
+import unicodedata
+from html import unescape
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -78,6 +80,34 @@ def strip_html(text):
     return WHITESPACE_RE.sub(" ", no_tags).strip()
 
 
+def normalize_text(text):
+    """Clean editorial text, preserving links and meaningful Unicode symbols."""
+    text = unescape(text or "")
+    # Repair reversible UTF-8/Latin-1 or Windows-1252 mojibake locally.
+    # A non-breaking space may already have been collapsed in cached titles.
+    text = re.sub(r"Ã (?=\s)", "à ", text)
+    pattern = r"(?:[ÃÂ][\u0080-\u00bf€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]|â[\u0080-\u00bf€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]{2})"
+    def repair(match):
+        value = match.group()
+        for encoding in ("cp1252", "latin-1"):
+            try:
+                return value.encode(encoding).decode("utf-8")
+            except UnicodeError:
+                pass
+        return value
+    text = re.sub(pattern, repair, text)
+    # Restrict compatibility normalization to stylized mathematical letters
+    # and digits; preserve superscripts, fractions and other scientific notation.
+    text = "".join(
+        unicodedata.normalize("NFKC", c)
+        if 0x1D400 <= ord(c) <= 0x1D7FF or 0xFF01 <= ord(c) <= 0xFF5E
+        else c for c in text
+    )
+    text = unicodedata.normalize("NFC", text)
+    text = text.translate(dict.fromkeys(map(ord, "\u200b\ufeff\u00ad")))
+    return WHITESPACE_RE.sub(" ", text).strip()
+
+
 def truncate(text, max_chars):
     if len(text) <= max_chars:
         return text
@@ -99,10 +129,10 @@ def parse_rss(xml_bytes):
     if items:
         parsed = []
         for item in items[:MAX_ITEMS_PER_FEED]:
-            title = (item.findtext("title") or "").strip()
+            title = normalize_text(item.findtext("title"))
             link = (item.findtext("link") or "").strip()
             pub_date = (item.findtext("pubDate") or "").strip()
-            description = strip_html(item.findtext("description") or "")
+            description = normalize_text(strip_html(item.findtext("description") or ""))
             if not title or not link:
                 continue
             parsed.append({
@@ -119,11 +149,11 @@ def parse_rss(xml_bytes):
     entries = root.findall("atom:entry", ns)
     parsed = []
     for entry in entries[:MAX_ITEMS_PER_FEED]:
-        title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
+        title = normalize_text(entry.findtext("atom:title", default="", namespaces=ns))
         link_el = entry.find("atom:link", ns)
         link = link_el.get("href", "").strip() if link_el is not None else ""
         pub_date = (entry.findtext("atom:updated", default="", namespaces=ns) or "").strip()
-        description = strip_html(entry.findtext("atom:summary", default="", namespaces=ns) or "")
+        description = normalize_text(strip_html(entry.findtext("atom:summary", default="", namespaces=ns) or ""))
         if not title or not link:
             continue
         parsed.append({
@@ -165,7 +195,7 @@ def cnr_news():
     zone = ZoneInfo("Europe/Rome")
     for i, m in enumerate(matches):
         url = urljoin(base, unescape(m[1]))
-        title = unescape(strip_html(m[2])).strip()
+        title = normalize_text(strip_html(m[2]))
         if not url.startswith(base + "/") or not title or url in result:
             continue
         end = matches[i+1].start() if i+1 < len(matches) else len(page)
@@ -209,12 +239,27 @@ def main():
                 except (OSError, ValueError) as exc:
                     log(f"[warn] CNR: pagina non disponibile ({exc})")
 
+        # Also clean cached items when a remote source is unavailable.
+        items = [
+            {**item, "title": normalize_text(item.get("title")),
+             "description": truncate(normalize_text(item.get("description")), DESCRIPTION_MAX_CHARS)}
+            for item in items
+        ]
         result_feeds.append({"source": source, "items": items})
 
     output = {
         "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "feeds": result_feeds,
     }
+
+    # Keep the published timestamp stable when the actual content is unchanged.
+    try:
+        previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        if previous.get("feeds") == result_feeds and previous.get("updatedAt"):
+            log("[info] contenuti invariati: cache e timestamp preservati.")
+            return 0
+    except (OSError, ValueError):
+        pass
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(
