@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:22:43+00:00",
+  "updatedAt": "2026-12-22T15:40:12+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -8,37 +8,37 @@
           "title": "Batterie agli ioni di litio, il machine learning aiuta a capire il degrado degli anodi al silicio",
           "link": "https://www.cnr.it/it/news/14929/batterie-agli-ioni-di-litio-il-machine-learning-aiuta-a-capire-il-degrado-degli-anodi-al-silicio",
           "pubDate": "Mon, 21 Dec 2026 16:30:01 +0100",
-          "description": "21/12/2026 . Un nuovo metodo computazionale sviluppato da Cnr Nano, Università di Modena e Reggio Emilia ed EPFL combina fisica quantistica e intelligenz…"
+          "description": "21/12/2026 . Un nuovo metodo computazionale sviluppato da Cnr Nano, Università di Modena e Reggio Emilia ed EPFL combina fisica quantistica e intelligenza artif…"
+        },
+        {
+          "title": "Primi abitanti della Sicilia, UniPa guida il progetto PRIN 2026 FIRST-SICILY",
+          "link": "https://www.cnr.it/it/news/14932/primi-abitanti-della-sicilia-unipa-guida-il-progetto-prin-2026-first-sicily",
+          "pubDate": "Tue, 22 Dec 2026 11:58:10 +0100",
+          "description": "21/12/2026 . Oltre 1,3 milioni di euro per studiare l’arrivo di Homo sapiens nell’isola. Il progetto riunisce cinque unità di ricerca coordinate da ricercatrici…"
         },
         {
           "title": "Scuola e Ricerca: il public engagement per la cultura scientifica del futuro. Al via la seconda edizione",
           "link": "https://www.cnr.it/it/news/14928/scuola-e-ricerca-il-public-engagement-per-la-cultura-scientifica-del-futuro-al-via-la-seconda-edizione",
           "pubDate": "Mon, 21 Dec 2026 12:19:45 +0100",
-          "description": "21/12/2026 . Dal 2 al 5 maggio 2027, a San Vincenzo (Livorno), si svolgerà la seconda conferenza nazionale promossa da CNR, INFN, INAF e INGV per rafforz…"
+          "description": "21/12/2026 . Dal 2 al 5 maggio 2027, a San Vincenzo (Livorno), si svolgerà la seconda conferenza nazionale promossa da CNR, INFN, INAF e INGV per rafforzare il…"
+        },
+        {
+          "title": "CNR - ISMAR sviluppa e testa nuovi metodi per la mappatura e la raccolta dei rifiuti marini dai fondali",
+          "link": "https://www.cnr.it/it/news/14934/cnr-ismar-sviluppa-e-testa-nuovi-metodi-per-la-mappatura-e-la-raccolta-dei-rifiuti-marini-dai-fondali",
+          "pubDate": "Tue, 22 Dec 2026 11:46:38 +0100",
+          "description": "21/12/2026 . In un nuovo articolo pubblicato su Journal of Hazardous Materials Advances (https://doi.org/10.1016/j.hazadv.2026.101858) da un gruppo di ricercato…"
         },
         {
           "title": "Endometriosi: dal sangue mestruale una nuova prospettiva per la diagnosi precoce",
           "link": "https://www.cnr.it/it/news/14925/endometriosi-dal-sangue-mestruale-una-nuova-prospettiva-per-la-diagnosi-precoce",
           "pubDate": "Fri, 18 Dec 2026 16:52:02 +0100",
-          "description": "18/12/2026 . Il progetto SELENE (Screening Evidence-based su Lab-on-chip per l’Esame Noninvasivo dell’Endometriosi) nasce con l’obie…"
+          "description": "18/12/2026 . Il progetto SELENE (Screening Evidence-based su Lab-on-chip per l’Esame Noninvasivo dell’Endometriosi) nasce con l’obiettivo di sviluppare una stra…"
         },
         {
           "title": "Pianificazione urbana e prospettive di genere: il contributo del Cnr-Iridis all'alta formazione per città e territori inclusivi",
           "link": "https://www.cnr.it/it/news/14923/pianificazione-urbana-e-prospettive-di-genere-il-contributo-del-cnr-iridis-all-alta-formazione-per-citta-e-territori-inclusivi",
           "pubDate": "Fri, 18 Dec 2026 12:36:57 +0100",
-          "description": "18/12/2026 . Sono aperte le candidature alla quinta edizione del Master universitario di II livello \"Città di genere. Metodi e tecniche di pianificazione…"
-        },
-        {
-          "title": "L'aliante sottomarino \"Teresa\" del CNR-ISMAR completa una nuova missione nel Mediterraneo occidentale",
-          "link": "https://www.cnr.it/it/news/14922/l-aliante-sottomarino-teresa-del-cnr-ismar-completa-una-nuova-missione-nel-mediterraneo-occidentale",
-          "pubDate": "Fri, 18 Dec 2026 13:01:21 +0100",
-          "description": "18/12/2026 . Si è conclusa con successo una nuova missione del glider Teresa, il veicolo autonomo subacqueo del CNR-ISMAR impegnato nel program…"
-        },
-        {
-          "title": "Christmas Lecture CNR-IRSA 2026: a 50 anni dalla Legge Merli, cosa è cambiato e cosa resta attuale",
-          "link": "https://www.cnr.it/it/news/14887/christmas-lecture-cnr-irsa-2026-a-50-anni-dalla-legge-merli-cosa-e-cambiato-e-cosa-resta-attuale",
-          "pubDate": "Wed, 09 Dec 2026 15:11:32 +0100",
-          "description": "18/12/2026 . Anche nel 2026 il CNR-IRSA rinnova l’appuntamento con la Christmas Lecture, l’iniziativa annuale dedicata all’approfondimento e a…"
+          "description": "18/12/2026 . Sono aperte le candidature alla quinta edizione del Master universitario di II livello \"Città di genere. Metodi e tecniche di pianificazione e prog…"
         }
       ]
     },
@@ -87,40 +87,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Lo studente consegna un elaborato impeccabile, ma non sa spiegare ciò che ha scritto. Intelligenza artificiale e il rischio di delegare il pensiero",
-          "link": "https://www.orizzontescuola.it/lo-studente-consegna-un-elaborato-impeccabile-ma-non-sa-spiegare-cio-che-ha-scritto-intelligenza-artificiale-e-il-rischio-di-delegare-il-pensiero/",
-          "pubDate": "Tue, 22 Dec 2026 03:16:00 +0000",
-          "description": "Nel numero di dicembre 2026 della rivista internazionale CADMUS, Piero Dominici propone una riflessione sulle conseguenze epistemologiche dell'intelligenza arti…"
+          "title": "Cede il controsoffitto di un bagno a scuola, nessun ferito. Gli studenti: “Solo una pura fatalità ha evitato una tragedia”",
+          "link": "https://www.orizzontescuola.it/cede-il-controsoffitto-di-un-bagno-a-scuola-nessun-ferito-gli-studenti-solo-una-pura-fatalita-ha-evitato-una-tragedia/",
+          "pubDate": "Tue, 22 Dec 2026 15:34:28 +0000",
+          "description": "Questa mattina, 22 dicembre, verso le 11, in un liceo di Milano c'è stato il cedimento del controsoffitto di un bagno al secondo piano. Nessuno è, per fortuna,…"
         },
         {
-          "title": "Caro biglietti per Natale, la protesta degli studenti fuori sede a Termini: “Il diritto a tornare a casa non è tutelato”",
-          "link": "https://www.orizzontescuola.it/caro-biglietti-per-natale-la-protesta-degli-studenti-fuori-sede-a-termini-il-diritto-a-tornare-a-casa-non-e-tutelato/",
-          "pubDate": "Mon, 21 Dec 2026 19:59:17 +0000",
-          "description": "Puntuale come ogni vigilia di Natale, il rientro verso casa si trasforma in un salasso per migliaia di studenti e lavoratori fuori sede. A riaccendere i riflett…"
+          "title": "Premi nazionali eTwinning 2026, dieci progetti vincitori dall’infanzia alle superiori. Voucher alle scuole per l’acquisto di materiale didattico",
+          "link": "https://www.orizzontescuola.it/premi-nazionali-etwinning-2026-dieci-progetti-vincitori-dallinfanzia-alle-superiori-voucher-alle-scuole-per-lacquisto-di-materiale-didattico/",
+          "pubDate": "Tue, 22 Dec 2026 15:34:02 +0000",
+          "description": "Sono stati annunciati i vincitori dei Premi nazionali eTwinning 2026, i riconoscimenti assegnati ai migliori progetti di collaborazione internazionale realizzat…"
         },
         {
-          "title": "Manovra 2027, via libera della Camera: salvati quasi 7mila posti per docenti e ATA, buono paritarie 1500 euro fino al 2029, fondo per acquisto strumenti musicali nei conservatori",
-          "link": "https://www.orizzontescuola.it/manovra-2027-via-libera-della-camera-salvati-quasi-7mila-posti-buono-paritarie-1500-euro-fino-al-2029-piu-fondi-al-benessere-psicologico-fondo-per-acquisto-strumenti-musicali-nei-conservatori/",
-          "pubDate": "Mon, 21 Dec 2026 19:50:21 +0000",
-          "description": "Via libera, da parte della Camera dei Deputati, al disegno di legge sulla Manovra 2027. C'è l'ok alla fiducia sull'articolo 1 del provvedimento. I voti favorevo…"
+          "title": "Compiti di Natale fuori schema: Enrico Galiano propone 11 tracce creative tra memoria familiare e scrittura creativa",
+          "link": "https://www.orizzontescuola.it/compiti-di-natale-fuori-schema-enrico-galiano-propone-11-tracce-creative-tra-memoria-familiare-e-scrittura-creativa/",
+          "pubDate": "Tue, 22 Dec 2026 15:30:29 +0000",
+          "description": "Con l’avvicinarsi delle vacanze di Natale si riapre puntualmente il confronto sui compiti scolastici. Se molti docenti scelgono di non assegnarne affatto — conc…"
         },
         {
-          "title": "“Rispettare gli altri senza rinunciare a far rispettare se stessi”: come educare i bambini a riconoscere i limiti altrui e i propri",
-          "link": "https://www.orizzontescuola.it/rispettare-gli-altri-senza-rinunciare-a-far-rispettare-se-stessi-come-educare-i-bambini-a-riconoscere-i-limiti-altrui-e-i-propri/",
-          "pubDate": "Mon, 21 Dec 2026 18:42:57 +0000",
-          "description": "Insegnare ai più piccoli a rispettare gli altri è un obiettivo educativo condiviso, ma da solo rischia di essere incompleto. A sottolinearlo è la pedagogista Ma…"
+          "title": "Docenti, sei giorni di ferie per motivi personali o familiari durante le lezioni: il dirigente può negarle se la sostituzione comporta costi. Aggiornato alla sentenza Tribunale di Taranto n. 1559/2025",
+          "link": "https://www.orizzontescuola.it/docenti-sei-giorni-di-ferie-per-motivi-personali-o-familiari-durante-le-lezioni-il-dirigente-puo-negarle-se-la-sostituzione-comporta-costi-normativa-e-sentenze/",
+          "pubDate": "Tue, 22 Dec 2026 15:29:00 +0000",
+          "description": "Un docente ha necessità di assentarsi mentre le lezioni sono regolarmente in corso. Le ragioni sono personali o familiari, vengono rappresentate nella domanda e…"
         },
         {
-          "title": "Concorso scuola 2027, a cosa fare attenzione per la compilazione della domanda. QUESTION TIME con Varengo (Cisl Scuola) LIVE Martedì 22 dicembre alle 14:30",
-          "link": "https://www.orizzontescuola.it/concorso-scuola-2027-a-cosa-fare-attenzione-per-la-compilazione-della-domanda-question-time-con-varengo-cisl-scuola-live-martedi-22-dicembre-alle-1430/",
-          "pubDate": "Mon, 21 Dec 2026 18:20:41 +0000",
-          "description": "I bandi del concorso scuola 2027 sono su inPA dall'11 dicembre scorso, con domande fino alle 23:59 del 30 dicembre, ma la partita che la Cisl Scuola aveva apert…"
+          "title": "Concorso docenti 2027, manuale Studio Rapido AGGIORNATO. Aggiornamenti gratuiti e simulatore online incluso",
+          "link": "https://www.orizzontescuola.it/concorso-docenti-2027-arriva-il-nuovo-manuale-studio-rapido-normativa-aggiornata-lezione-simulata-e-simulatore-online-incluso/",
+          "pubDate": "Tue, 22 Dec 2026 15:05:16 +0000",
+          "description": "Pubblicati i bandi per Infanzia-Primaria (scopri i posti messi a bando) e Secondaria I e II grado (scopri i posti messi a bando) Preparati con noi Un programma…"
         },
         {
-          "title": "Privacy a scuola, inviato ai genitori il verbale di scrutinio con voti e dati sulla salute degli altri alunni: sanzione di 6mila euro del Garante",
-          "link": "https://www.orizzontescuola.it/privacy-a-scuola-inviato-ai-genitori-il-verbale-di-scrutinio-con-voti-e-dati-sulla-salute-degli-altri-alunni-sanzione-di-6mila-euro-del-garante/",
-          "pubDate": "Mon, 21 Dec 2026 17:29:02 +0000",
-          "description": "Una scuola ha trasmesso ai genitori di uno studente, in risposta a una richiesta di accesso agli atti, il verbale integrale dello scrutinio, contenente voti, cr…"
+          "title": "Il Collegio 10, i ragazzi di oggi catapultati nel 2006 senza cellulari e social, tra prime piattaforme online ed esami di riparazione",
+          "link": "https://www.orizzontescuola.it/il-collegio-10-i-ragazzi-di-oggi-catapultati-nel-2006-senza-cellulari-e-social-tra-prime-piattaforme-online-ed-esami-di-riparazione/",
+          "pubDate": "Tue, 22 Dec 2026 14:50:01 +0000",
+          "description": "Niente smartphone, niente social, niente comodità di oggi: per 20 ragazzi tra i 14 e i 17 anni l'orologio torna indietro fino al 2006. Da oggi, 22 dicembre, Il…"
         }
       ]
     },
