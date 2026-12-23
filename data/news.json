@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T17:05:49+00:00",
+  "updatedAt": "2026-12-23T22:41:57+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -46,6 +46,12 @@
       "source": "Liceo Cortese",
       "items": [
         {
+          "title": "Buon Natale e Felice Anno Nuovo",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/23/buon-natale-e-felice-anno-nuovo/",
+          "pubDate": "Wed, 23 Dec 2026 21:51:34 +0000",
+          "description": "In occasione delle festività, l’Istituto rivolge a tutta la comunità scolastica i più sentiti auguri di Buon Natale e Felice Anno Nuovo, accompagnati dal messag…"
+        },
+        {
           "title": "INCONTRO CON L’AUTORE",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/20/incontro-con-lautore/",
           "pubDate": "Sun, 20 Dec 2026 09:21:11 +0000",
@@ -74,12 +80,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/17/robicor-con-la-1bcr/",
           "pubDate": "Thu, 17 Dec 2026 19:29:35 +0000",
           "description": "La classe 1B Coding e Robotica si è cimentata nella prima fase della gara interna RobiCor. La gara è stata divisa in due parti: la prima, appena svolta, è stata…"
-        },
-        {
-          "title": "ORA DEL CODICE – Coding e Game Design: la sfida della 5DSA",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/17/ora-del-codice-coding-e-game-design-la-sfida-della-5dsa/",
-          "pubDate": "Thu, 17 Dec 2026 19:16:30 +0000",
-          "description": "L’ora del codice ha rappresentato un momento di grande entusiasmo per gli studenti della classe 5DSA, i quali hanno realizzato un piccolo videogioco web‑based.…"
         }
       ]
     },
@@ -87,40 +87,40 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Fondo 0-6, quasi 289 milioni per nidi e scuole dell’infanzia. Ecco quanto spetta a ogni Regione. Decreto",
-          "link": "https://www.orizzontescuola.it/fondo-0-6-quasi-289-milioni-per-nidi-e-scuole-dellinfanzia-ecco-quanto-spetta-a-ogni-regione-decreto/",
-          "pubDate": "Wed, 23 Dec 2026 16:45:09 +0000",
-          "description": "Fondo 0-6: per il 2026 lo Stato mette sul tavolo quasi 289 milioni di euro per i servizi educativi per l'infanzia, come i nidi, e per le scuole dell'infanzia. I…"
+          "title": "Legge sul consenso informato, Valditara: “Nessun divieto all’educazione effettiva. Anzi, l’abbiamo resa obbligatoria noi”",
+          "link": "https://www.orizzontescuola.it/legge-sul-consenso-informato-valditara-nessun-divieto-alleducazione-effettiva-anzi-labbiamo-resa-obbligatoria-noi/",
+          "pubDate": "Wed, 23 Dec 2026 19:51:20 +0000",
+          "description": "\"Sarebbe assai grave se il referendum sul consenso informato avesse ad oggetto l’educazione affettiva: nella legge quei termini non compaiono mai\". L'articolo L…"
         },
         {
-          "title": "Licei con curvatura biomedica, autorizzata la prosecuzione della sperimentazione per altri tre anni dal 2027/28. Decreto",
-          "link": "https://www.orizzontescuola.it/biologia-con-curvatura-biomedica-autorizzata-la-prosecuzione-della-sperimentazione-per-altri-tre-anni-dal-2027-28-decreto/",
-          "pubDate": "Wed, 23 Dec 2026 16:28:22 +0000",
-          "description": "Il Ministero dell'Istruzione e del Merito ha autorizzato la prosecuzione, per un ulteriore triennio a decorrere dall'anno scolastico 2027/2028, della sperimenta…"
-        },
-        {
-          "title": "Sei pozzi geotermici per combattere il freddo in classe: da Pisa la svolta energetica per la scuola",
-          "link": "https://www.orizzontescuola.it/sei-pozzi-geotermici-per-combattere-il-freddo-in-classe-da-pisa-la-svolta-energetica-per-la-scuola/",
-          "pubDate": "Wed, 23 Dec 2026 16:24:50 +0000",
-          "description": "A Pisa una scuola dell'infanzia sarà il laboratorio a cielo aperto per testare il futuro energetico dell'edilizia pubblica. A partire dal mese di gennaio prende…"
-        },
-        {
-          "title": "Congedo parentale, come si conteggiano sabati, domeniche e festivi tra ferie e altre assenze. Circolare INPS con esempi",
-          "link": "https://www.orizzontescuola.it/congedo-parentale-come-si-conteggiano-sabati-domeniche-e-festivi-tra-ferie-e-altre-assenze-circolare-inps-con-esempi/",
-          "pubDate": "Wed, 23 Dec 2026 16:18:51 +0000",
-          "description": "Con la circolare n. 130 del 23 dicembre 2026, l'INPS fornisce chiarimenti sui criteri di computo e indennizzo dei periodi di congedo parentale previsti dagli ar…"
-        },
-        {
-          "title": "Sospesa per 5 giorni la studentessa che registrò di nascosto la docente che criticava il governo. La famiglia farà ricorso",
+          "title": "Sospesa per 5 giorni dopo aver registrato la docente che criticava il governo, la famiglia farà ricorso. Valditara: “Non va punito chi documenta violazioni”",
           "link": "https://www.orizzontescuola.it/sospesa-per-5-giorni-la-studentessa-che-registro-di-nascosto-la-docente-che-criticava-il-governo-la-famiglia-fara-ricorso/",
-          "pubDate": "Wed, 23 Dec 2026 15:50:56 +0000",
+          "pubDate": "Wed, 23 Dec 2026 19:50:56 +0000",
           "description": "Cinque giorni di sospensione. È la decisione presa nei confronti della studentessa di un liceo in provincia di Foggia che a novembre aveva registrato di nascost…"
         },
         {
-          "title": "“L’Agenda delle scadenze” per Segreterie, DSGA e Dirigenti: dove la trovo? A cosa mi serve?",
-          "link": "https://www.orizzontescuola.it/lagenda-delle-scadenze-per-segreterie-dsga-e-dirigenti-dove-la-trovo-a-cosa-mi-serve/",
-          "pubDate": "Wed, 23 Dec 2026 15:00:38 +0000",
-          "description": "Cosa fa? Gli abbonati a “Gestire la scuola” hanno a loro disposizione una Agenda delle scadenze. Una pagina dedicata in cui troverete tutte le scadenze e gli ad…"
+          "title": "Iscrizioni studenti 2027-28, Valditara: “Tetto del 30% non esclude nessuno. le vere scuole ghetto sono quelle dove ci sono soltanto stranieri e che ricordano la segregazione dell’Alabama anni ’50”",
+          "link": "https://www.orizzontescuola.it/iscrizioni-studenti-2027-28-valditara-tetto-del-30-non-esclude-nessuno-le-vere-scuole-ghetto-sono-quelle-dove-ci-sono-soltanto-stranieri-e-che-ricordano-la-segregazione-dellalabama-ann/",
+          "pubDate": "Wed, 23 Dec 2026 19:48:57 +0000",
+          "description": "\"È evidente che noi non teniamo fuori dalla scuola nessuno: le vere scuole ghetto sono quelle dove gli italiani non vogliono andare e dove ci sono soltanto stra…"
+        },
+        {
+          "title": "Separazioni, lutti e difficoltà familiari possono ripercuotersi sulla vita scolastica. Perché alcuni studenti si bloccano in classe",
+          "link": "https://www.orizzontescuola.it/separazioni-lutti-e-difficolta-familiari-possono-ripercuotersi-sulla-vita-scolastica-perche-alcuni-studenti-si-bloccano-in-classe/",
+          "pubDate": "Wed, 23 Dec 2026 18:50:48 +0000",
+          "description": "Ne ha parlato Elisabetta Rita Pasqualetto, psicologa e psicoterapeuta, esperta di disagio psicologico, adolescenza e relazioni familiari, durante Scuola in asco…"
+        },
+        {
+          "title": "Allarme challenge social, almeno 45 morti e 142 feriti tra i giovanissimi. Quasi il 40% ha meno di 13 anni. Uno studio internazionale svela numeri choc: “È solo la punta dell’iceberg”",
+          "link": "https://www.orizzontescuola.it/allarme-challenge-sui-social-almeno-45-morti-e-142-feriti-tra-i-giovanissimi-quasi-il-40-ha-meno-di-13-anni-uno-studio-internazionale-svela-numeri-choc-e-solo-la-punta-delliceberg/",
+          "pubDate": "Wed, 23 Dec 2026 18:25:23 +0000",
+          "description": "Almeno 45 morti e 142 feriti tra bambini e adolescenti in tutto il mondo: è il bilancio delle sfide virali sui social media emerso da un nuovo studio condotto d…"
+        },
+        {
+          "title": "“Alle maestre lo stipendio dei docenti universitari”: Galimberti riapre il dibattito sulle retribuzioni e sul ruolo degli insegnanti nei vari gradi d’istruzione",
+          "link": "https://www.orizzontescuola.it/alle-maestre-lo-stipendio-dei-docenti-universitari-galimberti-riapre-il-dibattito-sulle-retribuzioni-e-sul-ruolo-degli-insegnanti-nei-vari-gradi-distruzione/",
+          "pubDate": "Wed, 23 Dec 2026 18:09:39 +0000",
+          "description": "“Alle maestre occorrerebbe dare lo stipendio dei professori universitari perché fanno un lavoro pazzesco”: è bastata questa frase del filosofo Umberto Galimbert…"
         }
       ]
     },
