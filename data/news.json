@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:41:57+00:00",
+  "updatedAt": "2026-12-24T05:29:48+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -87,6 +87,12 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "Buoni pasto per docenti e ATA, questione rinviata alla riapertura del tavolo contrattuale di gennaio",
+          "link": "https://www.orizzontescuola.it/buoni-pasto-per-docenti-e-ata-questione-rinviata-alla-riapertura-del-tavolo-contrattuale-di-gennaio/",
+          "pubDate": "Wed, 23 Dec 2026 23:00:14 +0000",
+          "description": "L'indicazione è stata fornita da Chiara Cozzetto, rappresentante della segreteria nazionale ANIEF, durante la diretta di Orizzonte Scuola del 16 dicembre, condo…"
+        },
+        {
           "title": "Legge sul consenso informato, Valditara: “Nessun divieto all’educazione effettiva. Anzi, l’abbiamo resa obbligatoria noi”",
           "link": "https://www.orizzontescuola.it/legge-sul-consenso-informato-valditara-nessun-divieto-alleducazione-effettiva-anzi-labbiamo-resa-obbligatoria-noi/",
           "pubDate": "Wed, 23 Dec 2026 19:51:20 +0000",
@@ -115,12 +121,6 @@
           "link": "https://www.orizzontescuola.it/allarme-challenge-sui-social-almeno-45-morti-e-142-feriti-tra-i-giovanissimi-quasi-il-40-ha-meno-di-13-anni-uno-studio-internazionale-svela-numeri-choc-e-solo-la-punta-delliceberg/",
           "pubDate": "Wed, 23 Dec 2026 18:25:23 +0000",
           "description": "Almeno 45 morti e 142 feriti tra bambini e adolescenti in tutto il mondo: è il bilancio delle sfide virali sui social media emerso da un nuovo studio condotto d…"
-        },
-        {
-          "title": "“Alle maestre lo stipendio dei docenti universitari”: Galimberti riapre il dibattito sulle retribuzioni e sul ruolo degli insegnanti nei vari gradi d’istruzione",
-          "link": "https://www.orizzontescuola.it/alle-maestre-lo-stipendio-dei-docenti-universitari-galimberti-riapre-il-dibattito-sulle-retribuzioni-e-sul-ruolo-degli-insegnanti-nei-vari-gradi-distruzione/",
-          "pubDate": "Wed, 23 Dec 2026 18:09:39 +0000",
-          "description": "“Alle maestre occorrerebbe dare lo stipendio dei professori universitari perché fanno un lavoro pazzesco”: è bastata questa frase del filosofo Umberto Galimbert…"
         }
       ]
     },
