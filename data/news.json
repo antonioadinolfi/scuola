@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:51:34+00:00",
+  "updatedAt": "2026-12-25T05:44:08+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -87,6 +87,12 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "Buon Natale al mondo della scuola. Non possiamo consegnare ai giovani la pace, l’uguaglianza e i diritti come traguardi da raggiungere domani: dobbiamo costruirli oggi",
+          "link": "https://www.orizzontescuola.it/buon-natale-al-mondo-della-scuola-non-possiamo-consegnare-ai-giovani-la-pace-luguaglianza-e-i-diritti-come-traguardi-da-raggiungere-domani-dobbiamo-costruirli-oggi/",
+          "pubDate": "Fri, 25 Dec 2026 05:00:39 +0000",
+          "description": "Rivolgere gli auguri di Natale dalle pagine di Orizzonte Scuola significa rivolgersi a una parte viva e fondamentale del Paese. Significa parlare a chi ogni gio…"
+        },
+        {
           "title": "Basta caldo estremo sui banchi: così il Ministero vuole triplicare i fondi per climatizzare le scuole",
           "link": "https://www.orizzontescuola.it/basta-caldo-estremo-sui-banchi-cosi-il-ministero-vuole-triplicare-i-fondi-per-climatizzare-le-scuole/",
           "pubDate": "Thu, 24 Dec 2026 18:10:11 +0000",
@@ -115,12 +121,6 @@
           "link": "https://www.orizzontescuola.it/giocattoli-importati-da-dove-arrivano-leuropa-spende-fuori-dallue-76-miliardi-in-testa-la-cina-poi-vietnam-e-regno-unito/",
           "pubDate": "Thu, 24 Dec 2026 16:30:59 +0000",
           "description": "Sotto l'albero, quest'anno, molti giocattoli arrivano da lontano. Nel 2025 l'Unione europea ha importato giocattoli dal resto del mondo per 7,6 miliardi di euro…"
-        },
-        {
-          "title": "Supplenze docenti 2026, bollettini natalizi da GPS: attenzione alla data della presa di servizio [AGGIORNATO]",
-          "link": "https://www.orizzontescuola.it/supplenze-docenti-ecco-i-bollettini-nomine-al-31-agosto-o-30-giugno-2027-in-aggiornamento/",
-          "pubDate": "Thu, 24 Dec 2026 15:51:36 +0000",
-          "description": "Supplenze docenti a.s. 2026/27: proseguono i bollettini dalle GPS, anche se i turni sono sempre meno numerosi. L'articolo Supplenze docenti 2026, bollettini nat…"
         }
       ]
     },
