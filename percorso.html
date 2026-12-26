@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Le unità di Informatica dalla prima alla quinta: contenuti, periodi, ripasso, corsi e laboratori delle classi del prof. Antonio Adinolfi.">
+<meta name="author" content="Antonio Adinolfi">
+<link rel="canonical" href="https://antonioadinolfiscuola.it/percorso.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Il mio percorso | Prof. Antonio Adinolfi">
+<meta property="og:description" content="Le unità di Informatica dalla prima alla quinta: contenuti, periodi, ripasso, corsi e laboratori delle classi del prof. Antonio Adinolfi.">
+<meta property="og:url" content="https://antonioadinolfiscuola.it/percorso.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://antonioadinolfiscuola.it/immagini/foto_adinolfi.jpg">
+<meta name="theme-color" content="#0d1b2e">
+<title>Il mio percorso | Prof. Antonio Adinolfi</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="design-system.css">
+<style>
+/* ============================================================
+   IL MIO PERCORSO — unità, periodi e ripasso per anno di corso
+   Fonte: Programmazione Dipartimentale di Informatica 2026/27.
+   Colori e caratteri da design-system.css, come la homepage.
+   Nessun login, nessun dato raccolto: la classe scelta è solo
+   nell'indirizzo (percorso.html#terza/ripasso).
+   ============================================================ */
+:root{color-scheme:light dark;--navy:var(--color-primary);--navy2:var(--color-primary-light);--gold:var(--color-accent);--gold2:var(--color-accent-light);
+--bg:light-dark(#f7f4ef,#0f1622);--paper:light-dark(#fff,#172233);--ink:light-dark(#171717,#ece8e1);--muted:light-dark(#5a5a5a,#a9b0bb);
+--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));--link:light-dark(#24356a,#b9c4ea);--tint:light-dark(#efe9df,#1b2637);--okbg:light-dark(#e3efe6,#1c3a2a);--ok:light-dark(#1f6b41,#a5dcb9)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}p{margin:0 0 14px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}main:focus{outline:none}[hidden]{display:none!important}
+.skip-link{position:absolute;top:-48px;left:12px;z-index:999;background:var(--gold);color:var(--navy);padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600}.skip-link:focus{top:12px}
+.sm{font-size:14px;color:var(--muted)}
+/* testata */
+.strip{background:var(--navy);color:rgba(255,255,255,.8);font-size:14px}
+.strip>div{display:flex;gap:10px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:44px;padding:3px 32px}
+.strip a{color:#fff;text-decoration:none}.strip .cta{background:var(--gold);color:var(--navy);padding:8px 14px;border-radius:5px;font-weight:600}.strip .cta:hover{background:var(--gold2)}
+.mast{background:var(--paper);border-bottom:3px double var(--line);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:10px 28px;flex-wrap:wrap}
+.mast .id{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}.mast img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.mast b{font:400 30px/1.1 'DM Serif Display',Georgia,serif;display:block}.mast nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.mast nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0;border-bottom:2px solid transparent}.mast nav a:hover{border-color:var(--gold)}
+/* menu */
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:calc(100vh - 125px)}
+.side{background:var(--navy);color:#fff}.menu{position:sticky;top:0;padding:30px 28px 34px}
+.anno{margin-bottom:30px}.anno label{display:block;font-size:15px;color:rgba(255,255,255,.72)}
+.anno select{appearance:none;-webkit-appearance:none;width:100%;padding:2px 34px 8px 0;border:0;border-bottom:2px solid var(--gold);border-radius:0;font:400 40px/1.2 'DM Serif Display',Georgia,serif;color:#fff;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23e8b96a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center}
+.anno option{font:16px 'DM Sans',sans-serif;background:#fff;color:#1a1a1a}
+.voce{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:9px 0;font-weight:500;color:rgba(255,255,255,.82);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1);transition:color .15s}
+.voce:hover{color:var(--gold2)}.voce[aria-current]{color:#fff;font-weight:600;position:relative}
+.voce[aria-current]::before{content:"";position:absolute;left:-28px;top:9px;bottom:9px;width:4px;background:var(--gold)}
+.menu h2{font-size:21px;margin:36px 0 2px}.menu .nota{font-size:14px;color:rgba(255,255,255,.72);margin:0 0 6px}
+.go{width:14px;height:14px;flex:none;stroke:rgba(255,255,255,.45);transition:stroke .15s}.voce:hover .go{stroke:var(--gold2)}
+/* contenuto */
+main{max-width:1220px;padding:38px 48px 70px}main h1{font-size:clamp(36px,4vw,46px);margin:4px 0 10px}.lead{color:var(--muted);max-width:70ch;margin-bottom:26px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:24px 26px}.box>h2,.gruppo{font-size:28px}.gruppo{margin:36px 0 14px}
+.ora{background:var(--navy);color:#fff;border-radius:8px;padding:30px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ora>div:first-child{flex:1 1 380px}.ora h2{font-size:33px;margin:12px 0 10px}.ora p{color:rgba(255,255,255,.8);margin:0;max-width:62ch}
+.tag{display:inline-block;background:var(--tint);border-radius:4px;font-size:13px;font-weight:500;padding:3px 9px}.ora .tag{background:var(--navy2)}.tag.si{background:var(--okbg);color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:5px;border:1px solid light-dark(rgba(0,0,0,.2),rgba(255,255,255,.28));background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.btn:hover{border-color:var(--gold)}
+.btn.oro{background:var(--gold);border-color:var(--gold);color:var(--navy)}.btn.oro:hover{background:var(--gold2)}.btns{display:flex;gap:10px;flex-wrap:wrap}
+.due{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:26px;align-items:start}.lato{display:grid;gap:20px}.lato .box{background:var(--tint)}.lato h3{font-size:23px;margin:10px 0 8px}.lato p{font-size:15px}
+.riga{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.riga .n{width:40px;height:40px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font:400 18px 'DM Serif Display',serif}
+.riga h3{font:600 17px/1.35 'DM Sans',sans-serif}.riga p{margin:3px 0 0;font-size:14px;color:var(--muted)}.riga .tag{margin-left:4px}
+.apri{background:none;border:0;padding:10px 0;color:var(--link);text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.griglia h3{font-size:22px;margin:12px 0 8px}.griglia p{font-size:15px;color:var(--muted)}
+.code{background:var(--navy);color:#e3eefc;border-radius:8px;padding:20px 22px;overflow:auto;font:15px/1.75 'DM Mono',monospace;white-space:pre;margin:0 0 22px}.kw{color:#80ccff}.comment{color:#a9bdd3}code{font-family:'DM Mono',monospace;font-size:.94em}
+details{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:13px 16px}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0}.testo{max-width:800px}.testo h3{font-size:21px;margin:0 0 8px}.testo li{margin:7px 0}.testo+.testo{margin-top:22px}
+dialog{width:min(720px,calc(100% - 30px));max-height:86vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:28px 30px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:rgba(8,20,34,.7)}
+dialog h2{font-size:31px;margin:4px 0 6px}dialog h3{font-size:21px;margin:20px 0 4px}dialog li{margin:6px 0}dialog .chiudi{float:right;margin:0 0 8px 14px}.corso{background:var(--tint);border-radius:8px;padding:16px 18px;margin-top:20px}.corso p{font-size:15px;margin:4px 0 12px}
+footer{background:var(--navy);color:rgba(255,255,255,.78);padding:28px 32px;font-size:15px;border-top:1px solid rgba(255,255,255,.12)}footer a{color:#fff}
+@media(max-width:1050px){.shell{grid-template-columns:230px minmax(0,1fr)}.menu{padding:26px 22px}.voce[aria-current]::before{left:-22px}main{padding:30px 26px}.due{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.strip>div{padding:3px 18px}.mast{padding:12px 18px}.mast b{font-size:25px}.shell{display:block;min-height:0}.menu{position:static;padding:14px 18px 0}.anno{display:flex;align-items:baseline;gap:14px;margin:0 0 4px}.anno label{white-space:nowrap;flex:none}.mast nav{gap:0 18px}.mast nav a{font-size:14px}.mast nav .largo{display:none}.anno select{font-size:30px;padding-bottom:4px}
+.sezioni{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.sezioni .voce{width:auto;flex:none;font-size:15px;border-bottom:3px solid transparent}.voce[aria-current]{border-color:var(--gold)}.voce[aria-current]::before,.menu .lab{display:none}
+main{padding:26px 18px 44px}.griglia{grid-template-columns:minmax(0,1fr)}.box,.ora{padding:20px}.riga{grid-template-columns:40px minmax(0,1fr);gap:4px 14px}.riga .apri{grid-column:2;justify-self:start}dialog{padding:20px}footer{padding:24px 18px}}
+@media(min-width:721px){.solo-tel{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.strip,.mast nav,.side,.btn,.apri,footer{display:none!important}.shell{display:block}main{padding:0}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link" onclick="event.preventDefault();document.getElementById('main').focus()">Vai al contenuto principale</a>
+<div class="strip"><div><a href="https://www.liceoscientificocortese.edu.it" target="_blank" rel="noopener">Liceo «N. Cortese»</a><a class="cta" href="materiali.html">Area studenti</a></div></div>
+<header class="mast"><a class="id" href="index.html"><img src="immagini/foto_adinolfi.jpg" alt="" width="46" height="46"><b>Antonio Adinolfi</b></a>
+<nav aria-label="Sito"><a href="index.html">Prima pagina</a><a href="index.html#classi">Per le classi</a><a class="largo" href="glossario.html">Glossario</a><a href="pubblicazioni.html">Pubblicazioni</a></nav></header>
+<div class="shell">
+<aside class="side" aria-label="Menu del percorso"><div class="menu">
+  <div class="anno"><label for="anno">La tua classe</label><select id="anno"></select></div>
+  <nav class="sezioni" id="sezioni" aria-label="Sezioni del percorso"></nav>
+  <nav class="lab" aria-label="Laboratori"><h2>Laboratori</h2><p class="nota">Con account @lscortese.com</p><div id="lab"></div></nav>
+</div></aside>
+<main id="main" tabindex="-1"><noscript><p>Per consultare il percorso occorre attivare JavaScript.</p></noscript></main>
+</div>
+<footer>© 2026 Antonio Adinolfi · Contenuti con licenza CC BY-NC-SA 4.0 · <a href="privacy.html">Privacy</a></footer>
+<dialog id="scheda" aria-labelledby="schedaT"><button class="btn chiudi" onclick="this.closest('dialog').close()">Chiudi</button><div id="schedaC"></div></dialog>
+<script>
+'use strict';
+/* ---------- DATI: qui si aggiornano unità, corsi e ripassi ----------
+   c = codice, t = titolo, p = periodo, m = mesi (1-12), x = contenuti, o = abilità */
+const plans={"1": {"area": "Fondamenti di informatica", "recap": "Bit, byte e potenze di due: servono per le unità 1INF6 e 1INF7.", "u": [{"c": "1INF1", "g": "INF", "t": "Internet e cloud computing", "p": "Settembre", "m": [9], "x": ["Navigare in Internet", "Usare la posta elettronica", "Sistemi di cloud computing"], "o": ["usare gli strumenti di Internet in modo consapevole", "realizzare e condividere materiali con i servizi cloud"]},
+ {"c": "1INF2", "g": "INF", "t": "Costruire una presentazione con Google Presentazioni", "p": "Ottobre", "m": [10], "x": ["Tecniche per presentazioni interattive, dinamiche ed efficaci"], "o": ["realizzare presentazioni interattive e dinamiche"]},
+ {"c": "1INF3", "g": "INF", "t": "Architettura del computer", "p": "Novembre", "m": [11], "x": ["Struttura logico-funzionale di un computer"], "o": ["comprendere la struttura logica e fisica di un computer", "individuare i componenti fondamentali e le loro funzioni"]},
+ {"c": "1INF4", "g": "INF", "t": "Il sistema operativo", "p": "Dicembre", "m": [12], "x": ["Funzioni di un sistema operativo"], "o": ["creare e gestire file e cartelle con Windows", "creare e gestire file e cartelle con Google Drive"]},
+ {"c": "1INF5", "g": "INF", "t": "Scrivere con Google Documenti", "p": "Gennaio", "m": [1], "x": ["Documenti di testo formattati e generici", "Gestione e formattazione dei documenti"], "o": ["formattare testo e paragrafi", "disporre oggetti diversi in un documento"]},
+ {"c": "1INF6", "g": "INF", "t": "Sistemi di numerazione", "p": "Febbraio", "m": [2], "x": ["Sistemi di numerazione e conversioni tra basi", "Aritmetica binaria"], "o": ["operare con i numeri binari", "convertire numeri decimali in basi diverse"]},
+ {"c": "1INF7", "g": "INF", "t": "La codifica delle informazioni", "p": "Febbraio–marzo", "m": [2, 3], "x": ["Codifica di testi, immagini e audio nel computer"], "o": ["valutare la dimensione di un file di testo, immagine o audio"]},
+ {"c": "1INF8", "g": "INF", "t": "Calcolare con Google Fogli", "p": "Aprile", "m": [4], "x": ["Gestione e formattazione dei fogli di calcolo", "Formule e funzioni", "Costruzione di grafici"], "o": ["realizzare fogli di calcolo con formule e funzioni", "costruire grafici a partire dai dati"]},
+ {"c": "1ROB1", "g": "ROB", "t": "Pensiero computazionale e robotica", "p": "Settembre–maggio", "m": [9, 10, 11, 12, 1, 2, 3, 4, 5], "x": ["Dati, azioni e processi", "Montaggio e smontaggio di semplici robot"], "o": ["individuare una strategia per risolvere un problema", "far eseguire a un robot semplici movimenti"]},
+ {"c": "1IA1", "g": "IA", "t": "Introduzione all’IA", "p": "Settembre–gennaio", "m": [9, 10, 11, 12, 1], "x": ["Storia e definizione dell’IA", "Campi di applicazione", "Reti neurali artificiali"], "o": ["riconoscere le tappe fondamentali dell’IA", "distinguere gli approcci simbolico, connessionista e ibrido", "distinguere IA debole e IA forte"]},
+ {"c": "1IA2", "g": "IA", "t": "Aspetti etici dell’IA", "p": "Febbraio–giugno", "m": [2, 3, 4, 5, 6], "x": ["Principi etici, bias e discriminazione", "Privacy e protezione dei dati", "Lavoro, responsabilità e trasparenza", "Normative e linee guida"], "o": ["riconoscere possibili bias e proporre soluzioni", "valutare l’impatto dell’IA sulla privacy", "discutere casi di studio"]},
+ {"c": "1INFC", "g": "INFC", "t": "PEC e firma digitale", "p": "Ottobre–maggio · 3 ore", "m": [10, 11, 12, 1, 2, 3, 4, 5], "x": ["Posta elettronica certificata e firma digitale"], "o": ["usare con consapevolezza gli strumenti telematici"]}], "min": ["Comprendere la struttura logico-funzionale di un calcolatore e le funzioni dei componenti principali", "Distinguere componenti e periferiche", "Usare in modo semplice il linguaggio specifico della materia", "Orientarsi tra icone, menu, pulsanti e finestre", "Eseguire le operazioni di base su file e cartelle", "Modificare alcune impostazioni del sistema operativo", "Conoscere la codifica binaria e la numerazione posizionale", "Convertire numeri tra decimale e binario ed eseguire semplici calcoli in binario", "Scrivere e formattare un testo secondo le regole principali", "Organizzare dati e svolgere semplici calcoli con un foglio elettronico", "Usare le funzioni principali di Google Presentazioni ed esporre le diapositive"]}, "2": {"area": "Programmare con Python", "recap": "Assegnazione e confronto: servono per la selezione, unità 2INF3.", "u": [{"c": "2INF1", "g": "INF", "t": "Informatica e problemi", "p": "Settembre", "m": [9], "x": ["Le fasi per arrivare alla soluzione di un problema"], "o": ["individuare i dati utili e le operazioni necessarie"]},
+ {"c": "2INF2", "g": "INF", "t": "Problemi e algoritmi", "p": "Ottobre", "m": [10], "x": ["Caratteristiche di un esecutore e di un algoritmo", "Metodi di progettazione del software"], "o": ["formalizzare un problema con metodi informatici"]},
+ {"c": "2INF3", "g": "INF", "t": "Sequenza e selezione, algebra booleana, Python", "p": "Novembre–gennaio", "m": [11, 12, 1], "x": ["Rappresentazione di un algoritmo", "Sequenza e selezione", "Operatori logici", "Fondamenti di Python: input, output e assegnazione"], "o": ["rappresentare un algoritmo in forma grafica o in pseudocodifica", "usare sequenza, selezione e operatori logici", "scrivere istruzioni in un ambiente di sviluppo"]},
+ {"c": "2INF4", "g": "INF", "t": "Iterazione in Python", "p": "Febbraio–maggio", "m": [2, 3, 4, 5], "x": ["Strutture iterative"], "o": ["organizzare una soluzione in modo iterativo", "tradurre un algoritmo in un programma"]},
+ {"c": "2ROB1", "g": "ROB", "t": "Introduzione all’automazione", "p": "Settembre–giugno", "m": [9, 10, 11, 12, 1, 2, 3, 4, 5, 6], "x": ["Sensori, attuatori, display e pulsanti", "Motori e lettura dei sensori", "Scheda con microcontrollore"], "o": ["riconoscere sensori diversi", "costruire un circuito con sensori e attuatori", "scrivere semplici programmi per la scheda"]},
+ {"c": "2IA1", "g": "IA", "t": "Apprendimento automatico supervisionato", "p": "Settembre–gennaio", "m": [9, 10, 11, 12, 1], "x": ["Apprendimento supervisionato, non supervisionato e per rinforzo", "Training set e test set", "Classificazione e regressione lineare", "Matrici di confusione e overfitting"], "o": ["costruire un dataset etichettato", "addestrare un classificatore con Teachable Machine o ML4Kids", "calcolare accuratezza, precisione e richiamo"]},
+ {"c": "2IA2", "g": "IA", "t": "Reti neurali: dalla biologia al modello", "p": "Febbraio–giugno", "m": [2, 3, 4, 5, 6], "x": ["Neurone biologico e artificiale", "Percettrone e reti feedforward", "Funzioni di attivazione e discesa del gradiente", "Cenni a CNN e RNN"], "o": ["descrivere gli strati di una rete", "spiegare in modo intuitivo la discesa del gradiente", "addestrare una rete con strumenti visuali"]},
+ {"c": "2INFC", "g": "INFC", "t": "GDPR", "p": "Ottobre–maggio · 3 ore", "m": [10, 11, 12, 1, 2, 3, 4, 5], "x": ["Cittadinanza digitale", "Sicurezza in rete"], "o": ["esercitare la cittadinanza con le tecnologie digitali"]}], "min": ["Leggere un problema e individuarne dati di input e output", "Usare in modo semplice il linguaggio specifico della materia", "Formalizzare semplici problemi con un algoritmo", "Conoscere le proprietà di un algoritmo", "Riconoscere le strutture di sequenza e selezione", "Risolvere semplici problemi con la selezione", "Compilare, correggere ed eseguire programmi", "Riconoscere le strutture iterative", "Tradurre un semplice algoritmo in un linguaggio di programmazione"]}, "3": {"area": "Organizzare programmi e dati", "recap": "Cicli e funzioni: servono per il metodo top-down, unità 3INF2.", "u": [{"c": "3INF1", "g": "INF", "t": "Riepilogo e completamento della seconda", "p": "Settembre", "m": [9], "x": ["Strutture di selezione", "Strutture iterative"], "o": ["scrivere istruzioni con selezione e iterazione"]},
+ {"c": "3INF2", "g": "INF", "t": "Approccio top-down in Python", "p": "Ottobre–novembre", "m": [10, 11], "x": ["Scomposizione di problemi complessi", "Sottoprogrammi", "Passaggio dei parametri"], "o": ["applicare la metodologia top-down", "gestire il passaggio dei parametri", "tradurre un diagramma top-down in Python"]},
+ {"c": "3INF3", "g": "INF", "t": "I dati strutturati in Python", "p": "Dicembre–gennaio", "m": [12, 1], "x": ["Liste, tuple e dizionari", "Funzioni principali sulle strutture dati"], "o": ["scegliere la struttura adatta ai dati", "usare liste, tuple e dizionari in un programma"]},
+ {"c": "3INF4", "g": "INF", "t": "Gestione dei file", "p": "Febbraio–marzo", "m": [2, 3], "x": ["File di testo, CSV e JSON"], "o": ["salvare e recuperare informazioni con i file", "scrivere algoritmi di base sui file"]},
+ {"c": "3INF5", "g": "INF", "t": "Sviluppo di un’interfaccia grafica", "p": "Aprile–maggio", "m": [4, 5], "x": ["Elementi dell’interfaccia di un’app"], "o": ["costruire un’interfaccia", "eseguire operazioni attraverso un’app"]},
+ {"c": "3ROB1", "g": "ROB", "t": "Sistema robotizzato e procedure base", "p": "Ottobre–giugno", "m": [10, 11, 12, 1, 2, 3, 4, 5, 6], "x": ["Componenti di un sistema robotizzato", "Terminale di programmazione", "Procedure per muovere il braccio robotico"], "o": ["usare il terminale di programmazione", "risolvere semplici problemi con il braccio robotico"]},
+ {"c": "3IA1", "g": "IA", "t": "Linguaggio naturale e modelli di linguaggio", "p": "Settembre–gennaio", "m": [9, 10, 11, 12, 1], "x": ["Tokenizzazione, bag of words, TF-IDF ed embedding", "Architettura Transformer, BERT e GPT", "Prompt engineering", "Allucinazioni e limiti degli LLM"], "o": ["spiegare le fasi dell’elaborazione del testo", "descrivere il meccanismo di attenzione", "analizzare pregi e limiti dei chatbot"]},
+ {"c": "3IA2", "g": "IA", "t": "Visione artificiale e generazione di immagini", "p": "Febbraio–giugno", "m": [2, 3, 4, 5, 6], "x": ["Riconoscimento di immagini, OCR e segmentazione", "Reti CNN e transfer learning", "GAN e modelli di diffusione", "Deepfake e watermarking"], "o": ["descrivere le fasi di una CNN", "addestrare un classificatore con Python e Colab", "discutere deepfake e diritto d’autore"]},
+ {"c": "3INFC", "g": "INFC", "t": "Crittografia", "p": "Ottobre–maggio · 3 ore", "m": [10, 11, 12, 1, 2, 3, 4, 5], "x": ["Proteggere i dispositivi", "Proteggere i dati personali e la privacy"], "o": ["riconoscere le insidie della rete", "rispettare privacy e diritto d’autore"]}], "min": ["Conoscere il significato della metodologia top-down", "Suddividere un problema in sottoproblemi e scriverne l’algoritmo", "Conoscere il passaggio dei parametri e le variabili locali e globali", "Costruire semplici programmi in Python con sottoprogrammi", "Riconoscere la struttura dati lista", "Conoscere le funzioni principali sulle strutture dati"]}, "4": {"area": "Progettare applicazioni", "recap": "Classi, attributi e metodi: sono la base dell’unità 4INF1.", "u": [{"c": "4INF1", "g": "INF", "t": "Programmazione orientata agli oggetti", "p": "Settembre–novembre", "m": [9, 10, 11], "x": ["Classi, oggetti e metodi", "Incapsulamento, ereditarietà e polimorfismo", "Classi e oggetti in Python"], "o": ["progettare una classe", "costruire oggetti software con la OOP"]},
+ {"c": "4INF2", "g": "INF", "t": "Il mondo del Web: HTML", "p": "Dicembre–gennaio", "m": [12, 1], "x": ["Rete e servizi Internet", "Struttura di un sito web", "Fondamenti di HTML", "Cenni di CSS e JavaScript"], "o": ["progettare un ipermedia", "realizzare pagine web statiche e interattive"]},
+ {"c": "4INF3", "g": "INF", "t": "Le basi di dati", "p": "Febbraio–marzo", "m": [2, 3], "x": ["Perché servono i database e i vantaggi di un DBMS", "Sistema informativo e sistema informatico", "Tecniche di progettazione"], "o": ["individuare entità e associazioni", "definire il modello concettuale e quello logico"]},
+ {"c": "4INF4", "g": "INF", "t": "Lo standard SQL", "p": "Aprile", "m": [4], "x": ["Manipolazione di un database", "Interrogazione di un database"], "o": ["inserire, cancellare e aggiornare dati con SQLiteBrowser", "scrivere interrogazioni con SQLiteBrowser"]},
+ {"c": "4INF5", "g": "INF", "t": "Intelligenza artificiale", "p": "Maggio", "m": [5], "x": ["Reti neurali", "Sistemi esperti e algoritmi genetici"], "o": ["distinguere pregi e potenzialità dei diversi sistemi"]},
+ {"c": "4INFC", "g": "INFC", "t": "AI Act", "p": "Ottobre–maggio · 3 ore", "m": [10, 11, 12, 1, 2, 3, 4, 5], "x": ["Cittadinanza digitale", "Sicurezza in rete"], "o": ["riconoscere le insidie della rete", "rispettare privacy e diritto d’autore"]}], "min": ["Distinguere sintassi e semantica di un linguaggio", "Distinguere linguaggi di basso e di alto livello", "Formalizzare semplici problemi con la OOP", "Conoscere la terminologia essenziale della rete e dei servizi Internet", "Conoscere i fondamenti di HTML", "Conoscere la progettazione concettuale e logica di un database", "Distinguere proiezione, selezione e congiunzione", "Creare un semplice database con SQLite", "Conoscere l’istruzione SELECT"]}, "5": {"area": "Modelli, calcolo e reti", "recap": "Sistemi lineari e residuo: riprendono errori computazionali e Octave, unità 5INF1 e 5INF2.", "u": [{"c": "5INF1", "g": "INF", "t": "Calcolo numerico", "p": "Settembre–ottobre", "m": [9, 10], "x": ["Errori computazionali e loro propagazione"], "o": ["rappresentare numeri in virgola mobile", "determinare l’errore sui numeri macchina"]},
+ {"c": "5INF2", "g": "INF", "t": "Octave", "p": "Novembre", "m": [11], "x": ["Vettori e matrici", "Linguaggio Octave"], "o": ["risolvere problemi di algebra vettoriale e matriciale"]},
+ {"c": "5INF3", "g": "INF", "t": "Intelligenza artificiale", "p": "Dicembre–gennaio", "m": [12, 1], "x": ["Reti neurali", "Sistemi esperti e algoritmi genetici"], "o": ["distinguere pregi e potenzialità dei diversi sistemi"]},
+ {"c": "5INF4", "g": "INF", "t": "Fondamenti di telematica", "p": "Febbraio–marzo", "m": [2, 3], "x": ["Tipologie e topologie di rete", "Dispositivi hardware", "Modello ISO/OSI", "Indirizzi IP"], "o": ["comprendere la gestione hardware e software di una rete", "confrontare i dispositivi di rete"]},
+ {"c": "5INF5", "g": "INF", "t": "Sicurezza dei dati e privacy", "p": "Aprile–maggio", "m": [4, 5], "x": ["Concetto di sicurezza", "Attacchi informatici", "Protezione dei dati e crittografia"], "o": ["distinguere i principali attacchi informatici", "conoscere le tecniche di protezione e crittografia"]},
+ {"c": "5INFC", "g": "INFC", "t": "AI Act", "p": "Ottobre–maggio · 3 ore", "m": [10, 11, 12, 1, 2, 3, 4, 5], "x": ["Cittadinanza digitale", "Sicurezza in rete"], "o": ["riconoscere le insidie della rete", "rispettare privacy e diritto d’autore"]}], "min": ["Conoscere vantaggi e limiti degli strumenti e dei metodi informatici", "Costruire semplici automi a stati finiti", "Valutare la complessità di tempo e di spazio di un algoritmo", "Distinguere pregi e potenzialità dei sistemi di intelligenza artificiale", "Conoscere i principali dispositivi e protocolli di rete", "Conoscere tecnologie e sistemi per la sicurezza dei dati in rete"]}};
+/* Corsi del sito collegati alle unità: per aggiungerne uno basta una riga. */
+const corsi={
+ '2INF3':{t:'Introduzione a Python',url:'corso-python-base/',d:'Quattro lezioni: interprete e print(), dati e input(), calcoli e output, decisioni.'},
+ '4INF1':{t:'Python a oggetti',url:'corso-python-oop/',d:'Disponibile la prima lezione: classi, oggetti, costruttore e primo diagramma UML.'},
+ '5INF2':{t:'Calcolo numerico con Octave',url:'corso-octave/',d:'Disponibili le prime due lezioni: ambiente di lavoro e sistemi lineari.'},
+ '5INF3':{t:'Introduzione all’intelligenza artificiale',url:'corso-intelligenza-artificiale/',d:'Quattro lezioni: regole e sistemi esperti, dati, apprendimento, reti neurali.'}
+};
+const laboratori=[['Laboratorio Python','classe.html'],['Laboratorio SQL','classe_sql.html'],['PanQuiz','classe.html#kiosk'],['Studio materiali','materiali.html']];
+const ripassi={
+ '1':{t:'Bit, byte e potenze di due',p:'Un bit vale 0 oppure 1. Ogni bit in più raddoppia le combinazioni: con <code>n</code> bit si rappresentano <code>2<sup>n</sup></code> valori diversi. Un byte è formato da 8 bit.',c:'1 bit   →  2 valori\n2 bit   →  4 valori\n8 bit   →  2⁸ = 256 valori\n\n1011₂ = 8 + 0 + 2 + 1 = 11',q:[['Con 8 bit, qual è il numero naturale più grande?','255. I valori sono 256, ma si comincia a contare da 0.'],['Quanti bit servono almeno per distinguere 20 studenti?','5. Con 4 bit si hanno 16 combinazioni, troppo poche; con 5 se ne hanno 32.']]},
+ '2':{t:'Assegnazione e confronto',p:'<code>voto = 6</code> assegna il valore 6 alla variabile. <code>voto == 6</code> verifica se quel valore è uguale a 6.',c:'voto = 6\nprint(voto == 6)  <span class="comment"># True</span>\nprint(voto &gt; 6)   <span class="comment"># False</span>',q:[['Perché il secondo confronto è falso?','Il valore è uguale a 6, ma non è maggiore di 6. Per includere il valore limite usa <code>&gt;=</code>.'],['Che tipo di dato restituisce input()?','Una stringa. Per confrontarla con un numero va prima convertita, per esempio con <code>int()</code>.']]},
+ '3':{t:'Cicli e funzioni',p:'Un ciclo ripete un blocco di istruzioni. Una funzione gli dà un nome, riceve dati attraverso i parametri e restituisce un risultato con <code>return</code>.',c:'<span class="kw">def</span> somma_fino_a(n):\n    totale = 0\n    <span class="kw">for</span> i <span class="kw">in</span> range(1, n + 1):\n        totale += i\n    <span class="kw">return</span> totale\n\nprint(somma_fino_a(4))  <span class="comment"># 10</span>',q:[['Perché range(1, n + 1) e non range(1, n)?','Il secondo estremo è escluso. Con <code>range(1, 4)</code> si sommano solo 1, 2 e 3: il risultato sarebbe 6.'],['Che cosa accade se return viene rientrato dentro il for?','La funzione termina al primo giro e restituisce 1, qualunque sia <code>n</code> maggiore o uguale a 1.']]},
+ '4':{t:'Classi, attributi e metodi',p:'La classe è il modello, l’oggetto è un suo esemplare. Gli attributi descrivono lo stato dell’oggetto, i metodi ciò che può fare.',c:'<span class="kw">class</span> Rettangolo:\n    <span class="kw">def</span> __init__(self, base, altezza):\n        self.base = base\n        self.altezza = altezza\n\n    <span class="kw">def</span> area(self):\n        <span class="kw">return</span> self.base * self.altezza\n\nr = Rettangolo(3, 4)\nprint(r.area())  <span class="comment"># 12</span>',q:[['In questo codice, quali sono la classe, l’oggetto, gli attributi e il metodo per il calcolo?','<code>Rettangolo</code> è la classe, <code>r</code> si riferisce all’oggetto, <code>base</code> e <code>altezza</code> sono gli attributi, <code>area()</code> è il metodo.'],['Se creo s = Rettangolo(2, 5), cambia l’area di r?','No. Ogni oggetto ha i propri attributi: <code>r.area()</code> resta 12, <code>s.area()</code> vale 10.']]},
+ '5':{t:'Sistemi lineari e residuo',p:'Un sistema lineare si scrive <code>A·x = b</code>. Data una soluzione approssimata, il residuo <code>r = b − A·x</code> misura quanto le equazioni non sono soddisfatte.',c:'A = [2 1; 1 3];\nb = [4; 7];\nx = A \\ b          <span class="comment">% soluzione: 1 e 2</span>\n\nxa = [1.1; 1.9];   <span class="comment">% approssimazione</span>\nr = b - A * xa     <span class="comment">% residuo: -0.1 e 0.2</span>',q:[['Come si ottiene il primo elemento del residuo?','4 − (2·1.1 + 1·1.9) = 4 − 4.1 = −0.1.'],['Un residuo piccolo garantisce un errore piccolo?','No. Se il sistema è mal condizionato, una soluzione lontana da quella esatta può avere comunque un residuo piccolo.']]}
+};
+/* ---------- PAGINA ---------- */
+const anni={prima:'1',seconda:'2',terza:'3',quarta:'4',quinta:'5'};
+const sezioni={percorso:'Il mio percorso',argomenti:'Unità per argomento',ripasso:'Ripasso e recupero'};
+const gruppi=[['INF','Informatica'],['IA','Intelligenza artificiale'],['ROB','Robotica e automazione'],['INFC','Cittadinanza digitale']];
+const $=id=>document.getElementById(id);
+let anno='prima',sez='percorso';
+const mese=new Date().getMonth()+1,adesso=u=>u.m.includes(mese);
+const P=()=>plans[anni[anno]],unita=g=>P().u.filter(u=>!g||u.g===g);
+const segno=u=>adesso(u)?' <span class="tag si">In programma ora</span>':'';
+const elenco=a=>a.length<2?a[0]:a.slice(0,-1).join(', a ')+' e a '+a.at(-1);
+const vai=c=>`<a class="btn" href="${corsi[c].url}">Apri il corso</a>`;
+const riga=(u,n)=>`<div class="riga"><span class="n" aria-hidden="true">${n}</span><div><h3>${u.t}</h3><p>${u.p}${segno(u)}</p></div><button class="apri" onclick="scheda('${u.c}')" aria-label="Vedi contenuti: ${u.t}">Vedi contenuti</button></div>`;
+const viste={
+percorso(){const inf=unita('INF'),altre=unita().filter(u=>u.g!=='INF'),o=inf.find(adesso)||inf[0],c=corsi[o.c],p=P();
+return `<p class="sm" style="margin:0">Classe ${anno} · ${p.area}</p><h1>Il mio percorso</h1><p class="lead">Che cosa si studia, in quale periodo e quali basi riprendere. I periodi sono quelli della programmazione di Dipartimento 2026/27; il docente può adattarli alla classe.</p>
+<section class="ora"><div><span class="tag">${adesso(o)?'In programma ora':'Prima unità dell’anno'} · ${o.p}</span><h2>${o.t}</h2><p>Imparerai a ${elenco(o.o)}.</p></div><div class="btns">${c?`<a class="btn oro" href="${c.url}">Apri il corso</a><button class="btn" onclick="scheda('${o.c}')">Vedi l’unità</button>`:`<button class="btn oro" onclick="scheda('${o.c}')">Vedi l’unità</button>`}</div></section>
+<section class="box solo-tel" style="margin-top:20px"><h2>Laboratori</h2><p class="sm">Con account @lscortese.com</p><div class="btns">${laboratori.map(([n,u])=>`<a class="btn" href="${u}">${n}</a>`).join('')}</div></section>
+<div class="due"><section class="box"><h2>Le unità di Informatica</h2>${inf.map((u,i)=>riga(u,i+1)).join('')}<h2 style="margin-top:34px">Durante l’anno</h2>${altre.map(u=>riga(u,{IA:'IA',ROB:'R',INFC:'C'}[u.g])).join('')}</section>
+<div class="lato"><section class="box"><h3 style="margin-top:0">Riparti dalle basi</h3><p>${p.recap}</p><a href="#${anno}/ripasso">Apri il ripasso</a></section>${unita().filter(u=>corsi[u.c]).map(u=>`<section class="box"><span class="sm">Corso interattivo · ${u.c}</span><h3>${corsi[u.c].t}</h3><p>${corsi[u.c].d}</p>${vai(u.c)}</section>`).join('')}</div></div>`},
+argomenti(){return `<p class="sm" style="margin:0">Classe ${anno}</p><h1>Unità per argomento</h1><p class="lead">Tutte le unità dell’anno, raggruppate per area.</p>${gruppi.filter(([g])=>unita(g).length).map(([g,n])=>`<h2 class="gruppo">${n}</h2><div class="griglia">${unita(g).map(u=>`<article class="box"><span class="tag">${u.c} · ${u.p}</span>${segno(u)}<h3>${u.t}</h3><p>${u.x.join(' · ')}</p><div class="btns"><button class="btn" onclick="scheda('${u.c}')" aria-label="Vedi l’unità: ${u.t}">Vedi l’unità</button>${corsi[u.c]?vai(u.c):''}</div></article>`).join('')}</div>`).join('')}`},
+ripasso(){const r=ripassi[anni[anno]];return `<p class="sm" style="margin:0">Classe ${anno}</p><h1>Ripasso e recupero</h1><p class="lead">${P().recap}</p><section class="box testo"><h2 style="margin-bottom:12px">${r.t}</h2><p>${r.p}</p><div class="code" tabindex="0">${r.c}</div><h3>Prova a rispondere, poi apri la soluzione</h3>${r.q.map(([d,x])=>`<details><summary>${d}</summary><p>${x}</p></details>`).join('')}</section><section class="box testo"><h2 style="margin-bottom:12px">Le basi da possedere a fine anno</h2><p>Sono gli standard minimi della programmazione. Usali per capire che cosa ripassare.</p><ul>${P().min.map(t=>`<li>${t}</li>`).join('')}</ul></section>`}};
+function scheda(c){const u=unita().find(x=>x.c===c),k=corsi[c],ul=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+$('schedaC').innerHTML=`<span class="sm">${u.c} · ${u.p}</span><h2 id="schedaT">${u.t}</h2><h3>Che cosa studierai</h3>${ul(u.x)}<h3>Che cosa saprai fare</h3>${ul(u.o)}${k?`<div class="corso"><strong>Corso interattivo · ${k.t}</strong><p>${k.d}</p>${vai(c)}</div>`:`<div class="corso"><p>I materiali della classe si trovano nello Studio materiali, con account @lscortese.com.</p><a class="btn" href="materiali.html">Apri Studio materiali</a></div>`}`;$('scheda').showModal();$('scheda').scrollTop=0}
+function mostra(primo){const [a,s]=location.hash.slice(1).split('/');anno=Object.hasOwn(anni,a)?a:'prima';sez=Object.hasOwn(sezioni,s||'')?s:'percorso';
+$('anno').value=anno;$('sezioni').innerHTML=Object.entries(sezioni).map(([k,n])=>`<a class="voce" href="#${anno}${k==='percorso'?'':'/'+k}"${k===sez?' aria-current="page"':''}>${n}</a>`).join('');
+if($('scheda').open)$('scheda').close();$('main').innerHTML=viste[sez]();document.title=`${sezioni[sez]} · Classe ${anno} | Prof. Antonio Adinolfi`;if(primo!==true)scrollTo(0,0)}
+$('anno').innerHTML=Object.keys(anni).map(a=>`<option value="${a}">${a[0].toUpperCase()+a.slice(1)}</option>`).join('');
+$('anno').onchange=e=>{location.hash=e.target.value+(sez==='percorso'?'':'/'+sez)};
+$('lab').innerHTML=laboratori.map(([n,u])=>`<a class="voce" href="${u}">${n}<svg class="go" viewBox="0 0 14 14" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>`).join('');
+addEventListener('hashchange',mostra);mostra(true);
+</script>
+</body>
+</html>
