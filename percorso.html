@@ -21,8 +21,8 @@
    IL MIO PERCORSO — unità, periodi e ripasso per anno di corso
    Fonte: Programmazione Dipartimentale di Informatica 2026/27.
    Colori e caratteri da design-system.css, come la homepage.
-   Nessun login, nessun dato raccolto: la classe scelta è solo
-   nell'indirizzo (percorso.html#terza/ripasso).
+   Nessun login, nessun dato inviato: la classe scelta è nell'indirizzo
+   (percorso.html#terza/ripasso) e nel browser dello studente.
    ============================================================ */
 :root{color-scheme:light dark;--navy:var(--color-primary);--navy2:var(--color-primary-light);--gold:var(--color-accent);--gold2:var(--color-accent-light);
 --bg:light-dark(#f7f4ef,#0f1622);--paper:light-dark(#fff,#172233);--ink:light-dark(#171717,#ece8e1);--muted:light-dark(#5a5a5a,#a9b0bb);
@@ -174,7 +174,11 @@ argomenti(){return `<p class="sm" style="margin:0">Classe ${anno}</p><h1>Unità 
 ripasso(){const r=ripassi[anni[anno]];return `<p class="sm" style="margin:0">Classe ${anno}</p><h1>Ripasso e recupero</h1><p class="lead">${P().recap}</p><section class="box testo"><h2 style="margin-bottom:12px">${r.t}</h2><p>${r.p}</p><div class="code" tabindex="0">${r.c}</div><h3>Prova a rispondere, poi apri la soluzione</h3>${r.q.map(([d,x])=>`<details><summary>${d}</summary><p>${x}</p></details>`).join('')}</section><section class="box testo"><h2 style="margin-bottom:12px">Le basi da possedere a fine anno</h2><p>Sono gli standard minimi della programmazione. Usali per capire che cosa ripassare.</p><ul>${P().min.map(t=>`<li>${t}</li>`).join('')}</ul></section>`}};
 function scheda(c){const u=unita().find(x=>x.c===c),k=corsi[c],ul=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
 $('schedaC').innerHTML=`<span class="sm">${u.c} · ${u.p}</span><h2 id="schedaT">${u.t}</h2><h3>Che cosa studierai</h3>${ul(u.x)}<h3>Che cosa saprai fare</h3>${ul(u.o)}${k?`<div class="corso"><strong>Corso interattivo · ${k.t}</strong><p>${k.d}</p>${vai(c)}</div>`:`<div class="corso"><p>I materiali della classe si trovano nell’Area studenti, con account @lscortese.com.</p><a class="btn" href="materiali.html">Apri l’Area studenti</a></div>`}`;$('scheda').showModal();$('scheda').scrollTop=0}
-function mostra(primo){const [a,s]=location.hash.slice(1).split('/');anno=Object.hasOwn(anni,a)?a:'prima';sez=Object.hasOwn(sezioni,s||'')?s:'percorso';
+/* Ultima classe scelta: resta solo nel browser; se non è disponibile si parte dalla prima. */
+const CHIAVE='percorso-classe';
+function ricorda(a){try{localStorage.setItem(CHIAVE,a)}catch{}}
+function ricordata(){try{const a=localStorage.getItem(CHIAVE);return a&&Object.hasOwn(anni,a)?a:'prima'}catch{return 'prima'}}
+function mostra(primo){const [a,s]=location.hash.slice(1).split('/');const valida=Object.hasOwn(anni,a);anno=valida?a:ricordata();if(valida)ricorda(a);sez=Object.hasOwn(sezioni,s||'')?s:'percorso';
 $('anno').value=anno;$('sezioni').innerHTML=Object.entries(sezioni).map(([k,n])=>`<a class="voce" href="#${anno}${k==='percorso'?'':'/'+k}"${k===sez?' aria-current="page"':''}>${n}</a>`).join('');
 if($('scheda').open)$('scheda').close();$('main').innerHTML=viste[sez]();document.title=`${sezioni[sez]} · Classe ${anno} | Prof. Antonio Adinolfi`;if(primo!==true)scrollTo(0,0)}
 $('anno').innerHTML=Object.keys(anni).map(a=>`<option value="${a}">${a[0].toUpperCase()+a.slice(1)}</option>`).join('');
