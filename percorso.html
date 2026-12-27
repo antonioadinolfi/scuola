@@ -89,7 +89,7 @@ main{padding:26px 18px 44px}.griglia{grid-template-columns:minmax(0,1fr)}.box,.o
 <aside class="side" aria-label="Menu del percorso"><div class="menu">
   <div class="anno"><label for="anno">La tua classe</label><select id="anno"></select></div>
   <nav class="sezioni" id="sezioni" aria-label="Sezioni del percorso"></nav>
-  <nav class="lab" aria-label="Laboratori"><h2>Laboratori</h2><p class="nota">Con account @lscortese.com</p><div id="lab"></div></nav>
+  <nav class="lab" aria-label="Laboratori"><h2>Laboratori</h2><p class="nota">Laboratorio Python libero; gli altri con account @lscortese.com</p><div id="lab"></div></nav>
 </div></aside>
 <main id="main" tabindex="-1"><noscript><p>Per consultare il percorso occorre attivare JavaScript.</p></noscript></main>
 </div>
@@ -143,7 +143,7 @@ const corsi={
  '5INF2':{t:'Calcolo numerico con Octave',url:'corso-octave/',d:'Disponibili le prime due lezioni: ambiente di lavoro e sistemi lineari.'},
  '5INF3':{t:'Introduzione all’intelligenza artificiale',url:'corso-intelligenza-artificiale/',d:'Quattro lezioni: regole e sistemi esperti, dati, apprendimento, reti neurali.'}
 };
-const laboratori=[['Laboratorio Python','classe.html'],['Laboratorio SQL','classe_sql.html'],['PanQuiz','classe.html#kiosk'],['Area studenti','materiali.html']];
+const laboratori=[['Laboratorio Python','laboratorio-python/index.html'],['Laboratorio SQL','classe_sql.html'],['PanQuiz','panquiz.html'],['Area studenti','materiali.html']];
 const ripassi={
  '1':{t:'Bit, byte e potenze di due',p:'Un bit vale 0 oppure 1. Ogni bit in più raddoppia le combinazioni: con <code>n</code> bit si rappresentano <code>2<sup>n</sup></code> valori diversi. Un byte è formato da 8 bit.',c:'1 bit   →  2 valori\n2 bit   →  4 valori\n8 bit   →  2⁸ = 256 valori\n\n1011₂ = 8 + 0 + 2 + 1 = 11',q:[['Con 8 bit, qual è il numero naturale più grande?','255. I valori sono 256, ma si comincia a contare da 0.'],['Quanti bit servono almeno per distinguere 20 studenti?','5. Con 4 bit si hanno 16 combinazioni, troppo poche; con 5 se ne hanno 32.']]},
  '2':{t:'Assegnazione e confronto',p:'<code>voto = 6</code> assegna il valore 6 alla variabile. <code>voto == 6</code> verifica se quel valore è uguale a 6.',c:'voto = 6\nprint(voto == 6)  <span class="comment"># True</span>\nprint(voto &gt; 6)   <span class="comment"># False</span>',q:[['Perché il secondo confronto è falso?','Il valore è uguale a 6, ma non è maggiore di 6. Per includere il valore limite usa <code>&gt;=</code>.'],['Che tipo di dato restituisce input()?','Una stringa. Per confrontarla con un numero va prima convertita, per esempio con <code>int()</code>.']]},
@@ -167,7 +167,7 @@ const viste={
 percorso(){const inf=unita('INF'),altre=unita().filter(u=>u.g!=='INF'),o=inf.find(adesso)||inf[0],c=corsi[o.c],p=P();
 return `<p class="sm" style="margin:0">Classe ${anno} · ${p.area}</p><h1>Il mio percorso</h1><p class="lead">Che cosa si studia, in quale periodo e quali basi riprendere. I periodi sono quelli della programmazione di Dipartimento 2026/27; il docente può adattarli alla classe.</p>
 <section class="ora"><div><span class="tag">${adesso(o)?'In programma ora':'Prima unità dell’anno'} · ${o.p}</span><h2>${o.t}</h2><p>Imparerai a ${elenco(o.o)}.</p></div><div class="btns">${c?`<a class="btn oro" href="${c.url}">Apri il corso</a><button class="btn" onclick="scheda('${o.c}')">Vedi l’unità</button>`:`<button class="btn oro" onclick="scheda('${o.c}')">Vedi l’unità</button>`}</div></section>
-<section class="box solo-tel" style="margin-top:20px"><h2>Laboratori</h2><p class="sm">Con account @lscortese.com</p><div class="btns">${laboratori.map(([n,u])=>`<a class="btn" href="${u}">${n}</a>`).join('')}</div></section>
+<section class="box solo-tel" style="margin-top:20px"><h2>Laboratori</h2><p class="sm">Laboratorio Python libero; gli altri con account @lscortese.com</p><div class="btns">${laboratori.map(([n,u])=>`<a class="btn" href="${u}">${n}</a>`).join('')}</div></section>
 <div class="due"><section class="box"><h2>Le unità di Informatica</h2>${inf.map((u,i)=>riga(u,i+1)).join('')}<h2 style="margin-top:34px">Durante l’anno</h2>${altre.map(u=>riga(u,{IA:'IA',ROB:'R',INFC:'C'}[u.g])).join('')}</section>
 <div class="lato"><section class="box"><h3 style="margin-top:0">Riparti dalle basi</h3><p>${p.recap}</p><a href="#${anno}/ripasso">Apri il ripasso</a></section>${unita().filter(u=>corsi[u.c]).map(u=>`<section class="box"><span class="sm">Corso interattivo · ${u.c}</span><h3>${corsi[u.c].t}</h3><p>${corsi[u.c].d}</p>${vai(u.c)}</section>`).join('')}</div></div>`},
 argomenti(){return `<p class="sm" style="margin:0">Classe ${anno}</p><h1>Unità per argomento</h1><p class="lead">Tutte le unità dell’anno, raggruppate per area.</p>${gruppi.filter(([g])=>unita(g).length).map(([g,n])=>`<h2 class="gruppo">${n}</h2><div class="griglia">${unita(g).map(u=>`<article class="box"><span class="tag">${u.c} · ${u.p}</span>${segno(u)}<h3>${u.t}</h3><p>${u.x.join(' · ')}</p><div class="btns"><button class="btn" onclick="scheda('${u.c}')" aria-label="Vedi l’unità: ${u.t}">Vedi l’unità</button>${corsi[u.c]?vai(u.c):''}</div></article>`).join('')}</div>`).join('')}`},

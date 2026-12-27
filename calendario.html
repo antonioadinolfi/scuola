@@ -615,6 +615,14 @@ if (hamburger && navLinks) {
    ============================================================ */
 const GOOGLE_SHEETS_JSON_URL = ''; // lasciare vuoto per usare solo data/events.json
 const LOCAL_EVENTS_URL = 'data/events.json';
+let chiusure = {}; // giorni senza lezione: data/chiusure.json
+function motivoChiusura(key) {
+  const c = (chiusure.chiusure || []).find(c => c.dal <= key && key <= c.al);
+  if (c) return c.motivo;
+  if (chiusure.inizioLezioni && key < chiusure.inizioLezioni) return 'lezioni non ancora iniziate';
+  if (chiusure.fineLezioni && key > chiusure.fineLezioni) return 'lezioni terminate';
+  return '';
+}
 
 const CATEGORY_LABELS = {
   'lezione': 'Lezione',
@@ -719,6 +727,7 @@ function expandRecurringEvents(rawEvents, rawData) {
 
     for (let d = new Date(first); d <= rangeEnd; d.setDate(d.getDate() + 7)) {
       const date = dateKey(d);
+      if (motivoChiusura(date)) continue; // niente orario settimanale nei giorni di chiusura
       expanded.push({
         ...ev,
         id: `${ev.id || ev.title}-${date}`,
@@ -787,6 +796,8 @@ async function loadEvents() {
       return;
     }
   }
+
+  try { chiusure = await fetchJson('data/chiusure.json'); } catch (err) { console.warn('Giorni di chiusura non disponibili', err); }
 
   // Trasforma le lezioni ricorrenti del quadro orario in eventi con data concreta.
   const expandedEvents = expandRecurringEvents(rawEvents, rawData);
@@ -909,7 +920,7 @@ function renderDashboard() {
       : 'Nessuna attività in corso';
 
   statNext.textContent = next ? (next.start || '—') : '—';
-  statNextDetail.textContent = next ? `${next.class || next.title}${next.location ? ' · ' + next.location : ''}` : 'Nessuna attività';
+  statNextDetail.textContent = next ? `${next.date === dateKey(new Date()) ? '' : formatShortDate(next.date) + ' · '}${next.class || next.title}${next.location ? ' · ' + next.location : ''}` : 'Nessuna attività';
 
   statWeek.textContent = `${weekEvents.length}`;
   statWeekDetail.textContent = weekEvents.length === 1 ? 'attività questa settimana' : 'attività questa settimana';
@@ -1095,7 +1106,8 @@ function renderWeekView() {
     if (dayEvents.length) {
       eventsWrap.innerHTML = dayEvents.map(renderEventCard).join('');
     } else {
-      eventsWrap.innerHTML = '<div class="week-day-empty">Nessun evento.</div>';
+      const motivo = motivoChiusura(key);
+      eventsWrap.innerHTML = `<div class="week-day-empty">${motivo ? 'Nessuna lezione: ' + motivo + '.' : 'Nessun evento.'}</div>`;
     }
     card.appendChild(eventsWrap);
 
@@ -1126,7 +1138,7 @@ function renderUpcoming() {
   const nextEl = document.getElementById('nextActivity');
   nextEl.innerHTML = next
     ? `<div class="sidebar-next">
-         <div class="sidebar-next-time">${next.start || 'Intera giornata'}${next.end ? ' – ' + next.end : ''}</div>
+         <div class="sidebar-next-time">${next.date === dateKey(new Date()) ? '' : formatShortDate(next.date) + ' · '}${next.start || 'Intera giornata'}${next.end ? ' – ' + next.end : ''}</div>
          <div class="sidebar-next-title">${next.title}</div>
          <div class="sidebar-next-meta">${[next.class, next.location].filter(Boolean).join(' · ') || 'Dettagli disponibili'}</div>
        </div>`

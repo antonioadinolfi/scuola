@@ -1,0 +1,16 @@
+{
+  "nota": "Giorni senza lezione. Per aggiungere una chiusura copiare una riga di 'chiusure' e cambiare le date (anno-mese-giorno, estremi compresi). Fonti: circolari del Liceo (inizio lezioni e Santo Patrono), calendario della Regione Campania, delibera n. 199 del 20 maggio 2026, e festività nazionali.",
+  "inizioLezioni": "2026-09-10",
+  "fineLezioni": "2027-06-08",
+  "chiusure": [
+    {"dal": "2026-09-29", "al": "2026-09-29", "motivo": "Santo Patrono"},
+    {"dal": "2026-11-01", "al": "2026-11-02", "motivo": "Ognissanti e Commemorazione dei defunti"},
+    {"dal": "2026-12-07", "al": "2026-12-08", "motivo": "Immacolata"},
+    {"dal": "2026-12-23", "al": "2027-01-06", "motivo": "Vacanze di Natale"},
+    {"dal": "2027-02-08", "al": "2027-02-09", "motivo": "Carnevale"},
+    {"dal": "2027-03-25", "al": "2027-03-30", "motivo": "Vacanze di Pasqua"},
+    {"dal": "2027-04-25", "al": "2027-04-25", "motivo": "Festa della Liberazione"},
+    {"dal": "2027-05-01", "al": "2027-05-01", "motivo": "Festa del Lavoro"},
+    {"dal": "2027-06-02", "al": "2027-06-02", "motivo": "Festa della Repubblica"}
+  ]
+}
