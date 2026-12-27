@@ -57,19 +57,26 @@ html.dentro .top{min-height:0;padding:0 24px}html.dentro .top .id,html.dentro .t
 <div id="stampa" aria-hidden="true"></div>
 <script src="lib/codemirror.js"></script><script src="lib/python.js"></script><script src="lib/matchbrackets.js"></script>
 <script src="dati.js"></script>
+<script src="../auth-enterprise.js"></script><script>LSCAuth.requireAuth({loginUrl:"../login.html"})</script>
 <script>
 'use strict';
 const CLASSI={2:'Seconda',3:'Terza',4:'Quarta'};
 const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ---------- avanzamenti: stessi nomi e stesso formato dei laboratori precedenti ---------- */
 const CHIAVI={2:'python-lab-cortese-seconda-v1',3:'pythonlab_strutture_v1',4:'lsc_oop_quarta_esercitazione_novembre_v1'};
+/* ogni account ha i propri esercizi, anche sullo stesso computer: la chiave finisce con l'indirizzo email */
+const UTENTE=LSCAuth.getSession(),MIA=k=>k+'::'+(UTENTE?UTENTE.email:'');
+const NOME=UTENTE&&!String(UTENTE.name||'').includes('@')?String(UTENTE.name||'').trim().replace(/\s+/g,' ').replace(/\p{L}+/gu,x=>x===x.toUpperCase()&&x.length>1?x[0]+x.slice(1).toLowerCase():x):'';
+/* i lavori fatti prima, senza account, vanno una volta sola al primo che entra da questo computer; l'originale resta */
+if(UTENTE)for(const k of Object.values(CHIAVI))try{const v=localStorage.getItem(k);if(v&&!localStorage.getItem(k+'::assegnato')){if(!localStorage.getItem(MIA(k))){const d=JSON.parse(v);for(const n of ['student','name','surname'])if(n in d)d[n]='';localStorage.setItem(MIA(k),JSON.stringify(d))}localStorage.setItem(k+'::assegnato',UTENTE.email)}}catch{}
+const ULTIMA=MIA('laboratorio-classe'),usata=c=>{try{localStorage.setItem(ULTIMA,c)}catch{}};
 const caso=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
 const NUOVO={2:()=>({index:0,student:'',classroom:'',work:{},revision:0,workId:'PYLAB-'+caso(12)}),3:()=>({active:0,code:{},done:{},name:'',cls:'',workId:'',revision:0,results:{}}),4:()=>({id:'ES-OOP4-'+caso(10),active:0,name:'',surname:'',classe:'',answers:{},revision:0})};
 const S={};let salvaOk=true;const ogg=v=>v&&typeof v==='object';
-function carica(c){let d=null;try{d=JSON.parse(localStorage.getItem(CHIAVI[c])||'null')}catch{}const base=NUOVO[c]();if(S[c]&&!d)return S[c];S[c]=ogg(d)?{...base,...d}:base;
+function carica(c){let d=null;try{d=JSON.parse(localStorage.getItem(MIA(CHIAVI[c]))||'null')}catch{}const base=NUOVO[c]();if(S[c]&&!d)return S[c];S[c]=ogg(d)?{...base,...d}:base;
 for(const k of c===2?['work']:c===3?['code','done','results']:['answers'])if(!ogg(S[c][k]))S[c][k]={};
 if(c===2&&!/^PYLAB-[0-9A-F]{24}$/.test(S[2].workId))S[2].workId='PYLAB-'+caso(12);if(c===3&&!S[3].workId)S[3].workId='PYLAB-'+caso(12);return S[c]}
-function scrivi(c){try{localStorage.setItem(CHIAVI[c],JSON.stringify(S[c]));salvaOk=true}catch{salvaOk=false}}
+function scrivi(c){try{localStorage.setItem(MIA(CHIAVI[c]),JSON.stringify(S[c]));salvaOk=true}catch{salvaOk=false}}
 const vergine=(e,t)=>!t||!t.trim()||t.trim()===(e.start||INIZIO).trim()||/^# Scrivi qui il tuo programma Python$/.test(t.trim());
 function leggi(e){if(e.tipo==='lib')return libero;const d=S[e.cl],i=e.n-1;let r;
 if(e.cl===2){const w=d.work[i]||{};r={codice:w.code,ok:!!w.passed}}else if(e.cl===3)r={codice:d.code[i],ok:!!d.done[i],es:d.results[i]};else{const a=d.answers[e.n]||{};r={codice:a.code,ok:!!a.ok,strat:a.strategy||''}}
@@ -90,7 +97,7 @@ function gruppi(L){const m=new Map();for(const e of L){if(!m.has(e.g))m.set(e.g,
 /* da riprendere: prima ciò che è in corso, poi il primo non ancora superato */
 const prossimo=L=>L.find(e=>stato(e)===1)||L.find(e=>stato(e)===0);
 function elenco(){ferma();cur=null;$('mEs').setAttribute('aria-current','page');$('mEd').removeAttribute('aria-current');document.title='Esercizi | Laboratorio Python';
-carica(classe);const nome=String(chi(classe)[0]||'').trim().split(/\s+/)[0],L=DATI.filter(e=>e.cl===classe),G=gruppi(L),p=prossimo(L),nf=L.filter(e=>stato(e)===2).length;
+carica(classe);usata(classe);const nome=NOME.split(' ')[0],L=DATI.filter(e=>e.cl===classe),G=gruppi(L),p=prossimo(L),nf=L.filter(e=>stato(e)===2).length;
 if(!scelto[classe])scelto[classe]=(p||L[0]).g;const A=scelto[classe],X=G.find(([g])=>g===A)[1],fatti=x=>x.filter(e=>stato(e)===2).length;
 $('vista').innerHTML=`<main class="home"><div class="alto"><div><h1>${nome?'Ciao, '+h(nome):'I tuoi esercizi'}</h1><p>${nf===1?'1 esercizio superato':nf+' esercizi superati'} su ${L.length}</p></div><div class="classi" role="group" aria-label="Classe">${Object.entries(CLASSI).map(([k,n])=>`<button data-c="${k}" aria-pressed="${+k===classe}">${n}</button>`).join('')}<button class="btn" id="pdf">Salva PDF</button></div></div>
 ${p?`<section class="ripr"><div><p>${stato(p)?'Riprendi da qui':nf?'Il prossimo':'Comincia da qui'} · ${h(p.g)}</p><h2>${h(p.t)}</h2></div><a class="btn oro"${FUORI} href="#${p.id}">${AZ[stato(p)]}</a></section>`:`<section class="ripr"><div><p>Classe ${CLASSI[classe].toLowerCase()}</p><h2>Hai superato tutti gli esercizi</h2></div></section>`}
@@ -100,7 +107,7 @@ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{classe=+b.datase
 $('pdf').onclick=()=>chiediDati(classe);const cambia=(g,q)=>{const y=scrollY;scelto[classe]=g;elenco();scrollTo(0,y);document.querySelector(q)?.focus({preventScroll:true})};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>cambia(b.dataset.g,`[data-g="${CSS.escape(b.dataset.g)}"]`));$('selA').onchange=v=>cambia(v.target.value,'#selA')}
 function traccia(e){if(e.tipo==='io')return `<p>${h(e.x)}</p><small>Esempio di input</small><pre>${h(e.test[0][0].join('\n'))}</pre><small>Risultato atteso</small><pre>${h(e.test[0][1])}</pre>`;if(e.tipo==='fn')return `<p>${h(e.x)}</p><small>Esempio</small><pre>${h(e.es)}</pre>`;return `<p>${h(e.x)}</p><label class="strat" for="strat">Strategia e ragionamento</label><textarea id="strat" placeholder="Prima del codice: quali classi e metodi servono, quali condizioni controllare.">${h(leggi(e).strat)}</textarea>`}
-function apri(e){ferma();cur=e;if(e.cl)carica(e.cl);const l0=leggi(e);const lib=e.tipo==='lib',L=DATI.filter(x=>x.cl===e.cl),i=L.indexOf(e);if(!lib){classe=e.cl;scelto[classe]=e.g}$(lib?'mEd':'mEs').setAttribute('aria-current','page');$(lib?'mEs':'mEd').removeAttribute('aria-current');document.title=e.t+' | Laboratorio Python';
+function apri(e){ferma();cur=e;if(e.cl)carica(e.cl);const l0=leggi(e);const lib=e.tipo==='lib',L=DATI.filter(x=>x.cl===e.cl),i=L.indexOf(e);if(!lib){classe=e.cl;usata(classe);scelto[classe]=e.g}$(lib?'mEd':'mEs').setAttribute('aria-current','page');$(lib?'mEs':'mEd').removeAttribute('aria-current');document.title=e.t+' | Laboratorio Python';
 $('vista').innerHTML=`<main class="lavoro" style="max-width:none"><div class="lt"><div><p>${lib?'Senza traccia e senza verifica':`Classe ${CLASSI[e.cl].toLowerCase()} · Esercizio ${e.n} di ${L.length} · ${h(e.g)}`}</p><h1>${h(e.t)}</h1></div><div class="fine">${lib?'':`${i>0?`<a class="btn" href="#${L[i-1].id}">Precedente</a>`:''}${i<L.length-1?`<a class="btn" href="#${L[i+1].id}">Successivo</a>`:''}`}<a class="btn" href="#">Elenco</a></div></div>
 <div class="tre${lib?' lib':''}" id="tre">${lib?'':`<section class="box tr"><div class="bt"><h2>Traccia</h2></div><div class="testo">${traccia(e)}<details><summary>Suggerimento</summary><p>${h(e.s)}</p></details></div></section><div class="div v" id="dv" role="separator" aria-orientation="vertical" aria-label="Larghezza della traccia" tabindex="0"></div>`}
 <section class="box"><div class="bt"><h2>Programma</h2><button class="btn lieve" id="ric">Ricomincia</button><button class="btn stop" id="stop" hidden>Stop</button><button class="btn${lib?' oro':''}" id="run" title="Ctrl+Invio">Esegui</button>${lib?'':'<button class="btn oro" id="ver">Verifica</button>'}</div><div class="ed" id="ed"></div></section><div class="div o" id="do" role="separator" aria-orientation="horizontal" aria-label="Altezza del programma" tabindex="0"></div>
@@ -135,12 +142,12 @@ let T;if(e.tipo==='io')T=e.test.map(([i,x],k)=>{const r=R[k],ok=!r.err&&r.pos===
 else{const righe=R[0].o.split('\n');T=e.test.map((t,i)=>{const l=righe.find(y=>y.startsWith(M+i+'|')),p=l?l.slice((M+i+'|').length):'',ok=p.startsWith('OK');const o=p.slice(3);return {ok,q:e.tipo==='fn'?`${e.f}(${t[0]})`:t[0],d:ok?'':!l?(R[0].err?spiega(R[0].err):'Prova non completata'):e.tipo==='fn'?`Atteso: ${t[1]}\nOttenuto: ${o}`:spiega(o)}})}
 const n=T.filter(t=>t.ok).length,ok=n===T.length;segna(e,{codice:vergine(e,src)?'':src,ok,es:{passed:n,total:T.length,details:T.map((t,i)=>`${t.ok?'✓':'✗'} Test ${i+1}: ${t.q}`),at:new Date().toISOString()}});dico(ok?'Superato':`${n===1?'1 prova superata':n+' prove superate'} su ${T.length}`,ok?'ok':'ko');$('ris').innerHTML=T.map(t=>`<div class="t ${t.ok?'ok':'ko'}"><b>${t.ok?'Corretto':'Da rivedere'}</b><code>${h(t.q)}</code>${t.d?`<div><code>${h(t.d)}</code></div>`:''}</div>`).join('')};
 w.postMessage({codice,casi,vivo:!ver})}
-const VUOLE={seconda:2,terza:3,quarta:4}[(new URLSearchParams(location.search).get('classe')||'').toLowerCase()];if(VUOLE)classe=VUOLE;
+const VUOLE={seconda:2,terza:3,quarta:4}[(new URLSearchParams(location.search).get('classe')||'').toLowerCase()];let ultima=0;try{ultima=+localStorage.getItem(ULTIMA)}catch{}classe=VUOLE||(CLASSI[ultima]?ultima:2);
 /* dentro l'Area studenti: niente voci doppie, ma un pulsante per aprire a tutta pagina */
 if(DENTRO){document.documentElement.classList.add('dentro');document.querySelectorAll('[data-fuori]').forEach(a=>a.hidden=true);if(STRETTO)$('mEd').target='_blank'}
 /* se si lavora in un'altra scheda, l'elenco si aggiorna da solo */
 addEventListener('storage',e=>{if(e.key==='laboratorio-tema'){scuro=e.newValue==='scuro';return tema(scuro)}if(!cur&&!$('dati').open)elenco()});
-function chiediDati(c){const [n,k]=chi(c);$('dNome').value=n||'';$('dClasse').value=k||'';$('dati').onclose=()=>{if($('dati').returnValue!=='ok')return;const d=S[c],nome=$('dNome').value.trim(),cl=$('dClasse').value.trim();
+function chiediDati(c){const [n,k]=chi(c);$('dNome').value=n||NOME;$('dClasse').value=k||'';$('dati').onclose=()=>{if($('dati').returnValue!=='ok')return;const d=S[c],nome=$('dNome').value.trim(),cl=$('dClasse').value.trim();
 if(c===2){d.student=nome;d.classroom=cl}else if(c===3){d.name=nome;d.cls=cl}else{const p=nome.split(/\s+/);d.name=p.shift()||'';d.surname=p.join(' ');d.classe=cl}d.revision=(Number.isSafeInteger(d.revision)?d.revision:0)+1;scrivi(c);stampa(c);elenco()};$('dati').returnValue='';$('dati').showModal()}
 $('dNo').onclick=()=>$('dati').close('');
 function stampa(c){const d=S[c],[n,k]=chi(c),L=DATI.filter(e=>e.cl===c),F=L.filter(e=>stato(e));$('stampa').innerHTML=`<h1>Laboratorio Python · Elaborato dello studente</h1><p><b>${h(n)}</b> · Classe ${h(k)}<br>Codice: ${h(d.workId||d.id)} · Revisione ${d.revision} · ${new Date().toLocaleString('it-IT')}<br>Esercizi superati: ${L.filter(e=>stato(e)===2).length} su ${L.length}</p>${F.map(e=>{const l=leggi(e);return `<section><h2>${e.n}. ${h(e.t)}</h2><p>${h(e.g)} · <b>${l.ok?'Verificato: prove superate':'Non ancora superato'}</b></p><p>${h(e.x)}</p>${l.strat?`<p><b>Strategia.</b> ${h(l.strat)}</p>`:''}<pre>${h(l.codice||'(nessun codice)')}</pre></section>`}).join('')||'<p>Nessun esercizio iniziato.</p>'}`;window.print()}
@@ -150,9 +157,11 @@ const ICONE={sole:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" c
 function tema(scuro){document.documentElement.classList.toggle('dark',scuro);$('tema').innerHTML=scuro?ICONE.sole+'<span>Tema chiaro</span>':ICONE.luna+'<span>Tema scuro</span>';$('tema').setAttribute('aria-label',scuro?'Passa al tema chiaro':'Passa al tema scuro')}
 let scuro=false;try{scuro=localStorage.getItem('laboratorio-tema')==='scuro'}catch{}tema(scuro);
 $('tema').onclick=()=>{scuro=!scuro;tema(scuro);try{localStorage.setItem('laboratorio-tema',scuro?'scuro':'chiaro')}catch{}};
-addEventListener('hashchange',vai);vai();
-</script><script src="../auth-enterprise.js"></script>
-<script>LSCAuth.requireAuth({loginUrl:"../login.html"});
+addEventListener('hashchange',vai);if(UTENTE)vai();
+/* tornando indietro dopo «Esci» la pagina si ricarica, così richiede l'accesso */
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script>
+<script>
 /* Esci: torna alla homepage (questa pagina è in una sottocartella) */
 addEventListener("click",e=>{if(e.target.closest("#auth-logout-btn")){e.stopPropagation();LSCAuth.clearSession();location.replace("../index.html#classi")}},true);</script>
 </body></html>
