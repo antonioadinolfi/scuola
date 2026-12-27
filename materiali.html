@@ -296,7 +296,7 @@ dialog{border:1px solid var(--line);border-radius:8px;background:var(--pan);colo
 
     async function loadJson(){
       try{
-        const response = await fetch('materiali_catalogo.json', {cache:'no-store'});
+        const response = await fetch('materiali_catalogo.json', {cache:'no-store', headers:{Accept:'text/html, application/json'}}) /* text/html: così sw.js chiede prima alla rete, e l'elenco è sempre aggiornato */;
         if (!response.ok) throw new Error('Catalogo JSON non trovato');
         const rows = await response.json();
         if (Array.isArray(rows) && rows.length) {
