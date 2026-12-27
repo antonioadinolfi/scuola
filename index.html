@@ -246,11 +246,11 @@ Promise.all([getJSON('data/events.json'),getJSON('data/chiusure.json').catch(()=
   while(n<120&&!lezione(g)){g.setDate(g.getDate()+1);n++}
   let pref='Oggi a scuola',list=[];const oggiChiuso=chiuso(now);
   if(lezione(g)){list=dayEv(EN[g.getDay()]);if(n)pref=(n>6||oggiChiuso?'Si torna a lezione ':'Prossimo giorno di lezione: ')+GG[g.getDay()]+(n>6||oggiChiuso?' '+fd(g):'')}
-  else if(W.length){document.getElementById('oggiTit').textContent='Orario delle lezioni';document.getElementById('oggi').innerHTML='<li class="sm">Le lezioni di quest’anno sono terminate.</li>';return}
+  else if(W.length){document.getElementById('oggiTit').textContent='Orario delle lezioni';document.getElementById('oggi').innerHTML='<li class="sm" style="display:block">Le lezioni di quest’anno sono terminate.</li>';return}
   document.getElementById('oggiTit').textContent=pref;
   const hm=now.getHours()*60+now.getMinutes(),dur=E.lessonUnitMinutes||55;
-  document.getElementById('oggi').innerHTML=list.length?list.map(e=>{const [h,m]=String(e.start).split(':').map(Number),t=h*60+m,on=pref==='Oggi a scuola'&&hm>=t&&hm<t+dur;
-    return `<li class="${on?'now':''}"><span class="h">${esc(e.start)}</span><span>${esc(lab(e.title))}${e.location?' · aula '+esc(e.location):''}${on?' · <b>in corso</b>':''}</span></li>`}).join('')+(oggiChiuso?`<li class="sm">Oggi non c’è lezione: ${esc(oggiChiuso.motivo)}.</li>`:''):'<li class="sm">Orario non disponibile.</li>';
+  document.getElementById('oggi').innerHTML=list.length?(oggiChiuso?`<li class="sm" style="display:block">Oggi non c’è lezione: ${esc(oggiChiuso.motivo)}.</li>`:'')+list.map(e=>{const [h,m]=String(e.start).split(':').map(Number),t=h*60+m,on=pref==='Oggi a scuola'&&hm>=t&&hm<t+dur;
+    return `<li class="${on?'now':''}"><span class="h">${esc(e.start)}</span><span>${esc(lab(e.title))}${e.location?' · aula '+esc(e.location):''}${on?' · <b>in corso</b>':''}</span></li>`}).join(''):'<li class="sm">Orario non disponibile.</li>';
 }).catch(()=>{document.getElementById('oggi').innerHTML='<li class="sm">Orario non disponibile al momento.</li>'});
 
 /* dal prof — data/articoli.json */
