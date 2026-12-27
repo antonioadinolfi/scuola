@@ -55,7 +55,7 @@ dialog{border:1px solid var(--line);border-radius:8px;background:var(--pan);colo
 </head>
 <body>
 <header class="top"><a class="id" href="#"><b>Area studenti</b><small>Prof. Antonio Adinolfi</small></a>
-<nav aria-label="Sito"><a href="percorso.html">Il mio percorso</a><a href="laboratorio-python/index.html">Esercizi Python</a><a href="lavagna.html">Lavagna</a><a href="index.html">Homepage</a></nav>
+<nav aria-label="Sito"><a id="navPercorso" href="percorso.html">Il mio percorso</a><a id="navPython" href="laboratorio-python/index.html">Esercizi Python</a><a href="lavagna.html">Lavagna</a><a href="index.html">Homepage</a></nav>
 <button class="btn" id="themeToggle" type="button"></button></header>
 <main id="elenco"><div class="alto"><div><h1 id="titolo">Materiali</h1><p id="conta"></p></div><input id="searchBox" type="search" placeholder="Cerca un materiale" aria-label="Cerca un materiale"></div>
 <div id="ripresa"></div>
@@ -257,7 +257,10 @@ dialog{border:1px solid var(--line);border-radius:8px;background:var(--pan);colo
       return `<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONE[g]}</svg></span><div><h3>${escapeHtml(item.titolo || 'Senza titolo')}</h3><p>${escapeHtml([extra, item.descrizione].filter(Boolean).join(' · '))}</p></div><a class="btn" href="${indirizzo(item)}" aria-label="Apri: ${escapeHtml(item.titolo)}">Apri</a></li>`;
     }
 
+    /* la classe scelta segue lo studente anche nelle altre pagine */
+    function collegaClasse(){ const c = slug(selectedClass); $('navPercorso').href = 'percorso.html' + (['prima','seconda','terza','quarta','quinta'].includes(c) ? '#' + c : ''); $('navPython').href = 'laboratorio-python/index.html' + (['seconda','terza','quarta'].includes(c) ? '?classe=' + c : ''); }
     function mostraElenco(){
+      collegaClasse();
       selectedItem = null; viewerFrame.innerHTML = ''; document.body.classList.remove('legge'); $('lettura').hidden = true; $('elenco').hidden = false;
       const cerca = searchBox.value.trim(), trovati = cerca ? getFilteredMaterials() : getFilteredMaterials().filter(m => m.classe === selectedClass);
       document.title = (cerca ? 'Ricerca' : selectedClass || 'Materiali') + ' | Area studenti';
@@ -274,7 +277,7 @@ dialog{border:1px solid var(--line);border-radius:8px;background:var(--pan);colo
     /* ── lettura ── */
     function openItem(item){
       selectedItem = item; selectedClass = item.classe; memoria.scrivi('materialiClasse', item.classe); memoria.scrivi('materialiUltimo:' + item.classe, item.file_path);
-      const fileHref = resolveHref(item.file_path);
+      const fileHref = resolveHref(item.file_path); collegaClasse();
       document.body.classList.add('legge'); $('elenco').hidden = true; $('lettura').hidden = false; document.title = item.titolo + ' | Area studenti';
       $('viewerDescription').textContent = [item.classe, item.categoria].filter(Boolean).join(' · '); $('viewerTitle').textContent = item.titolo || 'Materiale';
       $('torna').href = '#' + slug(item.classe); $('openFileBtn').href = fileHref;
