@@ -464,10 +464,10 @@
   {
     "classe": "Seconda",
     "titolo": "Laboratorio Python – Input e decisioni",
-    "descrizione": "38 esercizi interattivi su input, print, if / elif / else e operatori logici. Include 20 tracce di livello medio-alto o alto, con suggerimenti, test automatici e riepilogo PDF.",
+    "descrizione": "39 esercizi su input, if / elif / else e operatori logici, con suggerimenti, verifica automatica e PDF del lavoro.",
     "tipo": "esercizio",
-    "file_path": "tracce/Seconde/laboratorio_python_input_decisioni.html",
-    "target_page": "tracce/Seconde/laboratorio_python_input_decisioni.html",
+    "file_path": "laboratorio-python/seconda.html",
+    "target_page": "laboratorio-python/seconda.html",
     "ordine": 8,
     "attivo": true,
     "categoria": "Laboratorio Interattivo"
@@ -475,10 +475,10 @@
   {
     "classe": "Terza",
     "titolo": "Laboratorio Python – Liste, tuple, vettori e matrici",
-    "descrizione": "20 esercizi interattivi Python con editor Skulpt, test automatici e consegna progressiva in PDF con identificativo univoco.",
+    "descrizione": "20 esercizi su liste, tuple, vettori e matrici, con verifica automatica e PDF del lavoro.",
     "tipo": "esercizio",
-    "file_path": "tracce/Terze/laboratorio_python_strutture.html",
-    "target_page": "tracce/Terze/laboratorio_python_strutture.html",
+    "file_path": "laboratorio-python/terza.html",
+    "target_page": "laboratorio-python/terza.html",
     "ordine": 8,
     "attivo": true,
     "categoria": "Laboratorio Interattivo"
@@ -519,10 +519,10 @@
   {
     "classe": "Quarta",
     "titolo": "Esercitazione OOP di novembre · 30 tracce",
-    "descrizione": "Tutte le 30 tracce della verifica di novembre, con suggerimenti, spazio per strategia e codice Python ed esportazione in PDF. Esercitazione senza timer.",
+    "descrizione": "Le 30 tracce della verifica di novembre, con spazio per la strategia, verifica automatica e PDF del lavoro. Senza timer.",
     "tipo": "esercizio",
-    "file_path": "tracce/Quarte/esercitazione_oop_novembre.html",
-    "target_page": "tracce/Quarte/esercitazione_oop_novembre.html",
+    "file_path": "laboratorio-python/quarta.html",
+    "target_page": "laboratorio-python/quarta.html",
     "ordine": 13,
     "attivo": true,
     "categoria": "Laboratorio Interattivo"
