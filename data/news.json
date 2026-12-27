@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T18:44:54+00:00",
+  "updatedAt": "2026-12-27T23:35:21+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -87,6 +87,24 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "Stipendio su conto cointestato, al Senato si punta alle modifiche: torna la gratuità e il cointestato resta ammesso su richiesta. Prevista anche educazione finanziaria",
+          "link": "https://www.orizzontescuola.it/stipendio-su-conto-cointestato-al-senato-si-punta-alle-modifiche-torna-la-gratuita-e-il-cointestato-resta-ammesso-su-richiesta-prevista-anche-educazione-finanziaria/",
+          "pubDate": "Sun, 27 Dec 2026 20:01:45 +0000",
+          "description": "Nata con un consenso trasversale per tutelare l'autonomia economica dei lavoratori — in particolare delle donne — e trasformata in pochi giorni in un terreno di…"
+        },
+        {
+          "title": "Spoiler dall’altare alla Messa dei bambini: “Babbo Natale non esiste, Gesù sì”. E scoppia la rivolta dei genitori: “Educare alla fede significa anche saper rispettare i tempi”",
+          "link": "https://www.orizzontescuola.it/spoiler-dallaltare-alla-messa-dei-bambini-babbo-natale-non-esiste-gesu-si-e-scoppia-la-rivolta-dei-genitori-educare-alla-fede-significa-anche-saper-rispettare-i-tempi/",
+          "pubDate": "Sun, 27 Dec 2026 19:17:00 +0000",
+          "description": "C’era chi si aspettava una storia sul bue e l’asinello e chi si è ritrovato con il più brusco degli spoiler natalizi, servito direttamente dall’altare alle quat…"
+        },
+        {
+          "title": "Le professioni a rischio entro il 2032: impiegati amministrativi, cassieri, grafici e persino sviluppatori web. Quali lavori potrebbero essere ridimensionati dall’intelligenza artificiale",
+          "link": "https://www.orizzontescuola.it/le-professioni-a-rischio-entro-il-2032-impiegati-amministrativi-cassieri-grafici-e-persino-sviluppatori-web-quali-lavori-potrebbero-essere-ridimensionati-dallintelligenza-artificiale/",
+          "pubDate": "Sun, 27 Dec 2026 18:57:07 +0000",
+          "description": "Secondo il Future of Jobs Report 2027 del World Economic Forum, entro il 2032 potrebbero scomparire complessivamente 128 milioni di posti di lavoro nelle profes…"
+        },
+        {
           "title": "Stipendi, da gennaio nuovi aumenti fino a 56 euro per gli insegnanti e 59 euro per gli ATA, più indennità e una tantum. Anief: servono maggiori risorse",
           "link": "https://www.orizzontescuola.it/stipendi-da-gennaio-nuovi-aumenti-fino-a-56-euro-per-gli-insegnanti-e-59-euro-per-gli-ata-piu-indennita-e-una-tantum-anief-servono-maggiori-risorse/",
           "pubDate": "Sun, 27 Dec 2026 18:18:55 +0000",
@@ -103,24 +121,6 @@
           "link": "https://www.orizzontescuola.it/concorso-new-design-2026-27-per-gli-studenti-dei-licei-artistici-architettura-e-design-per-la-generazione-alfa-adesioni-entro-il-15-gennaio/",
           "pubDate": "Sun, 27 Dec 2026 18:04:51 +0000",
           "description": "Con nota del 23 dicembre, il Ministero dell'Istruzione e del Merito comunica l'avvio della XV edizione del concorso New Design, rivolto agli studenti del terzo,…"
-        },
-        {
-          "title": "Anno di prova 2026/27, formazione, tutoraggio e portfoglio: cosa devono fare i neoassunti. QUESTION TIME con Vulcano (FLC Cgil) LIVE Lunedì 28 dicembre alle 14:30",
-          "link": "https://www.orizzontescuola.it/anno-di-prova-2026-27-formazione-tutoraggio-e-portfoglio-cosa-devono-fare-i-neoassunti-question-time-con-vulcano-flc-cgil-live-lunedi-28-dicembre-alle-1430/",
-          "pubDate": "Sun, 27 Dec 2026 17:47:01 +0000",
-          "description": "Con la nota del 15 dicembre, il Ministero dell'Istruzione e del Merito ha fornito le indicazioni sulle attività formative per il personale docente in periodo di…"
-        },
-        {
-          "title": "100 migliori scienziate del mondo, l’Italia piazza 13 ricercatrici: più del doppio di Spagna, Regno Unito e India. Davanti ci sono solo gli Stati Uniti",
-          "link": "https://www.orizzontescuola.it/100-migliori-scienziate-del-mondo-litalia-piazza-13-ricercatrici-piu-del-doppio-di-spagna-regno-unito-e-india-davanti-ci-sono-solo-gli-stati-uniti/",
-          "pubDate": "Sun, 27 Dec 2026 17:25:48 +0000",
-          "description": "Tra i più di 6 milioni di ricercatori censiti dall'AD Scientific Index, una piattaforma internazionale che classifica gli scienziati in base all'impatto delle l…"
-        },
-        {
-          "title": "Percorsi abilitanti da 30 CFU per triennalisti, selezione per titoli solo se le domande superano i posti. Pillole di Question Time",
-          "link": "https://www.orizzontescuola.it/percorsi-abilitanti-da-30-cfu-per-triennalisti-selezione-per-titoli-solo-se-le-domande-superano-i-posti-pillole-di-question-time/",
-          "pubDate": "Sun, 27 Dec 2026 16:26:09 +0000",
-          "description": "Nel Question Time del 27 novembre 2026 su Orizzonte Scuola, condotto da Andrea Carlino con la partecipazione di Sonia Cannas, docente ed esperta in normativa sc…"
         }
       ]
     },
