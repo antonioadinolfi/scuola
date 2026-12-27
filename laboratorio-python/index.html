@@ -45,7 +45,7 @@ dialog{border:1px solid var(--line);border-radius:8px;background:var(--pan);colo
 #vista{flex:1;min-height:0}body{display:flex;flex-direction:column;min-height:100vh}body:has(.lavoro){height:100vh}@media(max-width:1120px){.es li{grid-template-columns:44px minmax(0,1fr) 124px}.es .st{display:none}.due{grid-template-columns:240px minmax(0,1fr);gap:32px}}
 @media(max-width:780px){.top .btn{padding:0;width:44px}.top .btn span{display:none}body:has(.lavoro){height:auto}.tre{display:flex;flex-direction:column;gap:14px}.div{display:none}.lavoro{height:auto}.box{min-height:220px}.ed{height:360px;flex:none}.ed .CodeMirror{height:360px!important}.due{grid-template-columns:minmax(0,1fr);gap:26px}.arg{position:static}.arg .lista{display:none}.arg select{display:block;width:100%;height:48px;background:var(--su);border:1px solid var(--line);border-radius:6px;padding:0 12px}.es li{grid-template-columns:44px minmax(0,1fr) auto}.es .st{display:none}.es p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 @media(max-width:640px){.top{padding:14px 16px}.top nav{order:3;width:100%;margin:0;gap:2px 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top .btn{margin-left:auto;padding:0;width:44px}.top .btn span{display:none}.top nav a{font-size:14.5px;white-space:nowrap;padding:5px 0}main{padding:24px 16px 60px}.es li{gap:12px}.es .btn{padding:8px 12px}.ripr{padding:20px}.ripr h2{font-size:26px}.lavoro{padding:14px}.bt{flex-wrap:wrap;padding-left:14px}.lt .fine{margin-left:0}.t b{display:block}.t div{margin-left:0}}
-</style></head><body>
+html.dentro .top{min-height:0;padding:0 24px}html.dentro .top .id,html.dentro .top .btn{display:none}html.dentro .top nav{margin:0;width:auto}</style></head><body>
 <header class="top"><a class="id" href="#"><b>Laboratorio Python</b><small>Prof. Antonio Adinolfi</small></a>
 <nav aria-label="Laboratorio"><a id="mEs" href="#">Esercizi</a><a id="mEd" href="#libero">Editor libero</a><a data-fuori href="../percorso.html">Il mio percorso</a><a data-fuori href="../materiali.html">Area studenti</a></nav>
 <button class="btn" id="tema"></button></header>
@@ -77,8 +77,8 @@ else if(e.cl===3){if('codice'in v)d.code[i]=v.codice;if('ok'in v)d.done[i]=v.ok;
 else{const a=d.answers[e.n]={strategy:'',code:'',...(d.answers[e.n]||{})};if('codice'in v)a.code=v.codice;if('ok'in v)a.ok=v.ok;if('strat'in v)a.strategy=v.strat;d.active=i}scrivi(e.cl)}
 const libero={codice:''},INIZIO='# Scrivi qui il tuo programma\n';
 const chi=c=>{const d=S[c];return c===2?[d.student,d.classroom]:c===3?[d.name,d.cls]:[[d.name,d.surname].filter(Boolean).join(' '),d.classe]};
-/* dentro l'Area studenti l'elenco sta nel riquadro e gli esercizi si aprono a tutta pagina */
-const DENTRO=window.self!==window.top,FUORI=DENTRO?' target="_blank"':'';
+/* dentro l'Area studenti se il riquadro è piccolo gli esercizi si aprono in un'altra scheda */
+const DENTRO=window.self!==window.top,STRETTO=DENTRO&&(innerWidth<1000||innerHeight<600),FUORI=STRETTO?' target="_blank"':'';
 let classe=2,cm=null,cur=null,w=null,attesa=null;
 const stato=e=>{const l=leggi(e);return l.ok?2:l.codice||l.strat?.trim()?1:0};
 const scelto={};
@@ -134,9 +134,9 @@ const n=T.filter(t=>t.ok).length,ok=n===T.length;segna(e,{codice:vergine(e,src)?
 w.postMessage({codice,casi,vivo:!ver})}
 const VUOLE={seconda:2,terza:3,quarta:4}[(new URLSearchParams(location.search).get('classe')||'').toLowerCase()];if(VUOLE)classe=VUOLE;
 /* dentro l'Area studenti: niente voci doppie, ma un pulsante per aprire a tutta pagina */
-if(DENTRO){document.querySelectorAll('[data-fuori]').forEach(a=>a.hidden=true);$('mEd').target='_blank'}
+if(DENTRO){document.documentElement.classList.add('dentro');document.querySelectorAll('[data-fuori]').forEach(a=>a.hidden=true);if(STRETTO)$('mEd').target='_blank'}
 /* se si lavora in un'altra scheda, l'elenco si aggiorna da solo */
-addEventListener('storage',()=>{if(!cur&&!$('dati').open)elenco()});
+addEventListener('storage',e=>{if(e.key==='laboratorio-tema'){scuro=e.newValue==='scuro';return tema(scuro)}if(!cur&&!$('dati').open)elenco()});
 function chiediDati(c){const [n,k]=chi(c);$('dNome').value=n||'';$('dClasse').value=k||'';$('dati').onclose=()=>{if($('dati').returnValue!=='ok')return;const d=S[c],nome=$('dNome').value.trim(),cl=$('dClasse').value.trim();
 if(c===2){d.student=nome;d.classroom=cl}else if(c===3){d.name=nome;d.cls=cl}else{const p=nome.split(/\s+/);d.name=p.shift()||'';d.surname=p.join(' ');d.classe=cl}d.revision=(Number.isSafeInteger(d.revision)?d.revision:0)+1;scrivi(c);stampa(c);elenco()};$('dati').returnValue='';$('dati').showModal()}
 $('dNo').onclick=()=>$('dati').close('');
