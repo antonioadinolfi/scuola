@@ -89,7 +89,7 @@ main{padding:26px 18px 44px}.griglia{grid-template-columns:minmax(0,1fr)}.box,.o
 <aside class="side" aria-label="Menu del percorso"><div class="menu">
   <div class="anno"><label for="anno">La tua classe</label><select id="anno"></select></div>
   <nav class="sezioni" id="sezioni" aria-label="Sezioni del percorso"></nav>
-  <nav class="lab" aria-label="Laboratori"><h2>Laboratori</h2><p class="nota">Laboratorio Python libero; gli altri con account @lscortese.com</p><div id="lab"></div></nav>
+  <nav class="lab" aria-label="Laboratori"><h2>Laboratori</h2><p class="nota">Con account @lscortese.com</p><div id="lab"></div></nav>
 </div></aside>
 <main id="main" tabindex="-1"><noscript><p>Per consultare il percorso occorre attivare JavaScript.</p></noscript></main>
 </div>
@@ -167,7 +167,7 @@ const viste={
 percorso(){const inf=unita('INF'),altre=unita().filter(u=>u.g!=='INF'),o=inf.find(adesso)||inf[0],c=corsi[o.c],p=P();
 return `<p class="sm" style="margin:0">Classe ${anno} · ${p.area}</p><h1>Il mio percorso</h1><p class="lead">Che cosa si studia, in quale periodo e quali basi riprendere. I periodi sono quelli della programmazione di Dipartimento 2026/27; il docente può adattarli alla classe.</p>
 <section class="ora"><div><span class="tag">${adesso(o)?'In programma ora':'Prima unità dell’anno'} · ${o.p}</span><h2>${o.t}</h2><p>Imparerai a ${elenco(o.o)}.</p></div><div class="btns">${c?`<a class="btn oro" href="${c.url}">Apri il corso</a><button class="btn" onclick="scheda('${o.c}')">Vedi l’unità</button>`:`<button class="btn oro" onclick="scheda('${o.c}')">Vedi l’unità</button>`}</div></section>
-<section class="box solo-tel" style="margin-top:20px"><h2>Laboratori</h2><p class="sm">Laboratorio Python libero; gli altri con account @lscortese.com</p><div class="btns">${laboratori.map(([n,u])=>`<a class="btn" href="${u}">${n}</a>`).join('')}</div></section>
+<section class="box solo-tel" style="margin-top:20px"><h2>Laboratori</h2><p class="sm">Con account @lscortese.com</p><div class="btns">${laboratori.map(([n,u])=>`<a class="btn" href="${u}">${n}</a>`).join('')}</div></section>
 <div class="due"><section class="box"><h2>Le unità di Informatica</h2>${inf.map((u,i)=>riga(u,i+1)).join('')}<h2 style="margin-top:34px">Durante l’anno</h2>${altre.map(u=>riga(u,{IA:'IA',ROB:'R',INFC:'C'}[u.g])).join('')}</section>
 <div class="lato"><section class="box"><h3 style="margin-top:0">Riparti dalle basi</h3><p>${p.recap}</p><a href="#${anno}/ripasso">Apri il ripasso</a></section>${unita().filter(u=>corsi[u.c]).map(u=>`<section class="box"><span class="sm">Corso interattivo · ${u.c}</span><h3>${corsi[u.c].t}</h3><p>${corsi[u.c].d}</p>${vai(u.c)}</section>`).join('')}</div></div>`},
 argomenti(){return `<p class="sm" style="margin:0">Classe ${anno}</p><h1>Unità per argomento</h1><p class="lead">Tutte le unità dell’anno, raggruppate per area.</p>${gruppi.filter(([g])=>unita(g).length).map(([g,n])=>`<h2 class="gruppo">${n}</h2><div class="griglia">${unita(g).map(u=>`<article class="box"><span class="tag">${u.c} · ${u.p}</span>${segno(u)}<h3>${u.t}</h3><p>${u.x.join(' · ')}</p><div class="btns"><button class="btn" onclick="scheda('${u.c}')" aria-label="Vedi l’unità: ${u.t}">Vedi l’unità</button>${corsi[u.c]?vai(u.c):''}</div></article>`).join('')}</div>`).join('')}`},

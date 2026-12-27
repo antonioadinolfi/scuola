@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Esercizi di Python con verifica automatica per le classi seconde, terze e quarte."><meta name="theme-color" content="#0d1b2e"><title>Laboratorio Python | Prof. Antonio Adinolfi</title>
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="lib/codemirror.css">
+<script>document.documentElement.classList.add("auth-checking")</script><style>html.auth-checking body{visibility:hidden}</style><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="lib/codemirror.css">
 <style>
 /* LABORATORIO PYTHON — esercizi con verifica automatica (seconde, terze, quarte).
    Esercizi e prove in dati.js. Avanzamenti nel browser, nello stesso formato dei tre
@@ -45,7 +45,10 @@ dialog{border:1px solid var(--line);border-radius:8px;background:var(--pan);colo
 #vista{flex:1;min-height:0}body{display:flex;flex-direction:column;min-height:100vh}body:has(.lavoro){height:100vh}@media(max-width:1120px){.es li{grid-template-columns:44px minmax(0,1fr) 124px}.es .st{display:none}.due{grid-template-columns:240px minmax(0,1fr);gap:32px}}
 @media(max-width:780px){.top .btn{padding:0;width:44px}.top .btn span{display:none}body:has(.lavoro){height:auto}.tre{display:flex;flex-direction:column;gap:14px}.div{display:none}.lavoro{height:auto}.box{min-height:220px}.ed{height:360px;flex:none}.ed .CodeMirror{height:360px!important}.due{grid-template-columns:minmax(0,1fr);gap:26px}.arg{position:static}.arg .lista{display:none}.arg select{display:block;width:100%;height:48px;background:var(--su);border:1px solid var(--line);border-radius:6px;padding:0 12px}.es li{grid-template-columns:44px minmax(0,1fr) auto}.es .st{display:none}.es p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 @media(max-width:640px){.top{padding:14px 16px}.top nav{order:3;width:100%;margin:0;gap:2px 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top .btn{margin-left:auto;padding:0;width:44px}.top .btn span{display:none}.top nav a{font-size:14.5px;white-space:nowrap;padding:5px 0}main{padding:24px 16px 60px}.es li{gap:12px}.es .btn{padding:8px 12px}.ripr{padding:20px}.ripr h2{font-size:26px}.lavoro{padding:14px}.bt{flex-wrap:wrap;padding-left:14px}.lt .fine{margin-left:0}.t b{display:block}.t div{margin-left:0}}
-html.dentro .top{min-height:0;padding:0 24px}html.dentro .top .id,html.dentro .top .btn{display:none}html.dentro .top nav{margin:0;width:auto}</style></head><body>
+html.dentro .top{min-height:0;padding:0 24px}html.dentro .top .id,html.dentro .top .btn{display:none}html.dentro .top nav{margin:0;width:auto}
+#auth-info{top:20px!important;right:20px!important}html.dentro #auth-info{display:none!important}html.auth-ok:not(.dentro) .top{padding-right:340px}
+@media(max-width:1180px){html.auth-ok:not(.dentro) .top{padding:64px 24px 12px}}@media(max-width:640px){html.auth-ok:not(.dentro) .top{padding:62px 16px 12px}}@media print{#auth-info{display:none!important}}
+</style></head><body>
 <header class="top"><a class="id" href="#"><b>Laboratorio Python</b><small>Prof. Antonio Adinolfi</small></a>
 <nav aria-label="Laboratorio"><a id="mEs" href="#">Esercizi</a><a id="mEd" href="#libero">Editor libero</a><a data-fuori href="../percorso.html">Il mio percorso</a><a data-fuori href="../materiali.html">Area studenti</a></nav>
 <button class="btn" id="tema"></button></header>
@@ -148,4 +151,8 @@ function tema(scuro){document.documentElement.classList.toggle('dark',scuro);$('
 let scuro=false;try{scuro=localStorage.getItem('laboratorio-tema')==='scuro'}catch{}tema(scuro);
 $('tema').onclick=()=>{scuro=!scuro;tema(scuro);try{localStorage.setItem('laboratorio-tema',scuro?'scuro':'chiaro')}catch{}};
 addEventListener('hashchange',vai);vai();
-</script></body></html>
+</script><script src="../auth-enterprise.js"></script>
+<script>LSCAuth.requireAuth({loginUrl:"../login.html"});
+/* Esci: torna alla homepage (questa pagina è in una sottocartella) */
+addEventListener("click",e=>{if(e.target.closest("#auth-logout-btn")){e.stopPropagation();LSCAuth.clearSession();location.replace("../index.html#classi")}},true);</script>
+</body></html>
