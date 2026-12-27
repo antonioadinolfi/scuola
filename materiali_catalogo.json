@@ -4,11 +4,12 @@
     "titolo": "L'Informatica e il pensiero algoritmico",
     "descrizione": "Hardware e Software.",
     "tipo": "slide",
-    "file_path": "materiali/slide/Tibone_powerpoint_parte_1.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=informatica-e-algoritmi",
+    "target_page": "diapositive/index.html?d=informatica-e-algoritmi",
     "ordine": 1,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Tibone_powerpoint_parte_1.pdf"
   },
   {
     "classe": "Prima",
@@ -59,22 +60,24 @@
     "titolo": "Gli elementi base del linguaggio",
     "descrizione": "Strutture selettive e iterative.",
     "tipo": "slide",
-    "file_path": "materiali/slide/Tibone_powerpoint_parte_2.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=selezione-e-iterazione",
+    "target_page": "diapositive/index.html?d=selezione-e-iterazione",
     "ordine": 1,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Tibone_powerpoint_parte_2.pdf"
   },
   {
     "classe": "Seconda",
     "titolo": "Gli elementi base del linguaggio",
     "descrizione": "Librerie di funzioni in Python.",
     "tipo": "slide",
-    "file_path": "materiali/slide/Tibone_powerpoint_parte_2.1.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=librerie-python",
+    "target_page": "diapositive/index.html?d=librerie-python",
     "ordine": 1,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Tibone_powerpoint_parte_2.1.pdf"
   },
   {
     "classe": "Seconda",
@@ -180,11 +183,12 @@
     "titolo": "Le strutture dati complesse",
     "descrizione": "Liste, Tuple, Set e Dizionari",
     "tipo": "slide",
-    "file_path": "materiali/slide/Tibone_powerpoint_parte_3.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=strutture-dati",
+    "target_page": "diapositive/index.html?d=strutture-dati",
     "ordine": 1,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Tibone_powerpoint_parte_3.pdf"
   },
   {
     "classe": "Terza",
@@ -246,11 +250,12 @@
     "titolo": "Programmazione a oggetti (OOP)",
     "descrizione": "Classi, oggetti, istanze, UML, incapsulamento, ereditarietà e polimorfismo.",
     "tipo": "slide",
-    "file_path": "materiali/slide/Programmazione a oggetti.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=programmazione-a-oggetti",
+    "target_page": "diapositive/index.html?d=programmazione-a-oggetti",
     "ordine": 1,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Programmazione a oggetti.pdf"
   },
   {
     "classe": "Quarta",
@@ -301,11 +306,12 @@
     "titolo": "Introduzione ai database",
     "descrizione": "Normalizzazione e progettazione concettuale.",
     "tipo": "slide",
-    "file_path": "materiali/slide/Introduzione_ai_Database_Relazionali.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=basi-di-dati",
+    "target_page": "diapositive/index.html?d=basi-di-dati",
     "ordine": 2,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Introduzione_ai_Database_Relazionali.pdf"
   },
   {
     "classe": "Quinta",
@@ -389,33 +395,36 @@
     "titolo": "Introduzione all'Analisi Numerica - OCTAVE",
     "descrizione": "OCTAVE",
     "tipo": "slide",
-    "file_path": "materiali/slide/Tibone_powerpoint_81647_c06.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=octave",
+    "target_page": "diapositive/index.html?d=octave",
     "ordine": 1,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Tibone_powerpoint_81647_c06.pdf"
   },
   {
     "classe": "Quinta",
     "titolo": "Calcolo numerico",
     "descrizione": "Algoritmi di calcolo numerico",
     "tipo": "slide",
-    "file_path": "materiali/slide/Tibone_powerpoint_81647_c07.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=calcolo-numerico",
+    "target_page": "diapositive/index.html?d=calcolo-numerico",
     "ordine": 1,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Tibone_powerpoint_81647_c07.pdf"
   },
   {
     "classe": "Quinta",
     "titolo": "Introduzione all'IA",
     "descrizione": "IA",
     "tipo": "slide",
-    "file_path": "materiali/slide/Tibone_powerpoint_81647_c08.pdf",
-    "target_page": "",
+    "file_path": "diapositive/index.html?d=intelligenza-artificiale",
+    "target_page": "diapositive/index.html?d=intelligenza-artificiale",
     "ordine": 1,
     "attivo": true,
-    "categoria": "Lezioni"
+    "categoria": "Lezioni",
+    "nota_da": "materiali/slide/Tibone_powerpoint_81647_c08.pdf"
   },
   {
     "classe": "Quinta",

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,noarchive">
+<title>Diapositive | Prof. Antonio Adinolfi</title>
+<script>document.documentElement.classList.add('auth-checking')</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* Visore delle diapositive Zanichelli: si leggono, non si scaricano né si stampano.
+   Le pagine sono file .dat che solo questo visore sa mostrare; i PDF non sono sul sito. */
+html.auth-checking body{visibility:hidden}
+*{box-sizing:border-box}body{margin:0;background:#16243a;color:#fff;font:16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;min-height:60px;padding:8px 20px;background:#0d1b2e;border-bottom:1px solid rgba(255,255,255,.14)}
+h1{font:400 23px/1.2 'DM Serif Display',Georgia,serif;margin:0;flex:1 1 200px}
+.com{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.com button,.com input{font:600 15px 'DM Sans',sans-serif;height:44px;border-radius:5px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff}.com button{padding:0 15px;cursor:pointer}.com button:hover{border-color:#e8b96a}
+.com input{width:62px;text-align:center;-moz-appearance:textfield}.com input::-webkit-inner-spin-button{appearance:none}:focus-visible{outline:2px solid #e8b96a;outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:22px 20px 40px;display:grid;gap:20px}
+.p{position:relative;width:100%;background:#fff;border-radius:4px;overflow:hidden;color:#444}.p canvas{display:block;width:100%;height:100%}.p span{position:absolute;inset:0;display:grid;place-items:center}
+footer{padding:0 20px 34px;text-align:center;font-size:14px;color:rgba(255,255,255,.78)}
+html.dentro #auth-info{display:none!important}html.auth-ok:not(.dentro) header{padding-top:66px}
+/* a tutto schermo: una diapositiva alla volta */
+:fullscreen{background:#000}:fullscreen header,:fullscreen footer,:fullscreen #auth-info{display:none!important}:fullscreen body{background:#000;overflow:hidden}:fullscreen main{display:block;max-width:none;padding:0}
+:fullscreen .p{display:none;border-radius:0}:fullscreen .p.ora{display:block;position:fixed;inset:0;margin:auto;width:min(100vw,calc(100vh*var(--r)));height:auto}
+@media(max-width:640px){header{padding:8px 12px}main{padding:12px 10px 30px;gap:12px}h1{font-size:20px}}
+@media print{body *{display:none!important}body::after{content:"Diapositive in sola consultazione.";color:#000}}
+</style>
+</head>
+<body>
+<header><h1 id="tit">Diapositive</h1><div class="com"><button id="pr" aria-label="Diapositiva precedente">‹</button><input id="num" type="number" min="1" aria-label="Numero della diapositiva"><span id="tot"></span><button id="su" aria-label="Diapositiva successiva">›</button><button id="fs">Schermo intero</button></div></header>
+<main id="m"></main>
+<footer>Diapositive del libro di testo © Zanichelli editore. Sola consultazione, per le classi del Liceo «N. Cortese».</footer>
+<script src="../auth-enterprise.js"></script><script>LSCAuth.requireAuth({loginUrl:'../login.html'})</script>
+<script>
+'use strict';
+/* t = titolo, n = numero di diapositive, h = altezza (una, o una per pagina) su larghezza 1440 */
+const RACCOLTE={
+ "informatica-e-algoritmi":{"t":"L'Informatica e il pensiero algoritmico","n":212,"h":[1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080,1080]},
+ "selezione-e-iterazione":{"t":"Gli elementi base del linguaggio","n":17,"h":1080},
+ "librerie-python":{"t":"Gli elementi base del linguaggio","n":18,"h":1019},
+ "strutture-dati":{"t":"Le strutture dati complesse","n":38,"h":1019},
+ "programmazione-a-oggetti":{"t":"Programmazione a oggetti (OOP)","n":26,"h":1080},
+ "basi-di-dati":{"t":"Introduzione ai database","n":59,"h":1019},
+ "octave":{"t":"Introduzione all'Analisi Numerica - OCTAVE","n":48,"h":1080},
+ "calcolo-numerico":{"t":"Calcolo numerico","n":48,"h":1080},
+ "intelligenza-artificiale":{"t":"Introduzione all'IA","n":26,"h":1019}
+};
+const $=x=>document.getElementById(x),id=new URLSearchParams(location.search).get('d')||'',R=Object.hasOwn(RACCOLTE,id)?RACCOLTE[id]:null,L=1440;
+if(window.self!==window.top)document.documentElement.classList.add('dentro');
+let ora=1;
+if(!R)$('m').innerHTML='<p>Queste diapositive non ci sono. <a style="color:#e8b96a" href="../materiali.html">Torna all’Area studenti</a></p>';
+else if(LSCAuth.getSession()){
+document.title=R.t+' | Diapositive';$('tit').textContent=R.t;$('tot').textContent='di '+R.n;$('num').max=R.n;
+const alt=i=>Array.isArray(R.h)?R.h[i-1]:R.h,P=[];
+for(let i=1;i<=R.n;i++){const d=document.createElement('div');d.className='p';d.style.aspectRatio=L+'/'+alt(i);d.style.setProperty('--r',L/alt(i));d.innerHTML='<span>'+i+'</span>';d.dataset.i=i;$('m').append(d);P[i]=d}
+const chiave=new TextEncoder().encode(id);
+async function mostra(i){const d=P[i];if(!d||d.stato)return;d.stato=1;try{
+const r=await fetch(id+'/'+i+'.dat');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());for(let k=0;k<b.length;k++)b[k]^=chiave[k%chiave.length];
+const im=await createImageBitmap(new Blob([b],{type:'image/webp'}));if(!d.stato){im.close();return}
+const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.setAttribute('role','img');c.setAttribute('aria-label','Diapositiva '+i+' di '+R.n);c.getContext('2d').drawImage(im,0,0);im.close();d.replaceChildren(c)}
+catch{d.stato=0;d.innerHTML='<span>Diapositiva '+i+' non caricata: controlla la connessione.</span>'}}
+/* le pagine lontane si liberano, così anche 200 diapositive non appesantiscono il telefono */
+function togli(i){const d=P[i];if(d&&d.stato){d.stato=0;d.innerHTML='<span>'+i+'</span>'}}
+function segna(i){ora=i;P.forEach((d,k)=>{d.classList.toggle('ora',k===i);if(Math.abs(k-i)>6)togli(k)});for(let k=i-2;k<=i+3;k++)mostra(k);if(document.activeElement!==$('num'))$('num').value=i;$('pr').disabled=i<2;$('su').disabled=i>=R.n}
+function vai(i){i=Math.max(1,Math.min(R.n,Math.round(i)||1));segna(i);$('num').value=i;if(!document.fullscreenElement)scrollTo(0,P[i].getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-12)}
+let att=0;addEventListener('scroll',()=>{if(document.fullscreenElement||att)return;att=requestAnimationFrame(()=>{att=0;const y=innerHeight*.4;let i=1;while(i<R.n&&P[i].getBoundingClientRect().bottom<y)i++;if(i!==ora)segna(i)})},{passive:true});
+$('pr').onclick=()=>vai(ora-1);$('su').onclick=()=>vai(ora+1);$('num').onchange=e=>vai(+e.target.value);
+if(document.fullscreenEnabled)$('fs').onclick=()=>document.documentElement.requestFullscreen().catch(()=>{});else $('fs').hidden=true;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)vai(ora)});
+$('m').onclick=()=>{if(document.fullscreenElement)vai(ora+1)};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p'].includes(e.key.toLowerCase()))return e.preventDefault();if(e.target===$('num'))return;const v={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key]||(document.fullscreenElement&&{' ':1,ArrowDown:1,ArrowUp:-1}[e.key]);if(v){e.preventDefault();vai(ora+v)}});
+for(const t of ['contextmenu','dragstart'])addEventListener(t,e=>e.preventDefault());
+segna(1)}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script>
+</body>
+</html>

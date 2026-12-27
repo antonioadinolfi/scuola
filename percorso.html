@@ -147,21 +147,21 @@ const corsi={
 /* Materiali dell'Area studenti collegati alle unità: percorso del file come in materiali_catalogo.json.
    Titolo e descrizione arrivano dal catalogo; se un file viene tolto dal catalogo sparisce anche da qui. */
 const materiali={
- '1INF3':["materiali/slide/Tibone_powerpoint_parte_1.pdf"],
+ '1INF3':["diapositive/index.html?d=informatica-e-algoritmi"],
  '1INF4':["materiali/slide/Windows_Shell_Blueprint.pdf", "classe_CLI.html"],
  '1INF5':["tracce/Prime/Esercizio_I_26102026.pdf"],
  '1INF6':["tracce/Prime/bit-byte.html"],
  '1INF7':["tracce/Prime/laboratorio_codifica_interattivo.html", "tracce/Prime/bit-byte.html"],
- '2INF3':["materiali/slide/Tibone_powerpoint_parte_2.pdf", "materiali/infografica/Infografica_variabili_if_elif_else_Python_A4.pdf", "tracce/Seconde/teoria_if_python.html", "tracce/Seconde/quiz_if_python.html", "laboratorio-python/seconda.html"],
- '2INF4':["materiali/slide/Tibone_powerpoint_parte_2.pdf", "tracce/Seconde/Esercizio_10.pdf"],
- '3INF3':["materiali/slide/Tibone_powerpoint_parte_3.pdf", "materiali/infografica/Infografica_Liste_Tuple_Python.pdf", "materiali/infografica/Infografica_List_Comprehension_Python.pdf", "laboratorio-python/terza.html"],
+ '2INF3':["diapositive/index.html?d=selezione-e-iterazione", "materiali/infografica/Infografica_variabili_if_elif_else_Python_A4.pdf", "tracce/Seconde/teoria_if_python.html", "tracce/Seconde/quiz_if_python.html", "laboratorio-python/seconda.html"],
+ '2INF4':["diapositive/index.html?d=selezione-e-iterazione", "tracce/Seconde/Esercizio_10.pdf"],
+ '3INF3':["diapositive/index.html?d=strutture-dati", "materiali/infografica/Infografica_Liste_Tuple_Python.pdf", "materiali/infografica/Infografica_List_Comprehension_Python.pdf", "laboratorio-python/terza.html"],
  '3INF4':["materiali/slide/Python_File_Handling.pdf"],
- '4INF1':["materiali/slide/Programmazione a oggetti.pdf", "materiali/infografica/Infografica_incapsulamento_Python_A4.pdf", "materiali/infografica/Infografica_ereditarieta_Python_A4.pdf", "materiali/infografica/Infografica_polimorfismo_Python_A4.pdf", "tracce/Quarte/teoria_oop_python.html", "laboratorio-python/quarta.html"],
+ '4INF1':["diapositive/index.html?d=programmazione-a-oggetti", "materiali/infografica/Infografica_incapsulamento_Python_A4.pdf", "materiali/infografica/Infografica_ereditarieta_Python_A4.pdf", "materiali/infografica/Infografica_polimorfismo_Python_A4.pdf", "tracce/Quarte/teoria_oop_python.html", "laboratorio-python/quarta.html"],
  '4INF2':["materiali/slide/4INF2_Lezione_Web_HTML5.pdf", "tracce/Quarte/codepen4.html"],
- '4INF3':["materiali/slide/Introduzione_ai_Database_Relazionali.pdf"],
- '5INF1':["materiali/slide/Tibone_powerpoint_81647_c07.pdf"],
- '5INF2':["materiali/slide/Tibone_powerpoint_81647_c06.pdf", "materiali/infografica/Infografica_MATLAB_Calcolo_Numerico.pdf", "tracce/Quinte/Esercitazione_Sistema_4x4_Excel_studenti.xlsx"],
- '5INF3':["materiali/slide/Tibone_powerpoint_81647_c08.pdf"]
+ '4INF3':["diapositive/index.html?d=basi-di-dati"],
+ '5INF1':["diapositive/index.html?d=calcolo-numerico"],
+ '5INF2':["diapositive/index.html?d=octave", "materiali/infografica/Infografica_MATLAB_Calcolo_Numerico.pdf", "tracce/Quinte/Esercitazione_Sistema_4x4_Excel_studenti.xlsx"],
+ '5INF3':["diapositive/index.html?d=intelligenza-artificiale"]
 };
 const dove=u=>typeof u==='function'?u():u;
 const laboratori=[['Laboratorio Python',()=>'laboratorio-python/index.html'+(['seconda','terza','quarta'].includes(anno)?'?classe='+anno:'')],['Laboratorio SQL','classe_sql.html'],['PanQuiz','panquiz.html']];
