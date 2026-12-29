@@ -28,10 +28,11 @@ header{background:var(--paper);border-bottom:1px solid var(--line);font-size:16p
 .head nav{display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:500}.head nav a{padding:10px 0;border-bottom:2px solid transparent}.head nav a:hover,.head nav [aria-current]{border-color:var(--gold)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}h1{font-size:clamp(40px,6vw,60px);line-height:1.08}
 .hero{padding:38px 0 30px}.cerca{position:relative;max-width:760px;margin-top:20px}.cerca svg{position:absolute;left:18px;top:19px;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:2}.cerca input{width:100%;height:60px;padding:0 18px 0 54px;font-size:19px;border:1px solid var(--bordo);border-radius:6px;background:var(--paper)}
-.classi{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);align-items:end}.classi h2{font-size:30px;margin-right:auto;padding:8px 0 12px}.classi button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;min-height:46px;cursor:pointer;font-weight:500}.classi button[aria-pressed=true]{border-color:var(--gold);font-weight:700}
+.classi{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);align-items:end}.classi h2{font-size:30px;margin-right:auto;padding:8px 0 12px}#classi{display:flex;flex-wrap:wrap;gap:0 24px}.classi button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;min-height:46px;cursor:pointer;font-weight:500}.classi button[aria-pressed=true]{border-color:var(--gold);font-weight:700}
 .due{display:grid;grid-template-columns:270px minmax(0,1fr);gap:52px;padding:26px 0 60px;align-items:start}.unita button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:9px 12px;background:none;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;text-align:left;cursor:pointer}.unita button span{color:var(--muted);font-size:15px}.unita button:hover{background:var(--tint)}.unita button[aria-pressed=true]{background:var(--tint);border-left-color:var(--gold);font-weight:700}.unita{position:sticky;top:16px}
 .voce{padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}.voce:first-child{padding-top:4px}.voce h3{font-size:27px;line-height:1.2;overflow-wrap:anywhere}.voce h3 a{color:inherit;text-decoration:none}.voce h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold)}.voce p{margin:7px 0 0;max-width:72ch;overflow-wrap:anywhere}.voce .dove{font-size:15px;color:var(--muted);margin:0 0 3px}.voce .vedi{font-size:16px;margin-top:12px}.vedi a{margin-right:14px;display:inline-block}p.gr{margin-top:28px}
-.nota{border-left:3px solid var(--gold);padding-left:14px}.es{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:15px;border-radius:6px;overflow:hidden;background:var(--navy);color:#eef2f8;max-width:820px;border:1px solid var(--line)}.es div{padding:12px 16px 15px}.es div+div{border-left:1px solid rgba(255,255,255,.16)}.es small{display:block;font-size:14px;color:#b5c2d6;margin-bottom:5px}.es pre{margin:0;font:15px/1.6 var(--mono);overflow-x:auto}
+.nota{border-left:3px solid var(--gold);padding-left:14px}.es{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:15px;border-radius:6px;overflow:hidden;background:var(--navy);color:#eef2f8;max-width:820px;border:1px solid var(--line)}.es div{padding:12px 16px 15px}.es.solo{grid-template-columns:1fr}.es div+div{border-left:1px solid rgba(255,255,255,.16)}.es small{display:block;font-size:14px;color:#b5c2d6;margin-bottom:5px}.es pre{margin:0;font:15px/1.6 var(--mono);overflow-x:auto}
+.leggi{margin:0 0 14px;font-weight:600}.leggi+.voce{padding-top:4px}
 .scelto{background:var(--paper);box-shadow:inset 4px 0 var(--gold);padding:22px!important;border-radius:5px}
 .archivio{border-top:1px solid var(--line);padding:34px 0 60px}.archivio h2,.ris h2{font-size:30px}.sm{color:var(--muted);font-size:16px}.lettere{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.lettere button{min-width:44px;height:44px;border:1px solid var(--line);border-radius:5px;background:var(--paper);cursor:pointer;font-weight:600}.lettere button:hover{border-color:var(--gold)}.lettere button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .breve h3{font:700 19px/1.35 var(--sans)}.breve{padding:16px 0}.altri{margin-top:22px;min-height:48px;padding:9px 20px;border:1px solid var(--bordo);border-radius:5px;background:var(--paper);cursor:pointer;font-weight:600}.altri:hover{border-color:var(--gold)}.ris{padding-bottom:60px}.ris h2+div{margin-top:8px}.gr{margin-top:34px}
@@ -40,7 +41,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.82);padding:22px 0;font-si
 </style></head><body>
 <header><div class="wrap head"><a class="id" href="index.html"><img src="immagini/foto_adinolfi.jpg" alt="" width="46" height="46"><span><b>Antonio Adinolfi</b><span>Glossario</span></span></a><nav aria-label="Navigazione principale"><a href="index.html">Prima pagina</a><a href="percorso.html" id="percorso">Il mio percorso</a><a href="glossario.html" aria-current="page">Glossario</a><a class="largo" href="pubblicazioni.html">Pubblicazioni</a></nav></div></header>
 <main><div class="wrap"><div class="hero"><h1>Glossario</h1><div class="cerca" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><input id="q" type="search" autocomplete="off" placeholder="Cerca una parola" aria-label="Cerca una parola"></div></div>
-<div id="casa"><div class="classi"><h2>Le parole del programma</h2><div id="classi" role="group" aria-label="Classe"></div></div>
+<div id="casa"><div class="classi"><h2>Le parole del programma</h2><div id="classi" role="group" aria-label="Classe o pubblicazioni"></div></div>
 <div class="due"><div class="unita" id="unita" role="group" aria-label="Unità"></div><div id="voci"></div></div>
 <section class="archivio" id="archivio"><h2>Archivio generale</h2><p class="sm" id="quante"></p><div class="lettere" id="lettere" role="group" aria-label="Lettera iniziale"></div><div id="elenco" aria-live="polite"></div></section></div>
 <section class="ris" id="ris" hidden><h2 id="risT" aria-live="polite"></h2><div id="risV"></div></section></div></main>
@@ -49,644 +50,396 @@ footer{background:var(--navy);color:rgba(255,255,255,.82);padding:22px 0;font-si
 'use strict';
 const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norma=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),slug=s=>norma(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-/* parole del programma: un oggetto per classe */
-const BASE='',QUANTE=3829,PAROLE=[{
- "classe": "terza",
- "unita": [
-  {
-   "c": "3INF1",
-   "t": "Selezione e iterazione",
-   "voci": [
-    {
-     "id": "condizione",
-     "t": "Condizione",
-     "alias": [
-      "espressione booleana",
-      "confronto"
-     ],
-     "d": "Espressione che può essere soltanto vera (True) o falsa (False). Decide quale strada prende il programma in una selezione e quando si ferma un ciclo while.",
-     "vedi": [
-      "selezione",
-      "operatori-logici",
-      "ciclo-while"
-     ],
-     "codice": "eta = 16\nprint(eta >= 18)\nprint(eta != 0)",
-     "esce": "False\nTrue",
-     "nota": "Il confronto di uguaglianza si scrive ==. Il simbolo = da solo assegna un valore."
-    },
-    {
-     "id": "selezione",
-     "t": "Selezione",
-     "alias": [
-      "if",
-      "elif",
-      "else",
-      "istruzione condizionale"
-     ],
-     "d": "Struttura che esegue istruzioni diverse a seconda di una condizione. In Python si scrive con if, elif ed else: viene eseguito solo il primo blocco la cui condizione è vera.",
-     "vedi": [
-      "condizione",
-      "operatori-logici"
-     ],
-     "codice": "voto = 7\nif voto >= 8:\n    print(\"Ottimo\")\nelif voto >= 6:\n    print(\"Sufficiente\")\nelse:\n    print(\"Da recuperare\")",
-     "esce": "Sufficiente"
-    },
-    {
-     "id": "operatori-logici",
-     "t": "Operatori logici",
-     "alias": [
-      "and",
-      "or",
-      "not"
-     ],
-     "d": "Parole che combinano o invertono condizioni: and è vero se sono vere entrambe, or se è vera almeno una, not cambia vero in falso e viceversa.",
-     "vedi": [
-      "condizione"
-     ],
-     "codice": "x = 15\nprint(x > 10 and x < 20)\nprint(x < 0 or x > 100)\nprint(not x == 15)",
-     "esce": "True\nFalse\nFalse"
-    },
-    {
-     "id": "iterazione",
-     "t": "Iterazione",
-     "alias": [
-      "ciclo",
-      "loop",
-      "ripetizione"
-     ],
-     "d": "Ripetizione di un gruppo di istruzioni. Ogni ripetizione si chiama anch’essa iterazione. In Python si realizza con i cicli for e while.",
-     "vedi": [
-      "ciclo-for",
-      "ciclo-while"
-     ]
-    },
-    {
-     "id": "ciclo-for",
-     "t": "Ciclo for",
-     "alias": [
-      "for",
-      "range"
-     ],
-     "d": "Ciclo che scorre uno alla volta gli elementi di una sequenza, per esempio una lista o i numeri prodotti da range. Si usa quando si sa in anticipo su che cosa ripetere.",
-     "vedi": [
-      "iterazione",
-      "lista"
-     ],
-     "codice": "for i in range(1, 4):\n    print(i, i * i)",
-     "esce": "1 1\n2 4\n3 9",
-     "nota": "range(1, 4) si ferma a 3: l’estremo finale è escluso."
-    },
-    {
-     "id": "ciclo-while",
-     "t": "Ciclo while",
-     "alias": [
-      "while",
-      "ciclo infinito"
-     ],
-     "d": "Ciclo che ripete le istruzioni finché la condizione resta vera. Si usa quando non si sa prima quante ripetizioni serviranno.",
-     "vedi": [
-      "condizione",
-      "iterazione"
-     ],
-     "codice": "n = 20\nwhile n > 1:\n    print(n)\n    n = n // 2",
-     "esce": "20\n10\n5\n2",
-     "nota": "Se dentro il ciclo nulla rende falsa la condizione, il ciclo non finisce mai."
-    },
-    {
-     "id": "accumulatore",
-     "t": "Contatore e accumulatore",
-     "alias": [
-      "contatore",
-      "accumulatore",
-      "somma"
-     ],
-     "d": "Variabili aggiornate a ogni ripetizione. Il contatore aumenta di una quantità fissa, di solito 1; l’accumulatore somma valori ogni volta diversi. Entrambi vanno inizializzati prima del ciclo.",
-     "vedi": [
-      "ciclo-for"
-     ],
-     "codice": "voti = [7, 5, 8]\ntotale = 0\nsufficienti = 0\nfor v in voti:\n    totale += v\n    if v >= 6:\n        sufficienti += 1\nprint(totale, sufficienti)",
-     "esce": "20 2"
-    }
-   ]
-  },
-  {
-   "c": "3INF2",
-   "t": "Approccio top-down",
-   "voci": [
-    {
-     "id": "top-down",
-     "t": "Approccio top-down",
-     "alias": [
-      "scomposizione",
-      "top down",
-      "raffinamenti successivi"
-     ],
-     "d": "Metodo per risolvere un problema complesso dividendolo in sottoproblemi più semplici, e questi in altri ancora, fino ad arrivare a parti facili da programmare. Ogni parte diventa di solito un sottoprogramma.",
-     "vedi": [
-      "sottoprogramma",
-      "funzione"
-     ]
-    },
-    {
-     "id": "sottoprogramma",
-     "t": "Sottoprogramma",
-     "alias": [
-      "procedura"
-     ],
-     "d": "Blocco di istruzioni con un nome, che svolge un compito preciso e può essere richiamato più volte. In Python i sottoprogrammi si scrivono come funzioni, che restituiscano o no un valore.",
-     "vedi": [
-      "funzione",
-      "top-down"
-     ],
-     "codice": "def saluta(nome):\n    print(\"Ciao,\", nome)\n\nsaluta(\"Ada\")\nsaluta(\"Alan\")",
-     "esce": "Ciao, Ada\nCiao, Alan"
-    },
-    {
-     "id": "funzione",
-     "t": "Funzione",
-     "alias": [
-      "def"
-     ],
-     "d": "Sottoprogramma definito con def. Riceve dati attraverso i parametri e può restituire un risultato con return. Il suo codice viene eseguito solo quando la funzione è chiamata.",
-     "vedi": [
-      "parametro",
-      "return",
-      "sottoprogramma"
-     ],
-     "codice": "def area(base, altezza):\n    return base * altezza\n\nprint(area(4, 3))",
-     "esce": "12"
-    },
-    {
-     "id": "parametro",
-     "t": "Parametro",
-     "alias": [
-      "parametro formale"
-     ],
-     "d": "Nome scritto tra parentesi nella definizione di una funzione. Durante l’esecuzione contiene il valore passato da chi la chiama.",
-     "vedi": [
-      "argomento",
-      "funzione"
-     ],
-     "codice": "def doppio(n):      # n è il parametro\n    return 2 * n\n\nprint(doppio(5))    # 5 è l'argomento",
-     "esce": "10"
-    },
-    {
-     "id": "argomento",
-     "t": "Argomento",
-     "alias": [
-      "parametro attuale",
-      "passaggio dei parametri"
-     ],
-     "d": "Valore scritto tra parentesi quando si chiama una funzione. Viene assegnato al parametro corrispondente, in ordine di posizione oppure indicando il nome.",
-     "vedi": [
-      "parametro",
-      "mutabile"
-     ],
-     "codice": "def potenza(base, esponente):\n    return base ** esponente\n\nprint(potenza(2, 3))\nprint(potenza(esponente=2, base=5))",
-     "esce": "8\n25"
-    },
-    {
-     "id": "return",
-     "t": "Valore restituito",
-     "alias": [
-      "return",
-      "valore di ritorno"
-     ],
-     "d": "Risultato che una funzione consegna a chi l’ha chiamata, tramite return. L’istruzione return conclude anche l’esecuzione della funzione.",
-     "vedi": [
-      "funzione"
-     ],
-     "codice": "def massimo(a, b):\n    if a > b:\n        return a\n    return b\n\nm = massimo(4, 9)\nprint(m + 1)",
-     "esce": "10",
-     "nota": "print mostra un valore sullo schermo, return lo consegna al programma. Senza return la funzione restituisce None."
-    },
-    {
-     "id": "variabile-locale",
-     "t": "Variabile locale",
-     "alias": [
-      "ambito",
-      "scope"
-     ],
-     "d": "Variabile creata dentro una funzione. Esiste solo mentre la funzione è in esecuzione e non si può usare fuori. Anche i parametri sono variabili locali.",
-     "vedi": [
-      "variabile-globale",
-      "parametro"
-     ],
-     "codice": "def prova():\n    x = 5\n    print(\"dentro:\", x)\n\nx = 1\nprova()\nprint(\"fuori:\", x)",
-     "esce": "dentro: 5\nfuori: 1"
-    },
-    {
-     "id": "variabile-globale",
-     "t": "Variabile globale",
-     "alias": [
-      "global"
-     ],
-     "d": "Variabile creata fuori dalle funzioni. Una funzione può leggerla, ma per assegnarle un nuovo valore deve dichiararla con global. Di norma è meglio passare i dati come parametri.",
-     "vedi": [
-      "variabile-locale",
-      "parametro"
-     ],
-     "codice": "iva = 22\n\ndef prezzo_finale(p):\n    return p + p * iva / 100\n\nprint(prezzo_finale(50))",
-     "esce": "61.0"
-    },
-    {
-     "id": "modulo",
-     "t": "Modulo",
-     "alias": [
-      "import",
-      "libreria"
-     ],
-     "d": "File Python che raccoglie funzioni e altri oggetti pronti da usare. Si carica con import. Python ne comprende molti, per esempio math e random.",
-     "vedi": [
-      "funzione"
-     ],
-     "codice": "import math\n\nprint(math.sqrt(81))",
-     "esce": "9.0"
-    }
-   ]
-  },
-  {
-   "c": "3INF3",
-   "t": "Dati strutturati",
-   "voci": [
-    {
-     "id": "struttura-dati",
-     "t": "Struttura dati",
-     "alias": [
-      "dato strutturato"
-     ],
-     "d": "Modo di organizzare più dati sotto un solo nome, con operazioni per leggerli e modificarli. La scelta dipende dall’uso: lista per una sequenza che cambia, tupla per dati fissi, dizionario per cercare tramite una chiave.",
-     "vedi": [
-      "lista",
-      "tupla",
-      "dizionario"
-     ]
-    },
-    {
-     "id": "lista",
-     "t": "Lista",
-     "alias": [
-      "list",
-      "array",
-      "vettore"
-     ],
-     "d": "Sequenza ordinata e modificabile di elementi, scritta tra parentesi quadre. Gli elementi si raggiungono con un indice e si possono aggiungere, cambiare o togliere.",
-     "vedi": [
-      "indice",
-      "slicing",
-      "metodo",
-      "tupla"
-     ],
-     "codice": "spesa = [\"pane\", \"latte\"]\nspesa.append(\"uova\")\nspesa[0] = \"riso\"\nprint(spesa)\nprint(len(spesa))",
-     "esce": "['riso', 'latte', 'uova']\n3"
-    },
-    {
-     "id": "indice",
-     "t": "Indice",
-     "alias": [
-      "posizione"
-     ],
-     "d": "Numero intero che indica la posizione di un elemento in una sequenza. In Python si parte da 0; gli indici negativi contano dalla fine, quindi -1 è l’ultimo elemento.",
-     "vedi": [
-      "lista",
-      "tupla",
-      "slicing"
-     ],
-     "codice": "colori = [\"rosso\", \"verde\", \"blu\"]\nprint(colori[0])\nprint(colori[-1])",
-     "esce": "rosso\nblu",
-     "nota": "In una lista di 3 elementi l’indice 3 non esiste e provoca un IndexError."
-    },
-    {
-     "id": "slicing",
-     "t": "Slicing",
-     "alias": [
-      "sottosequenza",
-      "fetta"
-     ],
-     "d": "Operazione che estrae una parte di una sequenza indicando inizio e fine separati dai due punti. L’elemento di inizio è compreso, quello di fine è escluso.",
-     "vedi": [
-      "indice",
-      "lista"
-     ],
-     "codice": "n = [10, 20, 30, 40, 50]\nprint(n[1:4])\nprint(n[:2])\nprint(n[3:])",
-     "esce": "[20, 30, 40]\n[10, 20]\n[40, 50]"
-    },
-    {
-     "id": "metodo",
-     "t": "Metodo",
-     "alias": [
-      "append",
-      "sort",
-      "pop"
-     ],
-     "d": "Funzione che appartiene a un oggetto e si chiama scrivendo un punto dopo il suo nome. Le liste, per esempio, hanno append, insert, pop e sort.",
-     "vedi": [
-      "lista",
-      "funzione"
-     ],
-     "codice": "voti = [8, 5, 7]\nvoti.sort()\nultimo = voti.pop()\nprint(voti, ultimo)",
-     "esce": "[5, 7] 8",
-     "nota": "sort modifica la lista e restituisce None: scrivere v = v.sort() fa perdere i dati."
-    },
-    {
-     "id": "tupla",
-     "t": "Tupla",
-     "alias": [
-      "tuple"
-     ],
-     "d": "Sequenza ordinata di elementi che, una volta creata, non si può modificare. Si scrive di solito tra parentesi tonde ed è adatta a dati che stanno insieme e non devono cambiare, come le coordinate di un punto.",
-     "vedi": [
-      "lista",
-      "mutabile"
-     ],
-     "codice": "punto = (3, 7)\nx, y = punto\nprint(x + y)",
-     "esce": "10",
-     "nota": "Con un solo elemento serve la virgola: (5,) è una tupla, (5) è un numero."
-    },
-    {
-     "id": "dizionario",
-     "t": "Dizionario",
-     "alias": [
-      "dict"
-     ],
-     "d": "Raccolta di coppie chiave-valore, scritta tra parentesi graffe. Si arriva a un valore indicando la sua chiave, non una posizione.",
-     "vedi": [
-      "chiave-valore",
-      "lista"
-     ],
-     "codice": "eta = {\"Ada\": 16, \"Alan\": 17}\neta[\"Grace\"] = 16\nprint(eta[\"Alan\"])\nfor nome in eta:\n    print(nome, eta[nome])",
-     "esce": "17\nAda 16\nAlan 17\nGrace 16"
-    },
-    {
-     "id": "chiave-valore",
-     "t": "Chiave e valore",
-     "alias": [
-      "chiave",
-      "key",
-      "value"
-     ],
-     "d": "Le due parti di ogni elemento di un dizionario. La chiave è unica e serve per la ricerca; il valore è il dato associato e può ripetersi. Una chiave deve essere di un tipo immutabile, per esempio una stringa o un numero.",
-     "vedi": [
-      "dizionario",
-      "mutabile"
-     ],
-     "codice": "prezzi = {\"mela\": 2, \"pera\": 3}\nprint(\"mela\" in prezzi)\nprint(prezzi.get(\"kiwi\", 0))",
-     "esce": "True\n0",
-     "nota": "Leggere con le quadre una chiave che non c’è provoca un KeyError; get evita l’errore."
-    },
-    {
-     "id": "mutabile",
-     "t": "Mutabile e immutabile",
-     "alias": [
-      "mutabilità"
-     ],
-     "d": "Un oggetto mutabile può cambiare dopo la creazione, come liste e dizionari; uno immutabile no, come numeri, stringhe e tuple. Se una funzione modifica una lista ricevuta come argomento, la modifica si vede anche fuori.",
-     "vedi": [
-      "lista",
-      "tupla",
-      "argomento"
-     ],
-     "codice": "def aggiungi(l):\n    l.append(99)\n\nnumeri = [1, 2]\naggiungi(numeri)\nprint(numeri)",
-     "esce": "[1, 2, 99]"
-    },
-    {
-     "id": "list-comprehension",
-     "t": "List comprehension",
-     "alias": [
-      "comprensione di lista"
-     ],
-     "d": "Forma breve per costruire una lista a partire da una sequenza, con un’eventuale condizione che sceglie gli elementi.",
-     "vedi": [
-      "lista",
-      "ciclo-for"
-     ],
-     "codice": "pari = [n for n in range(10) if n % 2 == 0]\nprint(pari)",
-     "esce": "[0, 2, 4, 6, 8]"
-    },
-    {
-     "id": "matrice",
-     "t": "Matrice",
-     "alias": [
-      "tabella",
-      "lista di liste"
-     ],
-     "d": "Tabella di dati disposti in righe e colonne. In Python si può rappresentare con una lista di liste: il primo indice sceglie la riga, il secondo la colonna.",
-     "vedi": [
-      "lista",
-      "indice"
-     ],
-     "codice": "m = [[1, 2, 3],\n     [4, 5, 6]]\nprint(m[1][2])\nfor riga in m:\n    print(sum(riga))",
-     "esce": "6\n6\n15"
-    }
-   ]
-  },
-  {
-   "c": "3INF4",
-   "t": "Gestione dei file",
-   "voci": [
-    {
-     "id": "file",
-     "t": "File",
-     "alias": [
-      "archivio"
-     ],
-     "d": "Insieme di dati con un nome, conservato su una memoria permanente. A differenza delle variabili, resta disponibile quando il programma finisce.",
-     "vedi": [
-      "file-di-testo",
-      "modalita",
-      "percorso"
-     ]
-    },
-    {
-     "id": "file-di-testo",
-     "t": "File di testo",
-     "alias": [
-      "txt"
-     ],
-     "d": "File che contiene caratteri leggibili, organizzati in righe. Un programma può leggerlo tutto insieme oppure una riga alla volta.",
-     "vedi": [
-      "with",
-      "modalita",
-      "csv"
-     ],
-     "codice": "with open(\"nomi.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Ada\\nAlan\\n\")\n\nwith open(\"nomi.txt\", encoding=\"utf-8\") as f:\n    for riga in f:\n        print(riga.strip())",
-     "esce": "Ada\nAlan",
-     "nota": "Ogni riga letta termina con il carattere di a capo: strip lo toglie."
-    },
-    {
-     "id": "percorso",
-     "t": "Percorso",
-     "alias": [
-      "path",
-      "cartella"
-     ],
-     "d": "Testo che indica dove si trova un file. È assoluto se parte dalla radice del disco, relativo se parte dalla cartella di lavoro del programma.",
-     "vedi": [
-      "file"
-     ]
-    },
-    {
-     "id": "modalita",
-     "t": "Modalità di apertura",
-     "alias": [
-      "open",
-      "lettura",
-      "scrittura"
-     ],
-     "d": "Indica a open che cosa si vuole fare con il file: \"r\" legge, \"w\" scrive da capo, \"a\" aggiunge in fondo.",
-     "vedi": [
-      "file-di-testo",
-      "with"
-     ],
-     "codice": "with open(\"diario.txt\", \"w\") as f:\n    f.write(\"lunedì\\n\")\nwith open(\"diario.txt\", \"a\") as f:\n    f.write(\"martedì\\n\")\nwith open(\"diario.txt\") as f:\n    print(f.read())",
-     "esce": "lunedì\nmartedì",
-     "nota": "\"w\" cancella subito il contenuto di un file già esistente."
-    },
-    {
-     "id": "with",
-     "t": "Istruzione with",
-     "alias": [
-      "close",
-      "chiusura del file"
-     ],
-     "d": "Apre un file e lo chiude automaticamente alla fine del blocco, anche se nel frattempo si verifica un errore.",
-     "vedi": [
-      "modalita",
-      "file-di-testo"
-     ],
-     "codice": "with open(\"prova.txt\", \"w\") as f:\n    f.write(\"ciao\")\nprint(f.closed)",
-     "esce": "True"
-    },
-    {
-     "id": "csv",
-     "t": "CSV",
-     "alias": [
-      "comma-separated values"
-     ],
-     "d": "Formato di testo per le tabelle: ogni riga del file è una riga della tabella e i valori sono separati da una virgola o, spesso in Italia, da un punto e virgola. Si può aprire con un foglio di calcolo.",
-     "vedi": [
-      "file-di-testo",
-      "json"
-     ],
-     "codice": "import csv\n\nwith open(\"voti.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow([\"nome\", \"voto\"])\n    w.writerow([\"Ada\", 9])\n\nwith open(\"voti.csv\", newline=\"\") as f:\n    for riga in csv.reader(f):\n        print(riga)",
-     "esce": "['nome', 'voto']\n['Ada', '9']",
-     "nota": "I valori letti da un CSV sono stringhe: per fare calcoli vanno convertiti."
-    },
-    {
-     "id": "json",
-     "t": "JSON",
-     "alias": [
-      "javascript object notation"
-     ],
-     "d": "Formato di testo per salvare e scambiare dati strutturati, con una sintassi simile a quella di liste e dizionari. Il modulo json converte da Python a JSON e viceversa.",
-     "vedi": [
-      "dizionario",
-      "csv",
-      "modulo"
-     ],
-     "codice": "import json\n\nalunno = {\"nome\": \"Ada\", \"voti\": [9, 8]}\ntesto = json.dumps(alunno)\nprint(testo)\ncopia = json.loads(testo)\nprint(copia[\"voti\"][0])",
-     "esce": "{\"nome\": \"Ada\", \"voti\": [9, 8]}\n9"
-    },
-    {
-     "id": "eccezione",
-     "t": "Eccezione",
-     "alias": [
-      "try",
-      "except",
-      "errore"
-     ],
-     "d": "Errore che si verifica durante l’esecuzione, per esempio un file che non esiste. Se non viene gestita con try ed except, il programma si interrompe.",
-     "vedi": [
-      "file",
-      "with"
-     ],
-     "codice": "try:\n    f = open(\"manca.txt\")\nexcept FileNotFoundError:\n    print(\"File non trovato\")",
-     "esce": "File non trovato"
-    }
-   ]
-  },
-  {
-   "c": "3INF5",
-   "t": "Interfaccia grafica",
-   "voci": [
-    {
-     "id": "gui",
-     "t": "Interfaccia grafica",
-     "alias": [
-      "gui",
-      "graphical user interface"
-     ],
-     "d": "Parte di un programma con cui l’utente interagisce attraverso finestre, pulsanti e caselle, invece di scrivere comandi. Si indica spesso con la sigla GUI.",
-     "vedi": [
-      "componente",
-      "evento"
-     ]
-    },
-    {
-     "id": "componente",
-     "t": "Componente grafico",
-     "alias": [
-      "widget",
-      "controllo",
-      "pulsante",
-      "etichetta"
-     ],
-     "d": "Elemento dell’interfaccia: pulsante, etichetta, casella di testo, elenco. Ha proprietà, come testo e colore, e può reagire alle azioni dell’utente. In molte librerie si chiama widget.",
-     "vedi": [
-      "gui",
-      "layout",
-      "evento"
-     ]
-    },
-    {
-     "id": "evento",
-     "t": "Evento",
-     "alias": [
-      "clic"
-     ],
-     "d": "Qualcosa che accade mentre il programma è in funzione, per esempio un clic o la pressione di un tasto. In un programma con interfaccia grafica sono gli eventi a decidere quando si esegue il codice.",
-     "vedi": [
-      "gestore",
-      "gui"
-     ]
-    },
-    {
-     "id": "gestore",
-     "t": "Gestore di evento",
-     "alias": [
-      "callback",
-      "event handler"
-     ],
-     "d": "Funzione collegata a un evento: viene eseguita quando l’evento si verifica. È chiamata anche callback.",
-     "vedi": [
-      "evento",
-      "funzione"
-     ],
-     "codice": "def al_clic():\n    print(\"Pulsante premuto\")\n\nazioni = {\"clic\": al_clic}\nazioni[\"clic\"]()     # accade l'evento",
-     "esce": "Pulsante premuto",
-     "nota": "Quando si collega la funzione si scrive solo il nome, senza parentesi: con le parentesi verrebbe eseguita subito."
-    },
-    {
-     "id": "layout",
-     "t": "Layout",
-     "alias": [
-      "disposizione"
-     ],
-     "d": "Disposizione dei componenti nella finestra. Un buon layout resta ordinato anche quando la finestra cambia dimensione.",
-     "vedi": [
-      "componente",
-      "gui"
-     ]
-    }
-   ]
-  }
- ]
-}];
+/* parole del programma: un gruppo per classe, più le pubblicazioni */
+const BASE='',QUANTE=3829,PAROLE=[
+{"classe":"prima","unita":[
+{"c":"1INF1","t":"Internet e cloud","voci":[
+{"id":"internet","t":"Internet","alias":["rete"],"d":"Rete mondiale che collega fra loro moltissime reti di computer. I dispositivi si scambiano dati seguendo regole comuni, i protocolli.","vedi":["web","browser","cloud"]},
+{"id":"web","t":"World Wide Web","alias":["www","web","sito"],"d":"Insieme delle pagine collegate fra loro da link e raggiungibili con un browser. È uno dei servizi di Internet, come la posta elettronica.","vedi":["internet","browser","url"],"nota":"Web e Internet non sono la stessa cosa: Internet è la rete, il Web un servizio che la usa."},
+{"id":"browser","t":"Browser","alias":["chrome","edge","firefox"],"d":"Programma che richiede le pagine web e le mostra sullo schermo. Chrome, Edge, Firefox e Safari sono browser.","vedi":["web","motore-di-ricerca","url"]},
+{"id":"motore-di-ricerca","t":"Motore di ricerca","alias":["google"],"d":"Servizio che cerca nel Web le pagine legate alle parole scritte dall’utente e le elenca in ordine di importanza stimata. Il primo risultato non è per forza il più affidabile.","vedi":["browser"],"nota":"Il motore di ricerca è un sito; il browser è il programma con cui lo si apre."},
+{"id":"url","t":"URL","alias":["indirizzo web","link"],"d":"Indirizzo che individua una risorsa sul Web. Indica di solito il protocollo, il nome del sito e la posizione della pagina.","vedi":["web","browser"],"codice":"https://antonioadinolfiscuola.it/glossario.html\n\nhttps                      protocollo\nantonioadinolfiscuola.it   nome del sito\n/glossario.html            pagina"},
+{"id":"posta-elettronica","t":"Posta elettronica","alias":["email","e-mail","gmail","allegato"],"d":"Servizio per inviare messaggi e allegati a uno o più indirizzi. Un indirizzo ha la forma nome@dominio.","vedi":["internet","cloud"],"nota":"Con Ccn si nascondono ai destinatari gli indirizzi degli altri; con Cc li vedono tutti."},
+{"id":"cloud","t":"Cloud computing","alias":["cloud","google drive","drive"],"d":"Uso, tramite Internet, di spazio e programmi che si trovano su computer lontani. I file salvati nel cloud si aprono da qualsiasi dispositivo collegato, con il proprio account.","vedi":["internet","condivisione"]},
+{"id":"condivisione","t":"Condivisione","alias":["condividere","permessi"],"d":"Possibilità di far usare un proprio file ad altre persone scegliendo che cosa possono fare: soltanto leggere, commentare o anche modificare.","vedi":["cloud"],"nota":"«Chiunque abbia il link» vuol dire proprio chiunque: prima di sceglierlo conviene pensarci."}
+]},
+{"c":"1INF2","t":"Presentazioni","voci":[
+{"id":"diapositiva","t":"Diapositiva","alias":["slide"],"d":"Singola schermata di una presentazione. Funziona meglio se contiene una sola idea, con poche parole e un’immagine utile.","vedi":["layout-diapositiva","tema"]},
+{"id":"layout-diapositiva","t":"Layout della diapositiva","alias":["disposizione"],"d":"Schema che stabilisce dove stanno titolo, testo e immagini in una diapositiva. Usare i layout già pronti mantiene ordinata la presentazione.","vedi":["diapositiva","tema"]},
+{"id":"tema","t":"Tema","alias":["modello","sfondo"],"d":"Insieme di colori, caratteri e sfondi applicato a tutta la presentazione, che così ha un aspetto uniforme.","vedi":["diapositiva"]},
+{"id":"transizione","t":"Transizione","alias":["passaggio"],"d":"Effetto che si vede passando da una diapositiva alla successiva.","vedi":["animazione","diapositiva"]},
+{"id":"animazione","t":"Animazione","alias":["effetto"],"d":"Movimento di un oggetto dentro una diapositiva, per esempio un testo che compare con un clic. Se ce ne sono troppe, distraggono.","vedi":["transizione"]},
+{"id":"collegamento","t":"Collegamento ipertestuale","alias":["link","ipertesto"],"d":"Testo o immagine che, con un clic, porta a un’altra diapositiva, a un file o a una pagina web. Permette di costruire presentazioni non lineari.","vedi":["url","diapositiva"]}
+]},
+{"c":"1INF3","t":"Architettura del computer","voci":[
+{"id":"hardware","t":"Hardware","alias":["componenti"],"d":"Parte fisica del computer: tutto ciò che si può toccare, come processore, memorie, schermo e tastiera.","vedi":["software","cpu","periferica"]},
+{"id":"software","t":"Software","alias":["programma","applicazione"],"d":"Insieme dei programmi, cioè delle istruzioni che dicono all’hardware che cosa fare. Si distingue in software di base, come il sistema operativo, e software applicativo.","vedi":["hardware","sistema-operativo"]},
+{"id":"von-neumann","t":"Modello di Von Neumann","alias":["macchina di von neumann","architettura"],"d":"Schema su cui si basano i computer: un processore, una memoria che contiene sia i dati sia i programmi, dispositivi di ingresso e uscita, e il bus che li collega.","vedi":["cpu","ram","bus","periferica"]},
+{"id":"cpu","t":"CPU","alias":["processore","unità centrale di elaborazione"],"d":"Unità che esegue le istruzioni dei programmi. Ripete continuamente tre fasi: preleva un’istruzione dalla memoria, la decodifica e la esegue.","vedi":["von-neumann","ram","frequenza"]},
+{"id":"ram","t":"RAM","alias":["memoria centrale","memoria volatile"],"d":"Memoria di lavoro che contiene i programmi in esecuzione e i loro dati. È veloce ma volatile: si svuota quando il computer si spegne.","vedi":["cpu","memoria-di-massa"],"nota":"Un documento non ancora salvato si trova solo nella RAM: senza corrente si perde."},
+{"id":"memoria-di-massa","t":"Memoria di massa","alias":["disco","ssd","hard disk","chiavetta usb"],"d":"Memoria che conserva i dati anche a computer spento, come dischi SSD, dischi fissi e chiavette USB. È più capiente della RAM ma più lenta.","vedi":["ram","file-cartella"]},
+{"id":"bus","t":"Bus","alias":["collegamento interno"],"d":"Insieme di linee che trasportano dati, indirizzi e segnali di controllo fra processore, memoria e dispositivi.","vedi":["von-neumann","cpu"]},
+{"id":"periferica","t":"Periferica","alias":["input","output","dispositivo"],"d":"Dispositivo collegato al computer per far entrare o uscire informazioni. Tastiera e mouse sono di input, schermo e stampante di output, uno schermo tattile è di entrambi i tipi.","vedi":["hardware","von-neumann"]},
+{"id":"frequenza","t":"Frequenza di clock","alias":["clock","gigahertz","ghz"],"d":"Numero di impulsi al secondo che scandiscono il lavoro del processore. Si misura in gigahertz: 1 GHz corrisponde a un miliardo di impulsi al secondo.","vedi":["cpu"],"nota":"Una frequenza più alta non basta a rendere un processore più veloce: contano anche i core e il modo in cui è costruito."}
+]},
+{"c":"1INF4","t":"Sistema operativo","voci":[
+{"id":"sistema-operativo","t":"Sistema operativo","alias":["windows","linux","android","macos"],"d":"Software di base che gestisce l’hardware, avvia i programmi, organizza i file e permette all’utente di usare il computer. Windows, Linux, macOS e Android sono sistemi operativi.","vedi":["software","processo","file-cartella"]},
+{"id":"file-cartella","t":"File e cartella","alias":["file","cartella","directory"],"d":"Un file è un insieme di dati con un nome, come un testo o una foto. Una cartella raccoglie file e altre cartelle, e permette di tenerli in ordine.","vedi":["estensione","percorso-file","memoria-di-massa"]},
+{"id":"estensione","t":"Estensione","alias":["docx","pdf","jpg"],"d":"Parte finale del nome di un file, dopo l’ultimo punto. Indica il tipo di contenuto e il programma adatto ad aprirlo.","vedi":["file-cartella"],"codice":"relazione.docx   documento di testo\nfoto.jpg         immagine\ncalcoli.py       programma Python","nota":"Cambiare l’estensione cambia solo il nome: non converte il contenuto del file."},
+{"id":"percorso-file","t":"Percorso di un file","alias":["path","albero delle cartelle"],"d":"Elenco delle cartelle da attraversare per arrivare a un file. In Windows i nomi sono separati da una barra rovesciata.","vedi":["file-cartella","shell"],"codice":"C:\\Utenti\\Ada\\Documenti\\tema.docx"},
+{"id":"shell","t":"Shell","alias":["riga di comando","cmd","prompt dei comandi"],"d":"Programma che riceve i comandi scritti dall’utente e li fa eseguire dal sistema operativo.","vedi":["sistema-operativo","percorso-file"],"codice":"cd Documenti      entra nella cartella\ndir               elenca i file\nmkdir Scuola      crea una cartella"},
+{"id":"processo","t":"Processo","alias":["multitasking","programma in esecuzione"],"d":"Programma in esecuzione. Il sistema operativo alterna molto rapidamente i processi sul processore, tanto che sembrano andare avanti tutti insieme.","vedi":["sistema-operativo","cpu"]},
+{"id":"backup","t":"Backup","alias":["copia di sicurezza"],"d":"Copia dei file conservata in un altro posto, per esempio un disco esterno o il cloud, da usare se gli originali si perdono o si rovinano.","vedi":["cloud","memoria-di-massa"],"nota":"Una copia sullo stesso disco non basta: se il disco si rompe si perdono entrambe."}
+]},
+{"c":"1INF5","t":"Documenti di testo","voci":[
+{"id":"carattere-font","t":"Tipo di carattere","alias":["font","corpo","grassetto","corsivo"],"d":"Disegno con cui sono scritte le lettere, detto anche font. Si può scegliere la dimensione e lo stile, come grassetto e corsivo.","vedi":["formattazione","stile"]},
+{"id":"formattazione","t":"Formattazione","alias":["formattare"],"d":"Aspetto dato a un testo: tipo di carattere, dimensione, colore, allineamento e spazi. Non cambia le parole, solo il modo in cui si presentano.","vedi":["carattere-font","paragrafo","stile"]},
+{"id":"paragrafo","t":"Paragrafo","alias":["allineamento","interlinea","rientro"],"d":"Parte di testo che finisce quando si preme Invio. Allineamento, interlinea e rientri si applicano al paragrafo intero.","vedi":["formattazione"]},
+{"id":"stile","t":"Stile","alias":["titolo 1","sommario"],"d":"Formattazione con un nome, per esempio Titolo 1. Modificando lo stile cambiano tutte le parti che lo usano; dai titoli si può creare il sommario in automatico.","vedi":["formattazione","paragrafo"]},
+{"id":"intestazione","t":"Intestazione e piè di pagina","alias":["numero di pagina"],"d":"Zone in alto e in basso che si ripetono su ogni pagina, usate per il titolo, il nome dell’autore o il numero di pagina.","vedi":["stile"]}
+]},
+{"c":"1INF6","t":"Sistemi di numerazione","voci":[
+{"id":"sistema-posizionale","t":"Sistema posizionale","alias":["sistema di numerazione","peso"],"d":"Modo di scrivere i numeri in cui il valore di una cifra dipende dalla sua posizione. Ogni posizione vale una potenza della base.","vedi":["base","sistema-binario"],"codice":"507 = 5·10² + 0·10¹ + 7·10⁰"},
+{"id":"base","t":"Base","alias":["cifre"],"d":"Numero di cifre diverse usate da un sistema di numerazione. La base 10 usa le cifre da 0 a 9, la base 2 solo 0 e 1.","vedi":["sistema-posizionale","sistema-binario","esadecimale"]},
+{"id":"sistema-binario","t":"Sistema binario","alias":["binario","base 2"],"d":"Sistema di numerazione in base 2, usato dai computer perché due cifre si rappresentano facilmente con due stati fisici.","vedi":["bit","base","conversione"],"codice":"1011₂ = 1·8 + 0·4 + 1·2 + 1·1 = 11"},
+{"id":"conversione","t":"Conversione di base","alias":["divisioni successive"],"d":"Passaggio di un numero da una base a un’altra. Da decimale a binario si divide più volte per 2 e si leggono i resti dall’ultimo al primo.","vedi":["sistema-binario","base"],"codice":"13 : 2 = 6  resto 1\n 6 : 2 = 3  resto 0\n 3 : 2 = 1  resto 1\n 1 : 2 = 0  resto 1\n\n13 = 1101₂","nota":"I resti si leggono dal basso verso l’alto."},
+{"id":"esadecimale","t":"Sistema esadecimale","alias":["base 16","hex"],"d":"Sistema in base 16, con le cifre da 0 a 9 e le lettere da A a F. Serve a scrivere in breve i numeri binari: ogni cifra corrisponde a 4 bit.","vedi":["sistema-binario","base","rgb"],"codice":"2F₁₆ = 2·16 + 15 = 47\n2F₁₆ = 0010 1111₂"},
+{"id":"somma-binaria","t":"Somma binaria","alias":["riporto","overflow"],"d":"Somma eseguita con le sole cifre 0 e 1. Quando si sommano 1 e 1 si scrive 0 e si riporta 1.","vedi":["sistema-binario","bit"],"codice":"  0110   (6)\n+ 0011   (3)\n  1001   (9)","nota":"Se il risultato richiede più bit di quelli disponibili si ha un overflow."}
+]},
+{"c":"1INF7","t":"Codifica delle informazioni","voci":[
+{"id":"bit","t":"Bit","alias":["binary digit"],"d":"La più piccola quantità di informazione: può valere 0 oppure 1. Con n bit si formano 2ⁿ combinazioni diverse.","vedi":["byte","sistema-binario"],"codice":"1 bit  →  2 combinazioni\n3 bit  →  8 combinazioni\n8 bit  →  256 combinazioni"},
+{"id":"byte","t":"Byte","alias":["kilobyte","megabyte","gigabyte","kb","mb","gb"],"d":"Gruppo di 8 bit, usato per misurare la dimensione di file e memorie. I multipli più comuni sono kB, MB, GB e TB, ognuno mille volte il precedente.","vedi":["bit"],"nota":"Un megabyte (MB) è 8 volte un megabit (Mb), l’unità usata per la velocità delle connessioni."},
+{"id":"codifica","t":"Codifica","alias":["codice"],"d":"Regola che fa corrispondere a ogni informazione una sequenza di bit. Chi legge i dati deve usare la stessa regola di chi li ha scritti.","vedi":["bit","unicode","campionamento"]},
+{"id":"ascii","t":"ASCII","alias":["codice ascii"],"d":"Codifica dei caratteri a 7 bit, con 128 simboli: lettere senza accento, cifre, punteggiatura e comandi.","vedi":["unicode","codifica"],"codice":"A → 65\na → 97\n0 → 48"},
+{"id":"unicode","t":"Unicode","alias":["utf-8","emoji"],"d":"Standard che assegna un numero ai caratteri di tutte le lingue, comprese le emoji. UTF-8 è il modo più diffuso di trasformare questi numeri in byte: usa da 1 a 4 byte per carattere.","vedi":["ascii","codifica"]},
+{"id":"pixel","t":"Pixel","alias":["risoluzione"],"d":"Il più piccolo elemento di un’immagine digitale. Il numero di pixel in larghezza e altezza è la risoluzione dell’immagine.","vedi":["rgb","compressione"],"codice":"1920 × 1080 = 2 073 600 pixel"},
+{"id":"rgb","t":"RGB","alias":["profondità di colore","colori"],"d":"Modo di descrivere un colore con le quantità di rosso, verde e blu. Con 8 bit per ognuno servono 24 bit, cioè 3 byte, per pixel.","vedi":["pixel","byte"],"codice":"(255, 0, 0)       rosso\n(255, 255, 0)     giallo\n(255, 255, 255)   bianco"},
+{"id":"campionamento","t":"Campionamento","alias":["audio digitale","quantizzazione"],"d":"Misura di un suono a intervalli regolari, per trasformarlo in numeri. La frequenza di campionamento indica quante misure si fanno al secondo: un CD ne usa 44 100.","vedi":["codifica","compressione"],"codice":"durata × frequenza × bit × canali : 8 = byte\n\n60 × 44100 × 16 × 2 : 8 = 10 584 000 byte\n(un minuto stereo, circa 10,6 MB)"},
+{"id":"compressione","t":"Compressione","alias":["jpeg","mp3","zip","png"],"d":"Riduzione dello spazio occupato da un file. È senza perdita se si può ricostruire l’originale, come in ZIP e PNG; con perdita se si eliminano dettagli poco percepibili, come in JPEG e MP3.","vedi":["pixel","campionamento"]}
+]},
+{"c":"1INF8","t":"Fogli di calcolo","voci":[
+{"id":"cella","t":"Cella","alias":["riga","colonna","intervallo"],"d":"Casella di un foglio di calcolo, individuata dalla lettera della colonna e dal numero della riga, come B3. Più celle vicine formano un intervallo, come B3:B10.","vedi":["formula","riferimento"]},
+{"id":"formula","t":"Formula","alias":["calcolo"],"d":"Espressione che calcola il contenuto di una cella. Comincia sempre con il segno = e si aggiorna da sola quando cambiano i dati.","vedi":["cella","funzione-foglio"],"codice":"=B2*C2"},
+{"id":"funzione-foglio","t":"Funzione del foglio","alias":["somma","media","se","max","min"],"d":"Calcolo già pronto, da usare nelle formule scrivendo il nome e, tra parentesi, i dati.","vedi":["formula","cella"],"codice":"=SOMMA(B2:B10)\n=MEDIA(B2:B10)\n=SE(B2>=6; \"sufficiente\"; \"da recuperare\")"},
+{"id":"riferimento","t":"Riferimento relativo e assoluto","alias":["dollaro","riferimento assoluto"],"d":"Un riferimento relativo, come B2, cambia quando si copia la formula in un’altra cella. Uno assoluto, come $B$2, resta sempre lo stesso.","vedi":["formula","cella"],"codice":"=A2*$D$1   copiata una riga sotto diventa\n=A3*$D$1"},
+{"id":"grafico","t":"Grafico","alias":["istogramma","torta","linee"],"d":"Rappresentazione visiva dei dati. Le barre servono per confrontare, le linee per mostrare un andamento nel tempo, la torta per le parti di un totale.","vedi":["cella"],"nota":"Un asse verticale che non parte da zero può far sembrare grandi differenze piccole."}
+]}
+]},
+{"classe":"seconda","unita":[
+{"c":"2INF1","t":"Informatica e problemi","voci":[
+{"id":"problema","t":"Problema","alias":["situazione problematica"],"d":"Situazione da cui si vuole arrivare a un risultato partendo da alcune informazioni. Per risolverlo occorre capire che cosa è noto, che cosa si cerca e quali vincoli rispettare.","vedi":["dati-iniziali","analisi","algoritmo"]},
+{"id":"dati-iniziali","t":"Dati iniziali e dati finali","alias":["input","output","risultati"],"d":"I dati iniziali sono le informazioni di partenza; i dati finali sono i risultati richiesti. Un algoritmo trasforma i primi nei secondi.","vedi":["problema","algoritmo"],"codice":"Problema: calcolare l’area di un rettangolo\nDati iniziali: base, altezza\nDati finali: area"},
+{"id":"analisi","t":"Analisi del problema","alias":["comprensione"],"d":"Prima fase della risoluzione: si legge con attenzione il testo, si separano i dati utili da quelli superflui e si stabilisce che cosa va calcolato.","vedi":["problema","modello"]},
+{"id":"modello","t":"Modello","alias":["astrazione"],"d":"Descrizione semplificata della realtà che conserva solo ciò che serve a risolvere il problema. Una mappa, per esempio, è un modello di una città.","vedi":["analisi","problema"]},
+{"id":"verifica","t":"Verifica della soluzione","alias":["collaudo","test"],"d":"Controllo che i risultati siano corretti, provando la soluzione con dati di cui si conosce già la risposta e anche con casi particolari.","vedi":["algoritmo","errore-logico"]}
+]},
+{"c":"2INF2","t":"Problemi e algoritmi","voci":[
+{"id":"algoritmo","t":"Algoritmo","alias":["procedimento"],"d":"Sequenza finita e ordinata di istruzioni precise che, partendo dai dati iniziali, porta alla soluzione di un problema.","vedi":["proprieta-algoritmo","esecutore","programma"]},
+{"id":"esecutore","t":"Esecutore","alias":["automa","interprete"],"d":"Chi mette in pratica le istruzioni di un algoritmo: una persona, un robot o un computer. Le istruzioni devono essere tra quelle che l’esecutore è in grado di capire e di svolgere.","vedi":["algoritmo"]},
+{"id":"proprieta-algoritmo","t":"Proprietà di un algoritmo","alias":["finito","non ambiguo","generale","deterministico"],"d":"Un algoritmo deve essere finito, cioè terminare; non ambiguo, con un solo significato per ogni istruzione; eseguibile; e generale, cioè valido per tutti i problemi dello stesso tipo.","vedi":["algoritmo","esecutore"]},
+{"id":"programma","t":"Programma","alias":["codice sorgente"],"d":"Algoritmo scritto in un linguaggio di programmazione, in modo che un computer possa eseguirlo.","vedi":["algoritmo","linguaggio-programmazione"]},
+{"id":"linguaggio-programmazione","t":"Linguaggio di programmazione","alias":["python","sintassi","linguaggio di alto livello"],"d":"Linguaggio con regole precise per scrivere programmi. Python è un linguaggio di alto livello: è più vicino al modo di esprimersi delle persone che al linguaggio macchina.","vedi":["programma","errore-sintassi"]}
+]},
+{"c":"2INF3","t":"Selezione e Python","voci":[
+{"id":"diagramma-di-flusso","t":"Diagramma di flusso","alias":["flow chart","flowchart","schema a blocchi"],"d":"Rappresentazione grafica di un algoritmo. Ogni forma ha un significato: ovale per inizio e fine, parallelogramma per input e output, rettangolo per i calcoli, rombo per le decisioni.","vedi":["pseudocodice","algoritmo"]},
+{"id":"pseudocodice","t":"Pseudocodice","alias":["pseudocodifica"],"d":"Descrizione di un algoritmo in un linguaggio intermedio tra quello di tutti i giorni e un linguaggio di programmazione.","vedi":["diagramma-di-flusso","algoritmo"],"codice":"leggi n\nse n è divisibile per 2\n    scrivi \"pari\"\naltrimenti\n    scrivi \"dispari\""},
+{"id":"sequenza","t":"Sequenza","alias":["struttura sequenziale"],"d":"Struttura in cui le istruzioni si eseguono una dopo l’altra, nell’ordine in cui sono scritte. Con selezione e iterazione è una delle tre strutture fondamentali.","vedi":["selezione","iterazione"],"codice":"base = 5\naltezza = 3\narea = base * altezza\nprint(area)","esce":"15"},
+{"id":"variabile","t":"Variabile","alias":["nome"],"d":"Nome associato a un valore, che il programma può leggere e cambiare. Nei nomi Python distingue maiuscole e minuscole: Voto e voto sono due variabili diverse.","vedi":["assegnazione","tipo-di-dato"],"codice":"punti = 10\npunti = punti + 5\nprint(punti)","esce":"15"},
+{"id":"assegnazione","t":"Assegnazione","alias":["uguale","="],"d":"Istruzione che associa un valore a una variabile con il simbolo =. Prima si calcola la parte a destra, poi il risultato viene associato al nome a sinistra.","vedi":["variabile"],"codice":"x = 4\ny = x * 2\nx = 100\nprint(x, y)","esce":"100 8","nota":"Se x cambia dopo, y non si aggiorna: l’assegnazione avviene una volta sola."},
+{"id":"tipo-di-dato","t":"Tipo di dato","alias":["int","float","str","bool","stringa","intero"],"d":"Categoria a cui appartiene un valore e che stabilisce quali operazioni si possono fare. I tipi di base in Python sono int per gli interi, float per i numeri con la virgola, str per i testi e bool per vero e falso.","vedi":["variabile","conversione-di-tipo"],"codice":"print(type(7))\nprint(type(7.5))\nprint(type(\"7\"))\nprint(\"7\" + \"1\", 7 + 1)","esce":"<class 'int'>\n<class 'float'>\n<class 'str'>\n71 8"},
+{"id":"input-output","t":"Input e output","alias":["input","print"],"d":"Con input il programma legge ciò che scrive l’utente, con print mostra un risultato. La funzione input restituisce sempre un testo.","vedi":["conversione-di-tipo","variabile"],"codice":"nome = input(\"Come ti chiami? \")\nprint(\"Ciao,\", nome)","esce":"Come ti chiami? Ada\nCiao, Ada"},
+{"id":"conversione-di-tipo","t":"Conversione di tipo","alias":["casting","int()"],"d":"Trasformazione di un valore in un altro tipo. Serve soprattutto con input, che fornisce testi: int e float li trasformano in numeri.","vedi":["tipo-di-dato","input-output"],"codice":"testo = \"12\"\nnumero = int(testo)\nprint(numero + 1)","esce":"13","nota":"Se il testo non rappresenta un numero, int provoca un ValueError."},
+{"id":"operatori-aritmetici","t":"Operatori aritmetici","alias":["divisione intera","resto","modulo %","potenza"],"d":"Simboli per i calcoli: +, -, * e / come in matematica; // dà il quoziente intero, % il resto, ** la potenza.","vedi":["operatori-confronto"],"codice":"print(17 / 5)\nprint(17 // 5)\nprint(17 % 5)\nprint(2 ** 5)","esce":"3.4\n3\n2\n32"},
+{"id":"operatori-confronto","t":"Operatori di confronto","alias":["==","maggiore","minore"],"d":"Simboli che confrontano due valori e danno vero o falso: ==, !=, <, >, <= e >=.","vedi":["condizione","algebra-booleana"],"codice":"n = 8\nprint(n % 2 == 0)\nprint(n > 10)","esce":"True\nFalse"},
+{"id":"algebra-booleana","t":"Algebra booleana","alias":["algebra di boole","logica"],"d":"Parte della matematica che lavora con due soli valori, vero e falso, e con le operazioni AND, OR e NOT.","vedi":["tabella-di-verita","operatori-logici"]},
+{"id":"tabella-di-verita","t":"Tabella di verità","alias":["and","or","not"],"d":"Tabella che mostra il risultato di un’espressione logica per tutte le combinazioni possibili dei suoi valori.","vedi":["algebra-booleana","operatori-logici"],"codice":"A  B  A and B  A or B\nV  V     V       V\nV  F     F       V\nF  V     F       V\nF  F     F       F"},
+{"id":"indentazione","t":"Indentazione","alias":["rientro","blocco"],"d":"Rientro all’inizio della riga. In Python stabilisce quali istruzioni appartengono a un blocco, per esempio quelle da eseguire quando la condizione di un if è vera.","vedi":["selezione","errore-sintassi"],"codice":"x = 3\nif x > 5:\n    print(\"grande\")\nprint(\"fine\")","esce":"fine","nota":"Di solito si usano 4 spazi. Un rientro sbagliato provoca un errore o cambia il significato del programma."},
+{"id":"errore-sintassi","t":"Errore di sintassi","alias":["syntaxerror","bug"],"d":"Errore nella scrittura del programma, come una parentesi non chiusa o i due punti dimenticati. Python lo segnala e non avvia il programma.","vedi":["errore-logico","linguaggio-programmazione"]},
+{"id":"errore-logico","t":"Errore logico","alias":["debug","debugging"],"d":"Errore di ragionamento: il programma funziona ma dà un risultato sbagliato. Python non può segnalarlo: si scopre provando il programma con dati noti.","vedi":["errore-sintassi","verifica"],"codice":"a = 6\nb = 8\nprint(a + b / 2)      # media sbagliata\nprint((a + b) / 2)    # media corretta","esce":"10.0\n7.0"}
+]},
+{"c":"2INF4","t":"Iterazione in Python","voci":[
+{"id":"range","t":"range","alias":["intervallo"],"d":"Funzione che produce una successione di numeri interi, usata spesso con il ciclo for. Si indicano inizio, fine esclusa e passo.","vedi":["ciclo-for"],"codice":"print(list(range(5)))\nprint(list(range(2, 10, 3)))","esce":"[0, 1, 2, 3, 4]\n[2, 5, 8]"},
+{"id":"iterazione-definita","t":"Iterazione definita e indefinita","alias":["iterazione enumerativa","iterazione condizionale"],"d":"È definita quando il numero di ripetizioni è noto prima di cominciare, e si usa for; è indefinita quando dipende da una condizione, e si usa while.","vedi":["ciclo-for","ciclo-while","iterazione"]},
+{"id":"inizializzazione","t":"Inizializzazione","alias":["valore iniziale"],"d":"Assegnazione del primo valore a una variabile, prima di usarla. Contatori e accumulatori di una somma partono da 0, quelli di un prodotto da 1.","vedi":["accumulatore","assegnazione"],"codice":"prodotto = 1\nfor n in range(1, 6):\n    prodotto *= n\nprint(prodotto)","esce":"120"},
+{"id":"ciclo-infinito","t":"Ciclo infinito","alias":["loop infinito"],"d":"Ciclo che non termina mai, di solito perché la condizione non diventa mai falsa. Nel laboratorio si interrompe con il pulsante Stop.","vedi":["ciclo-while"]},
+{"id":"cicli-annidati","t":"Cicli annidati","alias":["ciclo dentro un ciclo"],"d":"Un ciclo scritto dentro un altro. Per ogni ripetizione di quello esterno, quello interno viene eseguito per intero.","vedi":["ciclo-for","iterazione"],"codice":"for riga in range(1, 4):\n    for col in range(1, 4):\n        print(riga * col, end=\" \")\n    print()","esce":"1 2 3 \n2 4 6 \n3 6 9 "},
+{"id":"sentinella","t":"Valore sentinella","alias":["valore di fine"],"d":"Valore speciale che segnala la fine dei dati. Il ciclo legge valori finché non incontra la sentinella.","vedi":["ciclo-while"],"codice":"dati = [7, 5, 9, 0]     # 0 è la sentinella\ni = 0\nwhile dati[i] != 0:\n    print(dati[i])\n    i += 1","esce":"7\n5\n9","nota":"La sentinella deve essere un valore che non può comparire tra i dati veri."},
+{"id":"traccia-esecuzione","t":"Tabella di traccia","alias":["trace table","tracing"],"d":"Tabella in cui si annotano i valori delle variabili a ogni passo. Serve a capire che cosa fa un ciclo e a trovare gli errori.","vedi":["errore-logico","ciclo-for"],"codice":"s = 0\nfor i in range(1, 4):\n    s += i\n    print(\"i =\", i, \" s =\", s)","esce":"i = 1  s = 1\ni = 2  s = 3\ni = 3  s = 6"},
+{"id":"break","t":"break","alias":["interrompere un ciclo"],"d":"Istruzione che fa uscire subito dal ciclo in cui si trova, anche se restano altre ripetizioni.","vedi":["ciclo-for","ciclo-while"],"codice":"for n in [3, 8, 5, 10]:\n    if n % 5 == 0:\n        print(\"trovato\", n)\n        break","esce":"trovato 5"}
+]}
+]},
+{"classe":"terza","unita":[
+{"c":"3INF1","t":"Selezione e iterazione","voci":[
+{"id":"condizione","t":"Condizione","alias":["espressione booleana","confronto"],"d":"Espressione che può essere soltanto vera (True) o falsa (False). Decide quale strada prende il programma in una selezione e quando si ferma un ciclo while.","vedi":["selezione","operatori-logici","ciclo-while"],"codice":"eta = 16\nprint(eta >= 18)\nprint(eta != 0)","esce":"False\nTrue","nota":"Il confronto di uguaglianza si scrive ==. Il simbolo = da solo assegna un valore."},
+{"id":"selezione","t":"Selezione","alias":["if","elif","else","istruzione condizionale"],"d":"Struttura che esegue istruzioni diverse a seconda di una condizione. In Python si scrive con if, elif ed else: viene eseguito solo il primo blocco la cui condizione è vera.","vedi":["condizione","operatori-logici"],"codice":"voto = 7\nif voto >= 8:\n    print(\"Ottimo\")\nelif voto >= 6:\n    print(\"Sufficiente\")\nelse:\n    print(\"Da recuperare\")","esce":"Sufficiente"},
+{"id":"operatori-logici","t":"Operatori logici","alias":["and","or","not"],"d":"Parole che combinano o invertono condizioni: and è vero se sono vere entrambe, or se è vera almeno una, not cambia vero in falso e viceversa.","vedi":["condizione"],"codice":"x = 15\nprint(x > 10 and x < 20)\nprint(x < 0 or x > 100)\nprint(not x == 15)","esce":"True\nFalse\nFalse"},
+{"id":"iterazione","t":"Iterazione","alias":["ciclo","loop","ripetizione"],"d":"Ripetizione di un gruppo di istruzioni. Ogni ripetizione si chiama anch’essa iterazione. In Python si realizza con i cicli for e while.","vedi":["ciclo-for","ciclo-while"]},
+{"id":"ciclo-for","t":"Ciclo for","alias":["for","range"],"d":"Ciclo che scorre uno alla volta gli elementi di una sequenza, per esempio una lista o i numeri prodotti da range. Si usa quando si sa in anticipo su che cosa ripetere.","vedi":["iterazione","lista"],"codice":"for i in range(1, 4):\n    print(i, i * i)","esce":"1 1\n2 4\n3 9","nota":"range(1, 4) si ferma a 3: l’estremo finale è escluso."},
+{"id":"ciclo-while","t":"Ciclo while","alias":["while","ciclo infinito"],"d":"Ciclo che ripete le istruzioni finché la condizione resta vera. Si usa quando non si sa prima quante ripetizioni serviranno.","vedi":["condizione","iterazione"],"codice":"n = 20\nwhile n > 1:\n    print(n)\n    n = n // 2","esce":"20\n10\n5\n2","nota":"Se dentro il ciclo nulla rende falsa la condizione, il ciclo non finisce mai."},
+{"id":"accumulatore","t":"Contatore e accumulatore","alias":["contatore","accumulatore","somma"],"d":"Variabili aggiornate a ogni ripetizione. Il contatore aumenta di una quantità fissa, di solito 1; l’accumulatore somma valori ogni volta diversi. Entrambi vanno inizializzati prima del ciclo.","vedi":["ciclo-for"],"codice":"voti = [7, 5, 8]\ntotale = 0\nsufficienti = 0\nfor v in voti:\n    totale += v\n    if v >= 6:\n        sufficienti += 1\nprint(totale, sufficienti)","esce":"20 2"}
+]},
+{"c":"3INF2","t":"Approccio top-down","voci":[
+{"id":"top-down","t":"Approccio top-down","alias":["scomposizione","top down","raffinamenti successivi"],"d":"Metodo per risolvere un problema complesso dividendolo in sottoproblemi più semplici, e questi in altri ancora, fino ad arrivare a parti facili da programmare. Ogni parte diventa di solito un sottoprogramma.","vedi":["sottoprogramma","funzione"]},
+{"id":"sottoprogramma","t":"Sottoprogramma","alias":["procedura"],"d":"Blocco di istruzioni con un nome, che svolge un compito preciso e può essere richiamato più volte. In Python i sottoprogrammi si scrivono come funzioni, che restituiscano o no un valore.","vedi":["funzione","top-down"],"codice":"def saluta(nome):\n    print(\"Ciao,\", nome)\n\nsaluta(\"Ada\")\nsaluta(\"Alan\")","esce":"Ciao, Ada\nCiao, Alan"},
+{"id":"funzione","t":"Funzione","alias":["def"],"d":"Sottoprogramma definito con def. Riceve dati attraverso i parametri e può restituire un risultato con return. Il suo codice viene eseguito solo quando la funzione è chiamata.","vedi":["parametro","return","sottoprogramma"],"codice":"def area(base, altezza):\n    return base * altezza\n\nprint(area(4, 3))","esce":"12"},
+{"id":"parametro","t":"Parametro","alias":["parametro formale"],"d":"Nome scritto tra parentesi nella definizione di una funzione. Durante l’esecuzione contiene il valore passato da chi la chiama.","vedi":["argomento","funzione"],"codice":"def doppio(n):      # n è il parametro\n    return 2 * n\n\nprint(doppio(5))    # 5 è l'argomento","esce":"10"},
+{"id":"argomento","t":"Argomento","alias":["parametro attuale","passaggio dei parametri"],"d":"Valore scritto tra parentesi quando si chiama una funzione. Viene assegnato al parametro corrispondente, in ordine di posizione oppure indicando il nome.","vedi":["parametro","mutabile"],"codice":"def potenza(base, esponente):\n    return base ** esponente\n\nprint(potenza(2, 3))\nprint(potenza(esponente=2, base=5))","esce":"8\n25"},
+{"id":"return","t":"Valore restituito","alias":["return","valore di ritorno"],"d":"Risultato che una funzione consegna a chi l’ha chiamata, tramite return. L’istruzione return conclude anche l’esecuzione della funzione.","vedi":["funzione"],"codice":"def massimo(a, b):\n    if a > b:\n        return a\n    return b\n\nm = massimo(4, 9)\nprint(m + 1)","esce":"10","nota":"print mostra un valore sullo schermo, return lo consegna al programma. Senza return la funzione restituisce None."},
+{"id":"variabile-locale","t":"Variabile locale","alias":["ambito","scope"],"d":"Variabile creata dentro una funzione. Esiste solo mentre la funzione è in esecuzione e non si può usare fuori. Anche i parametri sono variabili locali.","vedi":["variabile-globale","parametro"],"codice":"def prova():\n    x = 5\n    print(\"dentro:\", x)\n\nx = 1\nprova()\nprint(\"fuori:\", x)","esce":"dentro: 5\nfuori: 1"},
+{"id":"variabile-globale","t":"Variabile globale","alias":["global"],"d":"Variabile creata fuori dalle funzioni. Una funzione può leggerla, ma per assegnarle un nuovo valore deve dichiararla con global. Di norma è meglio passare i dati come parametri.","vedi":["variabile-locale","parametro"],"codice":"iva = 22\n\ndef prezzo_finale(p):\n    return p + p * iva / 100\n\nprint(prezzo_finale(50))","esce":"61.0"},
+{"id":"modulo","t":"Modulo","alias":["import","libreria"],"d":"File Python che raccoglie funzioni e altri oggetti pronti da usare. Si carica con import. Python ne comprende molti, per esempio math e random.","vedi":["funzione"],"codice":"import math\n\nprint(math.sqrt(81))","esce":"9.0"}
+]},
+{"c":"3INF3","t":"Dati strutturati","voci":[
+{"id":"struttura-dati","t":"Struttura dati","alias":["dato strutturato"],"d":"Modo di organizzare più dati sotto un solo nome, con operazioni per leggerli e modificarli. La scelta dipende dall’uso: lista per una sequenza che cambia, tupla per dati fissi, dizionario per cercare tramite una chiave.","vedi":["lista","tupla","dizionario"]},
+{"id":"lista","t":"Lista","alias":["list","array","vettore"],"d":"Sequenza ordinata e modificabile di elementi, scritta tra parentesi quadre. Gli elementi si raggiungono con un indice e si possono aggiungere, cambiare o togliere.","vedi":["indice","slicing","metodo","tupla"],"codice":"spesa = [\"pane\", \"latte\"]\nspesa.append(\"uova\")\nspesa[0] = \"riso\"\nprint(spesa)\nprint(len(spesa))","esce":"['riso', 'latte', 'uova']\n3"},
+{"id":"indice","t":"Indice","alias":["posizione"],"d":"Numero intero che indica la posizione di un elemento in una sequenza. In Python si parte da 0; gli indici negativi contano dalla fine, quindi -1 è l’ultimo elemento.","vedi":["lista","tupla","slicing"],"codice":"colori = [\"rosso\", \"verde\", \"blu\"]\nprint(colori[0])\nprint(colori[-1])","esce":"rosso\nblu","nota":"In una lista di 3 elementi l’indice 3 non esiste e provoca un IndexError."},
+{"id":"slicing","t":"Slicing","alias":["sottosequenza","fetta"],"d":"Operazione che estrae una parte di una sequenza indicando inizio e fine separati dai due punti. L’elemento di inizio è compreso, quello di fine è escluso.","vedi":["indice","lista"],"codice":"n = [10, 20, 30, 40, 50]\nprint(n[1:4])\nprint(n[:2])\nprint(n[3:])","esce":"[20, 30, 40]\n[10, 20]\n[40, 50]"},
+{"id":"metodo","t":"Metodo","alias":["append","sort","pop"],"d":"Funzione che appartiene a un oggetto e si chiama scrivendo un punto dopo il suo nome. Le liste, per esempio, hanno append, insert, pop e sort.","vedi":["lista","funzione"],"codice":"voti = [8, 5, 7]\nvoti.sort()\nultimo = voti.pop()\nprint(voti, ultimo)","esce":"[5, 7] 8","nota":"sort modifica la lista e restituisce None: scrivere v = v.sort() fa perdere i dati."},
+{"id":"tupla","t":"Tupla","alias":["tuple"],"d":"Sequenza ordinata di elementi che, una volta creata, non si può modificare. Si scrive di solito tra parentesi tonde ed è adatta a dati che stanno insieme e non devono cambiare, come le coordinate di un punto.","vedi":["lista","mutabile"],"codice":"punto = (3, 7)\nx, y = punto\nprint(x + y)","esce":"10","nota":"Con un solo elemento serve la virgola: (5,) è una tupla, (5) è un numero."},
+{"id":"dizionario","t":"Dizionario","alias":["dict"],"d":"Raccolta di coppie chiave-valore, scritta tra parentesi graffe. Si arriva a un valore indicando la sua chiave, non una posizione.","vedi":["chiave-valore","lista"],"codice":"eta = {\"Ada\": 16, \"Alan\": 17}\neta[\"Grace\"] = 16\nprint(eta[\"Alan\"])\nfor nome in eta:\n    print(nome, eta[nome])","esce":"17\nAda 16\nAlan 17\nGrace 16"},
+{"id":"chiave-valore","t":"Chiave e valore","alias":["chiave","key","value"],"d":"Le due parti di ogni elemento di un dizionario. La chiave è unica e serve per la ricerca; il valore è il dato associato e può ripetersi. Una chiave deve essere di un tipo immutabile, per esempio una stringa o un numero.","vedi":["dizionario","mutabile"],"codice":"prezzi = {\"mela\": 2, \"pera\": 3}\nprint(\"mela\" in prezzi)\nprint(prezzi.get(\"kiwi\", 0))","esce":"True\n0","nota":"Leggere con le quadre una chiave che non c’è provoca un KeyError; get evita l’errore."},
+{"id":"mutabile","t":"Mutabile e immutabile","alias":["mutabilità"],"d":"Un oggetto mutabile può cambiare dopo la creazione, come liste e dizionari; uno immutabile no, come numeri, stringhe e tuple. Se una funzione modifica una lista ricevuta come argomento, la modifica si vede anche fuori.","vedi":["lista","tupla","argomento"],"codice":"def aggiungi(l):\n    l.append(99)\n\nnumeri = [1, 2]\naggiungi(numeri)\nprint(numeri)","esce":"[1, 2, 99]"},
+{"id":"list-comprehension","t":"List comprehension","alias":["comprensione di lista"],"d":"Forma breve per costruire una lista a partire da una sequenza, con un’eventuale condizione che sceglie gli elementi.","vedi":["lista","ciclo-for"],"codice":"pari = [n for n in range(10) if n % 2 == 0]\nprint(pari)","esce":"[0, 2, 4, 6, 8]"},
+{"id":"matrice","t":"Matrice","alias":["tabella","lista di liste"],"d":"Tabella di dati disposti in righe e colonne. In Python si può rappresentare con una lista di liste: il primo indice sceglie la riga, il secondo la colonna.","vedi":["lista","indice"],"codice":"m = [[1, 2, 3],\n     [4, 5, 6]]\nprint(m[1][2])\nfor riga in m:\n    print(sum(riga))","esce":"6\n6\n15"}
+]},
+{"c":"3INF4","t":"Gestione dei file","voci":[
+{"id":"file","t":"File","alias":["archivio"],"d":"Insieme di dati con un nome, conservato su una memoria permanente. A differenza delle variabili, resta disponibile quando il programma finisce.","vedi":["file-di-testo","modalita","percorso"]},
+{"id":"file-di-testo","t":"File di testo","alias":["txt"],"d":"File che contiene caratteri leggibili, organizzati in righe. Un programma può leggerlo tutto insieme oppure una riga alla volta.","vedi":["with","modalita","csv"],"codice":"with open(\"nomi.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Ada\\nAlan\\n\")\n\nwith open(\"nomi.txt\", encoding=\"utf-8\") as f:\n    for riga in f:\n        print(riga.strip())","esce":"Ada\nAlan","nota":"Ogni riga letta termina con il carattere di a capo: strip lo toglie."},
+{"id":"percorso","t":"Percorso","alias":["path","cartella"],"d":"Testo che indica dove si trova un file. È assoluto se parte dalla radice del disco, relativo se parte dalla cartella di lavoro del programma.","vedi":["file"]},
+{"id":"modalita","t":"Modalità di apertura","alias":["open","lettura","scrittura"],"d":"Indica a open che cosa si vuole fare con il file: \"r\" legge, \"w\" scrive da capo, \"a\" aggiunge in fondo.","vedi":["file-di-testo","with"],"codice":"with open(\"diario.txt\", \"w\") as f:\n    f.write(\"lunedì\\n\")\nwith open(\"diario.txt\", \"a\") as f:\n    f.write(\"martedì\\n\")\nwith open(\"diario.txt\") as f:\n    print(f.read())","esce":"lunedì\nmartedì","nota":"\"w\" cancella subito il contenuto di un file già esistente."},
+{"id":"with","t":"Istruzione with","alias":["close","chiusura del file"],"d":"Apre un file e lo chiude automaticamente alla fine del blocco, anche se nel frattempo si verifica un errore.","vedi":["modalita","file-di-testo"],"codice":"with open(\"prova.txt\", \"w\") as f:\n    f.write(\"ciao\")\nprint(f.closed)","esce":"True"},
+{"id":"csv","t":"CSV","alias":["comma-separated values"],"d":"Formato di testo per le tabelle: ogni riga del file è una riga della tabella e i valori sono separati da una virgola o, spesso in Italia, da un punto e virgola. Si può aprire con un foglio di calcolo.","vedi":["file-di-testo","json"],"codice":"import csv\n\nwith open(\"voti.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow([\"nome\", \"voto\"])\n    w.writerow([\"Ada\", 9])\n\nwith open(\"voti.csv\", newline=\"\") as f:\n    for riga in csv.reader(f):\n        print(riga)","esce":"['nome', 'voto']\n['Ada', '9']","nota":"I valori letti da un CSV sono stringhe: per fare calcoli vanno convertiti."},
+{"id":"json","t":"JSON","alias":["javascript object notation"],"d":"Formato di testo per salvare e scambiare dati strutturati, con una sintassi simile a quella di liste e dizionari. Il modulo json converte da Python a JSON e viceversa.","vedi":["dizionario","csv","modulo"],"codice":"import json\n\nalunno = {\"nome\": \"Ada\", \"voti\": [9, 8]}\ntesto = json.dumps(alunno)\nprint(testo)\ncopia = json.loads(testo)\nprint(copia[\"voti\"][0])","esce":"{\"nome\": \"Ada\", \"voti\": [9, 8]}\n9"},
+{"id":"eccezione","t":"Eccezione","alias":["try","except","errore"],"d":"Errore che si verifica durante l’esecuzione, per esempio un file che non esiste. Se non viene gestita con try ed except, il programma si interrompe.","vedi":["file","with"],"codice":"try:\n    f = open(\"manca.txt\")\nexcept FileNotFoundError:\n    print(\"File non trovato\")","esce":"File non trovato"}
+]},
+{"c":"3INF5","t":"Interfaccia grafica","voci":[
+{"id":"gui","t":"Interfaccia grafica","alias":["gui","graphical user interface"],"d":"Parte di un programma con cui l’utente interagisce attraverso finestre, pulsanti e caselle, invece di scrivere comandi. Si indica spesso con la sigla GUI.","vedi":["componente","evento"]},
+{"id":"componente","t":"Componente grafico","alias":["widget","controllo","pulsante","etichetta"],"d":"Elemento dell’interfaccia: pulsante, etichetta, casella di testo, elenco. Ha proprietà, come testo e colore, e può reagire alle azioni dell’utente. In molte librerie si chiama widget.","vedi":["gui","layout","evento"]},
+{"id":"evento","t":"Evento","alias":["clic"],"d":"Qualcosa che accade mentre il programma è in funzione, per esempio un clic o la pressione di un tasto. In un programma con interfaccia grafica sono gli eventi a decidere quando si esegue il codice.","vedi":["gestore","gui"]},
+{"id":"gestore","t":"Gestore di evento","alias":["callback","event handler"],"d":"Funzione collegata a un evento: viene eseguita quando l’evento si verifica. È chiamata anche callback.","vedi":["evento","funzione"],"codice":"def al_clic():\n    print(\"Pulsante premuto\")\n\nazioni = {\"clic\": al_clic}\nazioni[\"clic\"]()     # accade l'evento","esce":"Pulsante premuto","nota":"Quando si collega la funzione si scrive solo il nome, senza parentesi: con le parentesi verrebbe eseguita subito."},
+{"id":"layout","t":"Layout","alias":["disposizione"],"d":"Disposizione dei componenti nella finestra. Un buon layout resta ordinato anche quando la finestra cambia dimensione.","vedi":["componente","gui"]}
+]}
+]},
+{"classe":"quarta","unita":[
+{"c":"4INF1","t":"Programmazione a oggetti","voci":[
+{"id":"oop","t":"Programmazione a oggetti","alias":["oop","object oriented programming","paradigma"],"d":"Modo di progettare i programmi come un insieme di oggetti che collaborano. Ogni oggetto tiene insieme dati e operazioni. Si indica con la sigla OOP.","vedi":["classe","oggetto"]},
+{"id":"classe","t":"Classe","alias":["class"],"d":"Modello da cui si creano gli oggetti. Descrive quali dati avranno, gli attributi, e che cosa sapranno fare, i metodi.","vedi":["oggetto","attributo","metodo-classe"],"codice":"class Punto:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Punto(3, 4)\nprint(p.x, p.y)","esce":"3 4"},
+{"id":"oggetto","t":"Oggetto","alias":["istanza"],"d":"Elemento concreto creato da una classe, detto anche istanza. Oggetti della stessa classe hanno gli stessi attributi, ma ognuno con i propri valori.","vedi":["classe","stato"],"codice":"class Cane:\n    def __init__(self, nome):\n        self.nome = nome\n\na = Cane(\"Argo\")\nb = Cane(\"Laika\")\nprint(a.nome, b.nome)","esce":"Argo Laika"},
+{"id":"attributo","t":"Attributo","alias":["proprietà","campo"],"d":"Dato che appartiene a un oggetto. In Python si raggiunge con il punto, per esempio p.nome.","vedi":["oggetto","stato","incapsulamento"]},
+{"id":"stato","t":"Stato di un oggetto","alias":["valori degli attributi"],"d":"Insieme dei valori che hanno gli attributi di un oggetto in un certo momento. I metodi possono modificarlo.","vedi":["attributo","metodo-classe"]},
+{"id":"metodo-classe","t":"Metodo di una classe","alias":["comportamento"],"d":"Funzione definita dentro una classe, che agisce sull’oggetto con cui viene chiamata.","vedi":["self","classe","oggetto"],"codice":"class Conto:\n    def __init__(self):\n        self.saldo = 0\n    def versa(self, euro):\n        self.saldo += euro\n\nc = Conto()\nc.versa(50)\nprint(c.saldo)","esce":"50"},
+{"id":"costruttore","t":"Costruttore","alias":["__init__","inizializzatore"],"d":"Metodo eseguito automaticamente quando si crea un oggetto, per dare agli attributi i valori iniziali. In Python si scrive __init__.","vedi":["classe","self"],"codice":"class Libro:\n    def __init__(self, titolo, pagine=100):\n        self.titolo = titolo\n        self.pagine = pagine\n\nprint(Libro(\"Python\").pagine)","esce":"100"},
+{"id":"self","t":"self","alias":["this"],"d":"Primo parametro dei metodi in Python: rappresenta l’oggetto su cui il metodo sta lavorando. Quando si chiama il metodo non va indicato.","vedi":["metodo-classe","costruttore"],"nota":"Dimenticare self nella definizione provoca un TypeError quando si chiama il metodo."},
+{"id":"incapsulamento","t":"Incapsulamento","alias":["information hiding","privato","property"],"d":"Principio per cui un oggetto protegge i propri dati e li fa modificare solo attraverso i suoi metodi. In Python un nome che inizia con _ indica un attributo da non usare dall’esterno.","vedi":["attributo","interfaccia-classe"],"codice":"class Conto:\n    def __init__(self):\n        self._saldo = 0\n    def versa(self, euro):\n        if euro > 0:\n            self._saldo += euro\n    def saldo(self):\n        return self._saldo\n\nc = Conto()\nc.versa(-10)\nc.versa(30)\nprint(c.saldo())","esce":"30","nota":"In Python il segno _ è una convenzione: segnala, ma non impedisce l’accesso."},
+{"id":"interfaccia-classe","t":"Interfaccia di una classe","alias":["metodi pubblici"],"d":"Insieme dei metodi che una classe mette a disposizione degli altri. Chi la usa deve conoscere l’interfaccia, non il modo in cui è scritta all’interno.","vedi":["incapsulamento"]},
+{"id":"ereditarieta","t":"Ereditarietà","alias":["sottoclasse","superclasse","classe derivata","super"],"d":"Possibilità di creare una classe partendo da un’altra, di cui riceve attributi e metodi. La classe di partenza si chiama superclasse, quella nuova sottoclasse.","vedi":["overriding","polimorfismo"],"codice":"class Persona:\n    def __init__(self, nome):\n        self.nome = nome\n\nclass Studente(Persona):\n    def __init__(self, nome, classe):\n        super().__init__(nome)\n        self.classe = classe\n\ns = Studente(\"Ada\", \"4A\")\nprint(s.nome, s.classe)","esce":"Ada 4A","nota":"Funziona quando si può dire «è un»: uno studente è una persona."},
+{"id":"overriding","t":"Ridefinizione di un metodo","alias":["overriding","override"],"d":"Nuova versione, in una sottoclasse, di un metodo già presente nella superclasse. Per gli oggetti della sottoclasse si usa la nuova.","vedi":["ereditarieta","polimorfismo"]},
+{"id":"polimorfismo","t":"Polimorfismo","alias":["duck typing"],"d":"Possibilità di usare la stessa chiamata con oggetti di classi diverse, ottenendo da ognuno il comportamento adatto.","vedi":["overriding","ereditarieta"],"codice":"class Cerchio:\n    def disegna(self):\n        return \"cerchio\"\n\nclass Quadrato:\n    def disegna(self):\n        return \"quadrato\"\n\nfor f in [Cerchio(), Quadrato()]:\n    print(f.disegna())","esce":"cerchio\nquadrato"},
+{"id":"uml","t":"Diagramma delle classi","alias":["uml"],"d":"Disegno che rappresenta le classi con riquadri divisi in tre parti: nome, attributi e metodi. Le linee mostrano le relazioni. Fa parte del linguaggio UML.","vedi":["classe","ereditarieta"],"codice":"+---------------+\n|     Conto     |\n+---------------+\n| - saldo       |\n+---------------+\n| + versa(euro) |\n+---------------+"}
+]},
+{"c":"4INF2","t":"Il Web e HTML","voci":[
+{"id":"client-server","t":"Client e server","alias":["server web","richiesta"],"d":"Modello in cui un programma, il client, chiede un servizio e un altro, il server, risponde. Sul Web il client è il browser.","vedi":["http","browser"]},
+{"id":"http","t":"HTTP e HTTPS","alias":["https","protocollo"],"d":"Protocollo con cui browser e server si scambiano le pagine web. HTTPS è la versione protetta: i dati viaggiano cifrati.","vedi":["client-server","url"],"nota":"Il lucchetto indica una connessione cifrata, non che il sito sia onesto."},
+{"id":"html","t":"HTML","alias":["hypertext markup language"],"d":"Linguaggio di marcatura con cui si descrive la struttura di una pagina web: titoli, paragrafi, elenchi, immagini, collegamenti.","vedi":["tag","css"],"codice":"<!DOCTYPE html>\n<html lang=\"it\">\n  <head><title>La mia pagina</title></head>\n  <body>\n    <h1>Ciao</h1>\n    <p>Prima pagina web.</p>\n  </body>\n</html>","nota":"HTML non è un linguaggio di programmazione: non ha variabili né cicli."},
+{"id":"tag","t":"Tag","alias":["elemento","marcatore"],"d":"Etichetta tra parentesi angolari che indica il ruolo di un contenuto. La maggior parte dei tag si apre e si chiude, con una barra nella chiusura.","vedi":["html","attributo-html"],"codice":"<p>Un paragrafo con una <strong>parola</strong> importante.</p>"},
+{"id":"attributo-html","t":"Attributo HTML","alias":["href","src","alt"],"d":"Informazione aggiunta nel tag di apertura, nella forma nome=\"valore\".","vedi":["tag","ipermedia"],"codice":"<a href=\"glossario.html\">Glossario</a>\n<img src=\"foto.jpg\" alt=\"Laboratorio di informatica\">","nota":"Il testo di alt descrive l’immagine a chi non può vederla."},
+{"id":"ipermedia","t":"Ipermedia","alias":["ipertesto","multimedia"],"d":"Insieme di testi, immagini, suoni e video uniti da collegamenti, che ognuno può esplorare nell’ordine che preferisce. Un sito web ne è un esempio.","vedi":["html","collegamento"]},
+{"id":"css","t":"CSS","alias":["foglio di stile","cascading style sheets"],"d":"Linguaggio che stabilisce l’aspetto di una pagina web: colori, caratteri, spazi, disposizione. Tiene separata la presentazione dal contenuto.","vedi":["html","javascript"],"codice":"h1 {\n  color: navy;\n  font-size: 32px;\n}"},
+{"id":"javascript","t":"JavaScript","alias":["js","script"],"d":"Linguaggio di programmazione eseguito dal browser, che rende interattive le pagine: per esempio reagisce ai clic o controlla i dati di un modulo.","vedi":["html","css"],"codice":"document.querySelector(\"button\").onclick = () => {\n  alert(\"Hai premuto il pulsante\");\n};","nota":"Java e JavaScript sono due linguaggi diversi, nonostante il nome."},
+{"id":"pagina-statica","t":"Pagina statica e dinamica","alias":["sito statico"],"d":"Una pagina statica è uguale per tutti finché l’autore non la modifica; una dinamica viene costruita al momento, per esempio con i dati presi da un database.","vedi":["html","database"]}
+]},
+{"c":"4INF3","t":"Basi di dati","voci":[
+{"id":"dato-informazione","t":"Dato e informazione","alias":["dati"],"d":"Un dato è un valore grezzo, per esempio 38. Diventa informazione quando ha un significato: 38 è la temperatura corporea, in gradi, di una persona.","vedi":["sistema-informativo"]},
+{"id":"sistema-informativo","t":"Sistema informativo e informatico","alias":["organizzazione"],"d":"Il sistema informativo è l’insieme di persone, procedure e mezzi con cui un’organizzazione gestisce le informazioni. Il sistema informatico è la sua parte automatizzata con i computer.","vedi":["dato-informazione","database"]},
+{"id":"database","t":"Database","alias":["base di dati","db"],"d":"Raccolta organizzata di dati collegati fra loro, conservati in modo permanente e utilizzabili da più persone e programmi.","vedi":["dbms","tabella"]},
+{"id":"dbms","t":"DBMS","alias":["database management system","sqlite","mysql"],"d":"Software che crea e gestisce i database: controlla gli accessi, evita dati contraddittori ed esegue le interrogazioni. SQLite e MySQL sono esempi.","vedi":["database","ridondanza","sql"],"nota":"Il database sono i dati; il DBMS è il programma che li gestisce."},
+{"id":"ridondanza","t":"Ridondanza e inconsistenza","alias":["duplicazione"],"d":"La ridondanza è la ripetizione dello stesso dato in più punti. Può causare inconsistenza, cioè versioni diverse dello stesso dato, se se ne aggiorna una sola.","vedi":["database","normalizzazione"]},
+{"id":"modello-er","t":"Modello concettuale","alias":["modello er","entità-relazione","diagramma er"],"d":"Prima descrizione dei dati, indipendente dal software usato. Si disegna di solito con lo schema ER, formato da entità, attributi e associazioni.","vedi":["entita","associazione","modello-logico"]},
+{"id":"entita","t":"Entità","alias":["istanza di entità"],"d":"Categoria di oggetti della realtà di cui interessa conservare i dati, come Studente o Libro. Ada e Alan sono istanze dell’entità Studente.","vedi":["associazione","modello-er"]},
+{"id":"associazione","t":"Associazione","alias":["relazione","cardinalità","uno a molti","molti a molti"],"d":"Legame fra due entità, per esempio «uno studente prende in prestito un libro». La cardinalità dice quanti elementi sono coinvolti: uno a uno, uno a molti, molti a molti.","vedi":["entita","modello-er","chiave-esterna"]},
+{"id":"modello-logico","t":"Modello logico relazionale","alias":["modello relazionale","schema logico"],"d":"Traduzione dello schema concettuale in tabelle. Un’associazione uno a molti diventa una chiave esterna; una molti a molti richiede una tabella in più.","vedi":["tabella","chiave-esterna","modello-er"],"codice":"Studenti(id, nome, classe)\nLibri(id, titolo)\nPrestiti(id_studente, id_libro, data)"},
+{"id":"tabella","t":"Tabella","alias":["record","campo","riga","colonna"],"d":"Struttura in righe e colonne di un database relazionale. Ogni riga, detta record, descrive un elemento; ogni colonna, detta campo, una sua caratteristica.","vedi":["chiave-primaria","database"]},
+{"id":"chiave-primaria","t":"Chiave primaria","alias":["primary key"],"d":"Campo, o gruppo di campi, che identifica in modo unico ogni riga di una tabella. Non può ripetersi né restare vuoto.","vedi":["chiave-esterna","tabella"],"nota":"Nome e cognome non vanno bene: due persone possono averli uguali."},
+{"id":"chiave-esterna","t":"Chiave esterna","alias":["foreign key"],"d":"Campo che contiene il valore della chiave primaria di un’altra tabella e crea così il collegamento fra le due.","vedi":["chiave-primaria","integrita","join"]},
+{"id":"integrita","t":"Integrità referenziale","alias":["vincolo"],"d":"Regola per cui una chiave esterna può contenere solo valori che esistono nella tabella collegata. Impedisce, per esempio, un prestito a uno studente inesistente.","vedi":["chiave-esterna"]},
+{"id":"normalizzazione","t":"Normalizzazione","alias":["forma normale"],"d":"Procedimento che organizza le tabelle in modo da ridurre le ripetizioni ed evitare errori quando si inseriscono, modificano o cancellano dati.","vedi":["ridondanza","tabella"]}
+]},
+{"c":"4INF4","t":"SQL","voci":[
+{"id":"sql","t":"SQL","alias":["structured query language"],"d":"Linguaggio standard per creare, modificare e interrogare i database relazionali. Si descrive quali dati si vogliono, non come cercarli.","vedi":["select","insert","dbms"]},
+{"id":"query","t":"Query","alias":["interrogazione"],"d":"Richiesta fatta a un database. In senso stretto è una domanda che estrae dati, scritta con SELECT.","vedi":["select","sql"]},
+{"id":"select","t":"SELECT","alias":["select from"],"d":"Istruzione che legge dati da una o più tabelle. Dopo SELECT si indicano le colonne, dopo FROM la tabella. L’asterisco indica tutte le colonne.","vedi":["where","order-by","query"],"codice":"SELECT nome, media FROM studenti;","esce":"nome   media\nAda    8.5\nAlan   7.0\nGrace  9.0","dati":1},
+{"id":"where","t":"WHERE","alias":["filtro","condizione sql"],"d":"Parte dell’istruzione che sceglie solo le righe per cui una condizione è vera.","vedi":["select","update"],"codice":"SELECT nome FROM studenti\nWHERE classe = '4A' AND media >= 9;","esce":"nome\nGrace","dati":1},
+{"id":"order-by","t":"ORDER BY","alias":["ordinamento","desc"],"d":"Ordina il risultato in base a una o più colonne: crescente se non si specifica, decrescente con DESC.","vedi":["select"],"codice":"SELECT nome, media FROM studenti\nORDER BY media DESC;","esce":"nome   media\nGrace  9.0\nAda    8.5\nAlan   7.0","dati":1},
+{"id":"funzioni-aggregazione","t":"Funzioni di aggregazione","alias":["count","avg","sum","max","min"],"d":"Funzioni che calcolano un solo valore da molte righe: COUNT conta, SUM somma, AVG fa la media, MIN e MAX trovano gli estremi.","vedi":["group-by","select"],"codice":"SELECT COUNT(*), MAX(media) FROM studenti;","esce":"COUNT(*)  MAX(media)\n3         9.0","dati":1},
+{"id":"group-by","t":"GROUP BY","alias":["raggruppamento","having"],"d":"Raggruppa le righe con lo stesso valore, per applicare a ogni gruppo una funzione di aggregazione. HAVING filtra i gruppi.","vedi":["funzioni-aggregazione"],"codice":"SELECT classe, AVG(media) FROM studenti\nGROUP BY classe;","esce":"classe  AVG(media)\n4A      8.75\n4B      7.0","dati":1,"nota":"WHERE filtra le righe prima del raggruppamento, HAVING i gruppi dopo."},
+{"id":"join","t":"JOIN","alias":["congiunzione","inner join"],"d":"Unisce le righe di due tabelle collegate, di solito confrontando una chiave esterna con la chiave primaria corrispondente.","vedi":["chiave-esterna","select"],"codice":"SELECT studenti.nome, prestiti.titolo\nFROM studenti\nJOIN prestiti ON prestiti.id_studente = studenti.id;","esce":"nome   titolo\nGrace  Il nome della rosa\nAda    1984","dati":2},
+{"id":"insert","t":"INSERT","alias":["insert into","inserire"],"d":"Istruzione che aggiunge righe a una tabella.","vedi":["update","delete"],"codice":"INSERT INTO studenti (nome, classe, media)\nVALUES ('Edsger', '4B', 8.0);\n\nSELECT * FROM studenti WHERE classe = '4B';","esce":"id  nome    classe  media\n2   Alan    4B      7.0\n4   Edsger  4B      8.0","dati":1},
+{"id":"update","t":"UPDATE","alias":["aggiornare"],"d":"Istruzione che modifica i valori di righe già presenti.","vedi":["where","delete"],"codice":"UPDATE studenti SET media = 7.5\nWHERE id = 2;\n\nSELECT nome, media FROM studenti;","esce":"nome   media\nAda    8.5\nAlan   7.5\nGrace  9.0","dati":1,"nota":"Senza WHERE vengono modificate tutte le righe della tabella."},
+{"id":"delete","t":"DELETE","alias":["cancellare"],"d":"Istruzione che elimina righe da una tabella.","vedi":["where","insert"],"codice":"DELETE FROM studenti WHERE id = 2;\n\nSELECT nome FROM studenti;","esce":"nome\nAda\nGrace","dati":1,"nota":"Senza WHERE vengono cancellate tutte le righe."}
+]},
+{"c":"4INF5","t":"Intelligenza artificiale","voci":[
+{"id":"intelligenza-artificiale","t":"Intelligenza artificiale","alias":["ia","ai"],"d":"Settore dell’informatica che realizza sistemi capaci di svolgere compiti che di solito richiedono intelligenza umana, come riconoscere immagini, comprendere testi o prendere decisioni.","vedi":["machine-learning","sistema-esperto"]},
+{"id":"sistema-esperto","t":"Sistema esperto","alias":["motore inferenziale","base di conoscenza"],"d":"Programma che imita le decisioni di uno specialista in un campo limitato. È formato da una base di conoscenza, con fatti e regole, e da un motore inferenziale che le applica.","vedi":["intelligenza-artificiale"],"codice":"SE temperatura > 38 E tosse = sì\nALLORA consigliare una visita medica"},
+{"id":"algoritmo-genetico","t":"Algoritmo genetico","alias":["mutazione","crossover","fitness"],"d":"Metodo di ricerca ispirato all’evoluzione. Parte da molte soluzioni casuali, conserva le migliori, le combina e introduce piccole mutazioni, ripetendo per molte generazioni.","vedi":["intelligenza-artificiale"],"nota":"Trova di solito una buona soluzione, ma non garantisce la migliore."},
+{"id":"machine-learning","t":"Apprendimento automatico","alias":["machine learning","addestramento"],"d":"Parte dell’intelligenza artificiale in cui il programma ricava le regole dagli esempi, invece di riceverle già scritte.","vedi":["intelligenza-artificiale","rete-neurale"]},
+{"id":"rete-neurale","t":"Rete neurale artificiale","alias":["rete neurale","neurone artificiale"],"d":"Modello formato da unità semplici, i neuroni artificiali, disposte in strati e collegate da pesi. Durante l’addestramento i pesi vengono corretti per ridurre l’errore.","vedi":["machine-learning","neurone"]}
+]}
+]},
+{"classe":"quinta","unita":[
+{"c":"5INF1","t":"Calcolo numerico","voci":[
+{"id":"calcolo-numerico","t":"Calcolo numerico","alias":["analisi numerica"],"d":"Parte della matematica che studia metodi per ottenere al computer soluzioni approssimate, controllando l’errore commesso.","vedi":["errore-assoluto","errore-troncamento"]},
+{"id":"virgola-mobile","t":"Virgola mobile","alias":["floating point","ieee 754","mantissa","esponente"],"d":"Modo di rappresentare i numeri reali con segno, mantissa ed esponente, simile alla notazione scientifica. In doppia precisione si usano 64 bit: 1 per il segno, 11 per l’esponente e 52 per la mantissa.","vedi":["numero-macchina","epsilon"]},
+{"id":"numero-macchina","t":"Numero macchina","alias":["numeri rappresentabili"],"d":"Numero reale che il computer può rappresentare esattamente. Sono in quantità finita: tutti gli altri numeri vengono sostituiti con quello macchina più vicino.","vedi":["virgola-mobile","errore-arrotondamento"],"codice":"print(0.1 + 0.2 == 0.3)\nprint(0.5 + 0.25 == 0.75)","esce":"False\nTrue","nota":"Due numeri con la virgola non si confrontano con ==: si controlla se la loro differenza è abbastanza piccola."},
+{"id":"epsilon","t":"Precisione di macchina","alias":["epsilon di macchina","eps"],"d":"Distanza fra 1 e il numero macchina successivo. In doppia precisione vale circa 2,2 · 10⁻¹⁶ e dà la misura della precisione dei calcoli.","vedi":["virgola-mobile","errore-relativo"],"codice":"import sys\nprint(sys.float_info.epsilon)","esce":"2.220446049250313e-16"},
+{"id":"errore-assoluto","t":"Errore assoluto","alias":["scarto"],"d":"Distanza fra il valore approssimato e quello esatto, senza segno.","vedi":["errore-relativo"],"codice":"esatto = 2.0\napprossimato = 1.98\nprint(round(abs(approssimato - esatto), 4))","esce":"0.02"},
+{"id":"errore-relativo","t":"Errore relativo","alias":["errore percentuale"],"d":"Rapporto fra l’errore assoluto e il valore esatto, senza segno. Permette di confrontare errori su grandezze diverse; moltiplicato per 100 dà l’errore percentuale.","vedi":["errore-assoluto"],"codice":"esatto = 2.0\nerrore = 0.02\nprint(errore / esatto)","esce":"0.01","nota":"Un errore di 1 cm è trascurabile su una strada, enorme su una moneta."},
+{"id":"errore-arrotondamento","t":"Errore di arrotondamento","alias":["round-off"],"d":"Errore dovuto alla sostituzione di un numero reale con un numero macchina, che ha una quantità limitata di cifre.","vedi":["numero-macchina","propagazione"],"codice":"s = 0\nfor i in range(10):\n    s += 0.1\nprint(s)","esce":"0.9999999999999999"},
+{"id":"errore-troncamento","t":"Errore di troncamento","alias":["errore analitico"],"d":"Errore che nasce quando un procedimento infinito viene interrotto dopo un numero finito di passi, per esempio sommando solo i primi termini di una serie.","vedi":["errore-arrotondamento","calcolo-numerico"],"codice":"e = 0\nt = 1\nfor n in range(1, 6):\n    e += t\n    t /= n\nprint(round(e, 4))      # il valore di e è 2,7183","esce":"2.7083"},
+{"id":"propagazione","t":"Propagazione degli errori","alias":["errori computazionali"],"d":"Effetto per cui gli errori sui dati passano ai risultati e, operazione dopo operazione, possono crescere.","vedi":["cancellazione","errore-arrotondamento"]},
+{"id":"cancellazione","t":"Cancellazione numerica","alias":["perdita di cifre significative"],"d":"Perdita di cifre significative quando si sottraggono due numeri quasi uguali. L’errore relativo può diventare molto grande.","vedi":["propagazione","errore-relativo"],"codice":"x = 1e-16\nprint((1 + x) - 1)","esce":"0.0"},
+{"id":"condizionamento","t":"Condizionamento e stabilità","alias":["problema mal condizionato","algoritmo stabile"],"d":"Un problema è mal condizionato se piccole variazioni dei dati cambiano molto il risultato. Un algoritmo è stabile se non amplifica gli errori introdotti dai calcoli.","vedi":["propagazione"],"nota":"Il condizionamento dipende dal problema, la stabilità dall’algoritmo scelto."}
+]},
+{"c":"5INF2","t":"Octave","voci":[
+{"id":"octave","t":"Octave","alias":["gnu octave","matlab"],"d":"Ambiente libero per il calcolo numerico, con un linguaggio molto simile a quello di MATLAB. Il suo dato fondamentale è la matrice.","vedi":["vettore","matrice-octave","script-octave"],"codice":"x = 3;          % con ; il risultato non si vede\ny = x^2 + 1     % y = 10"},
+{"id":"vettore","t":"Vettore","alias":["vettore riga","vettore colonna"],"d":"Matrice con una sola riga o una sola colonna. In Octave gli elementi di una riga si separano con spazi o virgole, le righe con il punto e virgola.","vedi":["matrice-octave","prodotto-scalare"],"codice":"r = [1 2 3];      % vettore riga\nc = [1; 2; 3];    % vettore colonna\nr(2)              % 2","nota":"In Octave il primo elemento ha indice 1, in Python 0."},
+{"id":"matrice-octave","t":"Matrice in Octave","alias":["righe e colonne","size"],"d":"Tabella di numeri con m righe e n colonne. Un elemento si indica con riga e colonna tra parentesi tonde; i due punti indicano tutta la riga o la colonna.","vedi":["vettore","prodotto-matrici","trasposta"],"codice":"A = [1 2; 3 4];\nA(2,1)       % 3\nA(:,2)       % seconda colonna: 2 e 4\nsize(A)      % 2 2"},
+{"id":"trasposta","t":"Matrice trasposta","alias":["trasposizione"],"d":"Matrice ottenuta scambiando le righe con le colonne. In Octave si scrive con l’apostrofo.","vedi":["matrice-octave"],"codice":"A = [1 2; 3 4];\nA'      % 1 3\n        % 2 4"},
+{"id":"elemento-per-elemento","t":"Operazioni elemento per elemento","alias":["operatore punto",".*","./",".^"],"d":"Operazioni eseguite separatamente su ogni coppia di elementi corrispondenti. In Octave si scrivono con un punto davanti all’operatore.","vedi":["prodotto-matrici","vettore"],"codice":"a = [1 2 3];\nb = [4 5 6];\na .* b       % 4 10 18\na .^ 2       % 1 4 9","nota":"Senza il punto, * indica il prodotto fra matrici."},
+{"id":"prodotto-scalare","t":"Prodotto scalare","alias":["dot"],"d":"Numero ottenuto sommando i prodotti delle componenti corrispondenti di due vettori. È zero quando i vettori sono perpendicolari.","vedi":["vettore"],"codice":"a = [1 2 3];\nb = [4 5 6];\ndot(a, b)    % 32"},
+{"id":"prodotto-matrici","t":"Prodotto fra matrici","alias":["righe per colonne"],"d":"Operazione in cui ogni elemento del risultato è la somma dei prodotti fra una riga della prima matrice e una colonna della seconda. Il numero di colonne della prima deve essere uguale al numero di righe della seconda.","vedi":["matrice-octave","elemento-per-elemento"],"codice":"A = [1 2; 3 4];\nB = [0 1; 1 0];\nA * B        % 2 1\n             % 4 3","nota":"L’ordine conta: in generale A·B è diverso da B·A."},
+{"id":"determinante","t":"Determinante e matrice inversa","alias":["det","inv"],"d":"Il determinante è un numero associato a una matrice quadrata. Se è diverso da zero esiste la matrice inversa, che moltiplicata per quella di partenza dà la matrice identità.","vedi":["sistema-lineare","prodotto-matrici"],"codice":"A = [1 2; 3 4];\ndet(A)       % -2\ninv(A)       % -2.0  1.0\n             %  1.5 -0.5"},
+{"id":"sistema-lineare","t":"Sistema lineare","alias":["ax=b","backslash"],"d":"Insieme di equazioni di primo grado con le stesse incognite. Si scrive in forma matriciale A·x = b e in Octave si risolve con la barra rovesciata.","vedi":["determinante","matrice-octave"],"codice":"% x + y = 5,  x - y = 1\nA = [1 1; 1 -1];\nb = [5; 1];\nx = A \\ b    % 3 2"},
+{"id":"script-octave","t":"Script e funzione in Octave","alias":["file .m","plot"],"d":"Uno script è un file con estensione .m che contiene una serie di comandi. Una funzione riceve dati e restituisce risultati.","vedi":["octave"],"codice":"function a = area_cerchio(r)\n  a = pi * r^2;\nend\n\narea_cerchio(2)    % 12.566"}
+]},
+{"c":"5INF3","t":"Intelligenza artificiale","voci":[
+{"id":"neurone","t":"Neurone artificiale","alias":["percettrone","perceptron","pesi","bias"],"d":"Unità di calcolo che moltiplica ogni ingresso per un peso, somma i risultati con un termine detto bias e applica al totale una funzione di attivazione.","vedi":["funzione-attivazione","rete-neurale"],"codice":"ingressi = [1, 0]\npesi = [0.6, 0.6]\nbias = -0.5\ns = sum(i * p for i, p in zip(ingressi, pesi)) + bias\nprint(1 if s > 0 else 0)","esce":"1"},
+{"id":"funzione-attivazione","t":"Funzione di attivazione","alias":["relu","sigmoide","gradino"],"d":"Funzione che trasforma la somma calcolata da un neurone nella sua uscita. Le funzioni non lineari, come sigmoide e ReLU, permettono alla rete di imparare relazioni complesse.","vedi":["neurone"],"codice":"def relu(x):\n    return max(0, x)\n\nprint(relu(-3), relu(2))","esce":"0 2"},
+{"id":"strati","t":"Strati di una rete","alias":["strato nascosto","deep learning","input layer"],"d":"Gruppi di neuroni attraversati in ordine dai dati: strato di ingresso, uno o più strati nascosti e strato di uscita. Con molti strati nascosti si parla di deep learning.","vedi":["neurone","addestramento"]},
+{"id":"addestramento","t":"Addestramento","alias":["training","training set","test set"],"d":"Fase in cui i pesi di una rete vengono modificati usando esempi. Le prestazioni si misurano poi su dati mai visti prima, il test set.","vedi":["backpropagation","overfitting"]},
+{"id":"backpropagation","t":"Retropropagazione","alias":["backpropagation","discesa del gradiente"],"d":"Metodo che calcola quanto ogni peso contribuisce all’errore, procedendo dall’uscita verso l’ingresso. La discesa del gradiente usa questa informazione per correggere i pesi a piccoli passi.","vedi":["addestramento","strati"]},
+{"id":"overfitting","t":"Sovradattamento","alias":["overfitting","generalizzazione"],"d":"Difetto di un modello che impara a memoria gli esempi di addestramento, compresi gli errori casuali, e sbaglia sui dati nuovi.","vedi":["addestramento"],"nota":"Il segnale tipico è un errore basso sull’addestramento e alto sul test."},
+{"id":"regola-produzione","t":"Regola di produzione","alias":["if then","inferenza","forward chaining"],"d":"Regola nella forma SE condizione ALLORA conclusione, usata nei sistemi esperti. Il motore inferenziale combina più regole per arrivare a nuove conclusioni e può spiegare il percorso seguito.","vedi":["sistema-esperto"]},
+{"id":"funzione-fitness","t":"Funzione di fitness","alias":["idoneità","selezione genetica"],"d":"Funzione che, in un algoritmo genetico, assegna un punteggio a ogni soluzione. Quelle con il punteggio migliore hanno più probabilità di essere scelte per la generazione successiva.","vedi":["algoritmo-genetico"]}
+]},
+{"c":"5INF4","t":"Reti e telematica","voci":[
+{"id":"telematica","t":"Telematica","alias":["telecomunicazioni"],"d":"Disciplina che unisce telecomunicazioni e informatica: studia come elaborare e trasmettere informazioni a distanza.","vedi":["rete-di-computer"]},
+{"id":"rete-di-computer","t":"Rete di computer","alias":["lan","wan","man","pan"],"d":"Insieme di dispositivi collegati per scambiarsi dati e condividere risorse. Secondo l’estensione si parla di PAN (pochi metri), LAN (un edificio), MAN (una città) e WAN (aree molto vaste).","vedi":["topologia","switch","router"]},
+{"id":"topologia","t":"Topologia di rete","alias":["stella","anello","maglia"],"d":"Schema con cui i nodi di una rete sono collegati: a bus, ad anello, a stella, a maglia. La stella, con uno switch al centro, è la più comune nelle reti locali.","vedi":["rete-di-computer","switch"],"nota":"In una rete a stella un cavo guasto isola un solo dispositivo; un guasto al centro li ferma tutti."},
+{"id":"pacchetto","t":"Pacchetto","alias":["commutazione di pacchetto"],"d":"Blocco in cui viene suddiviso un messaggio per essere trasmesso. Contiene una parte dei dati e un’intestazione con gli indirizzi di mittente e destinatario.","vedi":["protocollo","router","iso-osi"]},
+{"id":"protocollo","t":"Protocollo","alias":["regole di comunicazione"],"d":"Insieme di regole che due dispositivi seguono per comunicare: formato dei messaggi, ordine degli scambi, gestione degli errori.","vedi":["iso-osi","tcp-ip"]},
+{"id":"iso-osi","t":"Modello ISO/OSI","alias":["livelli","fisico","trasporto","applicazione"],"d":"Modello che divide la comunicazione in rete in sette livelli, ognuno con un compito e a servizio di quello superiore.","vedi":["tcp-ip","protocollo"],"codice":"7  Applicazione\n6  Presentazione\n5  Sessione\n4  Trasporto\n3  Rete\n2  Collegamento dati\n1  Fisico"},
+{"id":"tcp-ip","t":"TCP/IP","alias":["tcp","ip","udp"],"d":"Famiglia di protocolli su cui si basa Internet. IP porta i pacchetti fino al dispositivo di destinazione; TCP controlla che arrivino tutti e nell’ordine giusto.","vedi":["indirizzo-ip","iso-osi","pacchetto"]},
+{"id":"indirizzo-ip","t":"Indirizzo IP","alias":["ipv4","ipv6","indirizzo privato"],"d":"Numero che identifica un dispositivo in una rete. In IPv4 è di 32 bit, scritti come quattro numeri da 0 a 255; in IPv6 è di 128 bit.","vedi":["subnet-mask","dns","router"],"codice":"192.168.1.10"},
+{"id":"subnet-mask","t":"Maschera di sottorete","alias":["subnet mask","netmask","sottorete"],"d":"Valore che divide un indirizzo IP in due parti: quella che indica la rete e quella che indica il dispositivo.","vedi":["indirizzo-ip"],"codice":"indirizzo   192.168.1.10\nmaschera    255.255.255.0\nrete        192.168.1.0\nhost        10"},
+{"id":"mac","t":"Indirizzo MAC","alias":["indirizzo fisico"],"d":"Identificativo di 48 bit assegnato a una scheda di rete, usato per consegnare i dati all’interno della rete locale. Si scrive di solito con cifre esadecimali.","vedi":["switch","indirizzo-ip"],"codice":"00:1A:2B:3C:4D:5E"},
+{"id":"switch","t":"Switch","alias":["hub"],"d":"Dispositivo che collega i computer di una rete locale e inoltra i dati solo al destinatario, riconosciuto dall’indirizzo MAC.","vedi":["mac","router","topologia"]},
+{"id":"router","t":"Router","alias":["gateway","instradamento"],"d":"Dispositivo che collega reti diverse e sceglie la strada dei pacchetti in base all’indirizzo IP. Quello di casa collega la rete locale a Internet.","vedi":["indirizzo-ip","switch","pacchetto"]},
+{"id":"dns","t":"DNS","alias":["domain name system","dominio"],"d":"Sistema che traduce i nomi dei siti, facili da ricordare, negli indirizzi IP necessari per raggiungerli.","vedi":["indirizzo-ip","url"]}
+]},
+{"c":"5INF5","t":"Sicurezza e privacy","voci":[
+{"id":"sicurezza-informatica","t":"Sicurezza informatica","alias":["riservatezza","integrità","disponibilità","cia","cybersecurity"],"d":"Protezione di dati e sistemi. Ha tre obiettivi: riservatezza, cioè accesso solo a chi è autorizzato; integrità, cioè dati non alterati; disponibilità, cioè servizi utilizzabili quando servono.","vedi":["autenticazione","crittografia","malware"]},
+{"id":"autenticazione","t":"Autenticazione","alias":["password","due fattori","2fa"],"d":"Verifica dell’identità di chi accede. Può basarsi su qualcosa che si sa, che si possiede o che si è. Con due fattori diversi la protezione aumenta.","vedi":["sicurezza-informatica"],"nota":"Autenticazione e autorizzazione sono diverse: la prima stabilisce chi sei, la seconda che cosa puoi fare."},
+{"id":"malware","t":"Malware","alias":["virus","trojan","worm","spyware"],"d":"Software creato per danneggiare o spiare. Un virus si attacca ad altri file, un worm si diffonde da solo nella rete, un trojan si finge un programma utile.","vedi":["ransomware","firewall"]},
+{"id":"ransomware","t":"Ransomware","alias":["riscatto"],"d":"Malware che cifra i file della vittima e chiede un riscatto per renderli di nuovo leggibili. La difesa più efficace è avere copie di sicurezza scollegate dal computer.","vedi":["malware","backup"]},
+{"id":"phishing","t":"Phishing","alias":["smishing","ingegneria sociale"],"d":"Truffa in cui un messaggio imita quello di una banca, di una scuola o di un’azienda per ottenere password e dati personali.","vedi":["autenticazione","malware"],"nota":"Fretta, minacce e indirizzi leggermente diversi dal vero sono segnali tipici."},
+{"id":"dos","t":"Attacco DoS e DDoS","alias":["denial of service","botnet"],"d":"Attacco che rende inutilizzabile un servizio sommergendolo di richieste. È distribuito, DDoS, quando le richieste partono da molti computer insieme.","vedi":["sicurezza-informatica","firewall"]},
+{"id":"firewall","t":"Firewall","alias":["filtro di rete"],"d":"Sistema che controlla il traffico in entrata e in uscita da una rete e blocca quello non permesso dalle regole impostate.","vedi":["sicurezza-informatica","router"]},
+{"id":"crittografia","t":"Crittografia","alias":["cifrare","cifrario di cesare","testo in chiaro"],"d":"Insieme delle tecniche che trasformano un messaggio in modo che lo possa leggere solo chi possiede la chiave.","vedi":["simmetrica-asimmetrica","hash"],"codice":"def cesare(testo, k):\n    return \"\".join(chr((ord(c) - 65 + k) % 26 + 65) for c in testo)\n\nc = cesare(\"CIAO\", 3)\nprint(c)\nprint(cesare(c, -3))","esce":"FLDR\nCIAO"},
+{"id":"simmetrica-asimmetrica","t":"Crittografia simmetrica e asimmetrica","alias":["chiave pubblica","chiave privata","rsa","aes"],"d":"Nella simmetrica la stessa chiave serve per cifrare e decifrare. Nell’asimmetrica le chiavi sono due: ciò che si cifra con quella pubblica si decifra solo con quella privata.","vedi":["crittografia","firma-digitale"]},
+{"id":"hash","t":"Funzione di hash","alias":["impronta","sha-256","digest"],"d":"Funzione che trasforma dati di qualsiasi lunghezza in un’impronta di lunghezza fissa, da cui non si può praticamente risalire ai dati. Basta cambiare un carattere perché l’impronta sia diversa.","vedi":["firma-digitale","crittografia"],"codice":"import hashlib\nfor p in [\"ciao\", \"Ciao\"]:\n    print(hashlib.sha256(p.encode()).hexdigest()[:16])","esce":"b133a0c0e9bee3be\n25c73520e69f4bf2"},
+{"id":"firma-digitale","t":"Firma digitale","alias":["certificato","pec"],"d":"Tecnica che garantisce chi ha firmato un documento e che il documento non è stato modificato. Si basa su una funzione di hash e su una coppia di chiavi.","vedi":["hash","simmetrica-asimmetrica"],"nota":"Non è l’immagine scansionata di una firma."},
+{"id":"dato-personale","t":"Dato personale","alias":["dati particolari","dati sensibili"],"d":"Qualsiasi informazione che riguarda una persona identificata o identificabile, come nome, indirizzo email o posizione. Alcuni, come quelli sulla salute, hanno una tutela maggiore.","vedi":["gdpr"]},
+{"id":"gdpr","t":"GDPR","alias":["privacy","regolamento europeo","2016/679"],"d":"Regolamento europeo 2016/679 sulla protezione dei dati personali, applicato dal 25 maggio 2018. Stabilisce, fra l’altro, il diritto di accedere ai propri dati, correggerli e chiederne la cancellazione.","vedi":["dato-personale"]}
+]}
+]},
+{"classe":"articoli","unita":[
+{"c":"modello-sir","t":"Fisica contro dati","voci":[
+{"id":"sir","t":"Modello SIR","alias":["kermack mckendrick","suscettibili","infetti","rimossi"],"d":"Modello matematico di un’epidemia che divide la popolazione in tre gruppi: suscettibili, infetti e rimossi. Tre equazioni descrivono come le persone passano dall’uno all’altro.","vedi":["r0","calibrazione"],"codice":"S′ = −β·S·I / N\nI′ =  β·S·I / N − γ·I\nR′ =  γ·I"},
+{"id":"r0","t":"Numero di riproduzione di base","alias":["r0","r con zero"],"d":"Numero medio di persone contagiate da un solo infetto in una popolazione tutta suscettibile. Nel modello SIR è R₀ = β/γ: se è maggiore di 1 l’epidemia cresce.","vedi":["sir"]},
+{"id":"calibrazione","t":"Problema inverso e calibrazione","alias":["stima dei parametri","problemi inversi"],"d":"In un problema inverso si parte dalle osservazioni per risalire ai parametri che le hanno prodotte. La calibrazione cerca i valori che rendono il modello più vicino ai dati.","vedi":["massima-verosimiglianza","identificabilita"]},
+{"id":"massima-verosimiglianza","t":"Massima verosimiglianza","alias":["verosimiglianza","likelihood"],"d":"Criterio che sceglie i parametri per cui i dati osservati risultano più probabili.","vedi":["calibrazione","bootstrap"]},
+{"id":"bootstrap","t":"Bootstrap parametrico","alias":["ricampionamento","intervallo di confidenza bootstrap"],"d":"Metodo per misurare l’incertezza di una stima. Con il modello stimato si generano molti insiemi di dati simulati, si ripete la stima su ognuno e si osserva quanto i risultati variano.","vedi":["massima-verosimiglianza","calibrazione"]},
+{"id":"identificabilita","t":"Identificabilità","alias":["parametri identificabili"],"d":"Possibilità di ricavare dai dati un solo valore per ogni parametro. Manca quando combinazioni diverse di parametri spiegano ugualmente bene le osservazioni.","vedi":["calibrazione"]},
+{"id":"data-driven","t":"Modello data-driven","alias":["guidato dai dati","percettrone multistrato","mlp"],"d":"Modello che ricava le relazioni soltanto dai dati, senza conoscere le leggi del fenomeno. Una rete neurale ne è un esempio; un modello fisico parte invece da equazioni note.","vedi":["sir","rete-neurale"]}
+]},
+{"c":"cinematica","t":"La cinematica del punto materiale","voci":[
+{"id":"cinematica-def","t":"Cinematica","alias":["ampère","cinématique"],"d":"Parte della meccanica che descrive il moto senza occuparsi delle cause che lo producono.","vedi":["punto-materiale","velocita","accelerazione"]},
+{"id":"punto-materiale","t":"Punto materiale","alias":["particella"],"d":"Corpo le cui dimensioni sono trascurabili rispetto alle distanze percorse, trattato quindi come un punto.","vedi":["cinematica-def"]},
+{"id":"velocita","t":"Velocità","alias":["derivata della posizione"],"d":"Rapidità con cui cambia la posizione nel tempo. È un vettore: ha un valore, una direzione e un verso. Quella istantanea è la derivata della posizione.","vedi":["accelerazione","cinematica-def"],"codice":"v = dr/dt"},
+{"id":"accelerazione","t":"Accelerazione","alias":["derivata della velocità"],"d":"Rapidità con cui cambia la velocità nel tempo, in valore o in direzione. È la derivata della velocità.","vedi":["velocita","mrua"],"codice":"a = dv/dt"},
+{"id":"mrua","t":"Moto uniformemente accelerato","alias":["mrua","moto rettilineo uniformemente accelerato"],"d":"Moto con accelerazione costante. La velocità cresce in modo proporzionale al tempo.","vedi":["accelerazione","moto-parabolico"],"codice":"v = v₀ + a·t\ns = s₀ + v₀·t + ½·a·t²\nv² = v₀² + 2·a·(s − s₀)"},
+{"id":"moto-parabolico","t":"Moto parabolico","alias":["moto dei proiettili","gittata"],"d":"Moto di un corpo lanciato in presenza della sola gravità. Unisce un moto uniforme in orizzontale e uno uniformemente accelerato in verticale; la traiettoria è una parabola.","vedi":["mrua"],"codice":"gittata = v₀²·sin(2θ) / g","nota":"La formula della gittata vale se il corpo atterra alla stessa quota del lancio e si trascura l’aria."},
+{"id":"denavit-hartenberg","t":"Parametri di Denavit–Hartenberg","alias":["cinematica diretta","cinematica inversa","manipolatore"],"d":"Quattro numeri per ogni articolazione di un robot, con cui si descrive la geometria del braccio. Servono a calcolare la posizione della pinza conoscendo gli angoli: è la cinematica diretta.","vedi":["cinematica-def"]},
+{"id":"runge-kutta","t":"Metodo di Runge–Kutta","alias":["integrazione numerica","rk4"],"d":"Metodo numerico che risolve un’equazione differenziale a piccoli passi, valutando la pendenza in più punti di ogni passo per ridurre l’errore.","vedi":["simulazione-numerica","errore-troncamento"]}
+]},
+{"c":"regressione-lineare","t":"La regressione lineare","voci":[
+{"id":"regressione","t":"Regressione lineare","alias":["retta di regressione","interpolazione lineare"],"d":"Procedimento che trova la retta y = m·x + q più vicina a un insieme di punti sperimentali.","vedi":["minimi-quadrati","residuo","r-quadro"],"codice":"import numpy as np\nx = np.array([1, 2, 3, 4])\ny = np.array([2.1, 3.9, 6.1, 7.9])\nm, q = np.polyfit(x, y, 1)\nprint(round(m, 2), round(q, 2))","esce":"1.96 0.1"},
+{"id":"residuo","t":"Residuo","alias":["scarto"],"d":"Differenza fra il valore misurato e quello previsto dalla retta. È positivo se il punto sta sopra la retta, negativo se sta sotto.","vedi":["minimi-quadrati","regressione"],"codice":"eᵢ = yᵢ − (m·xᵢ + q)"},
+{"id":"minimi-quadrati","t":"Minimi quadrati","alias":["legendre","gauss"],"d":"Criterio che sceglie la retta per cui la somma dei quadrati dei residui è la più piccola possibile. Il quadrato evita che scarti positivi e negativi si compensino.","vedi":["residuo","equazioni-normali"],"codice":"S(m, q) = Σ (yᵢ − m·xᵢ − q)²"},
+{"id":"equazioni-normali","t":"Equazioni normali","alias":["derivate parziali nulle"],"d":"Sistema di due equazioni che si ottiene annullando le derivate parziali della somma dei quadrati. La soluzione fornisce m e q.","vedi":["minimi-quadrati","derivata-parziale"]},
+{"id":"derivata-parziale","t":"Derivata parziale","alias":["funzione di due variabili"],"d":"Derivata di una funzione di più variabili calcolata rispetto a una sola, tenendo ferme le altre.","vedi":["equazioni-normali"]},
+{"id":"baricentro","t":"Baricentro dei dati","alias":["punto medio"],"d":"Punto che ha per coordinate la media delle x e la media delle y. La retta dei minimi quadrati passa sempre per il baricentro.","vedi":["regressione"],"nota":"La proprietà non vale se si obbliga la retta a passare per l’origine."},
+{"id":"r-quadro","t":"Coefficiente di determinazione","alias":["r2","r quadro","r²"],"d":"Numero che indica quale parte della variabilità dei dati è spiegata dalla retta. Per la retta dei minimi quadrati va da 0 a 1.","vedi":["regressione","residuo"],"nota":"Un valore vicino a 1 non dimostra che la legge sia lineare: conviene guardare anche il grafico dei residui."},
+{"id":"linearizzazione","t":"Linearizzazione","alias":["scala logaritmica"],"d":"Trasformazione che riporta una legge non lineare alla forma di una retta. Una legge esponenziale, per esempio, diventa lineare prendendo il logaritmo.","vedi":["regressione"],"codice":"y = A·eᵏˣ   →   ln y = ln A + k·x"}
+]},
+{"c":"adaptive-learning","t":"Adaptive Learning 5.0","voci":[
+{"id":"adaptive-learning-def","t":"Adaptive Learning","alias":["apprendimento adattivo","personalizzazione"],"d":"Didattica in cui contenuti, difficoltà e attività si adattano ai progressi di ogni studente, sulla base dei dati raccolti durante il lavoro.","vedi":["clae","learning-analytics"]},
+{"id":"retroazione","t":"Retroazione","alias":["feedback","anello chiuso","closed-loop","catena aperta"],"d":"Principio per cui un sistema misura il proprio risultato, lo confronta con l’obiettivo e usa la differenza per correggersi. Senza questa misura il sistema è a catena aperta.","vedi":["clae"],"codice":"e(k) = r(k) − y(k)\n\nr  obiettivo\ny  risultato osservato\ne  errore"},
+{"id":"clae","t":"CLAE","alias":["closed-loop adaptive education"],"d":"Closed-Loop Adaptive Education: modello concettuale proposto nell’articolo, che descrive la didattica adattiva come un sistema a retroazione.","vedi":["retroazione","flow"],"codice":"Observe → Analyze → Predict → Adapt\n→ Teach → Assess → Learn"},
+{"id":"flow","t":"F.L.O.W.","alias":["feedback learning optimization workflow"],"d":"Feedback Learning Optimization Workflow: organizzazione di CLAE in cinque livelli.","vedi":["clae","digital-twin","explainable-ai"],"codice":"1  Learning Analytics\n2  Digital Twin dello studente\n3  Decision Engine\n4  Explainable AI\n5  Governance"},
+{"id":"learning-analytics","t":"Learning Analytics","alias":["analisi dell’apprendimento"],"d":"Raccolta e analisi di dati sull’apprendimento, come risposte, tempi ed errori, per capire come procede lo studente e decidere come aiutarlo.","vedi":["adaptive-learning-def","flow"]},
+{"id":"digital-twin","t":"Digital Twin dello studente","alias":["gemello digitale"],"d":"Nell’articolo, profilo dello studente aggiornato a ogni interazione, con competenze, errori ricorrenti e tempi di risposta.","vedi":["flow","learning-analytics"],"nota":"In ingegneria il termine indica un modello più esigente, sincronizzato in tempo reale con l’oggetto vero."},
+{"id":"explainable-ai","t":"Explainable AI","alias":["ia spiegabile","xai"],"d":"Insieme di metodi che rendono comprensibili alle persone le ragioni di una decisione presa da un sistema di intelligenza artificiale.","vedi":["flow","intelligenza-artificiale"]}
+]},
+{"c":"strutture-dati","t":"Strutture dati fondamentali","voci":[
+{"id":"complessita","t":"Complessità computazionale","alias":["costo","efficienza"],"d":"Misura di come crescono il tempo o la memoria richiesti da un algoritmo quando aumenta la quantità di dati.","vedi":["big-o"]},
+{"id":"big-o","t":"Notazione Big-O","alias":["o grande","landau","notazione asintotica"],"d":"Modo di indicare un limite superiore alla crescita del costo di un algoritmo, trascurando costanti e termini minori.","vedi":["complessita"],"codice":"O(1)        costante\nO(log n)    logaritmico\nO(n)        lineare\nO(n log n)  quasi lineare\nO(n²)       quadratico"},
+{"id":"array","t":"Array","alias":["vettore di elementi"],"d":"Sequenza di elementi in posizioni di memoria consecutive. Conoscendo l’indice, si arriva a qualunque elemento in tempo costante.","vedi":["lista-concatenata","lista"]},
+{"id":"lista-concatenata","t":"Lista concatenata","alias":["linked list","nodo","puntatore"],"d":"Sequenza di nodi, ognuno dei quali contiene un dato e il riferimento al successivo. Inserire in testa è immediato; raggiungere un elemento richiede di scorrere i precedenti.","vedi":["array"]},
+{"id":"pila","t":"Pila","alias":["stack","lifo"],"d":"Struttura in cui l’ultimo elemento inserito è il primo a uscire (LIFO), come in una pila di piatti.","vedi":["coda"],"codice":"pila = []\npila.append(\"a\")\npila.append(\"b\")\nprint(pila.pop())","esce":"b"},
+{"id":"coda","t":"Coda","alias":["queue","fifo","deque"],"d":"Struttura in cui il primo elemento inserito è il primo a uscire (FIFO), come in una fila alla cassa.","vedi":["pila"],"codice":"from collections import deque\ncoda = deque()\ncoda.append(\"a\")\ncoda.append(\"b\")\nprint(coda.popleft())","esce":"a"},
+{"id":"tabella-hash","t":"Tabella hash","alias":["hash table","collisione"],"d":"Struttura che calcola dalla chiave la posizione in cui conservare il valore. In media la ricerca avviene in tempo costante. I dizionari di Python funzionano così.","vedi":["dizionario","hash"],"nota":"Due chiavi possono dare la stessa posizione: è una collisione, che la struttura deve gestire."},
+{"id":"albero","t":"Albero","alias":["tree","radice","foglia","albero binario"],"d":"Struttura gerarchica di nodi che parte da una radice. Ogni altro nodo ha un solo padre; quelli senza figli si chiamano foglie.","vedi":["grafo"]},
+{"id":"grafo","t":"Grafo","alias":["graph","arco","vertice"],"d":"Insieme di nodi collegati da archi, che possono avere un verso e un peso. Rappresenta bene mappe stradali e reti sociali.","vedi":["albero","dijkstra"]},
+{"id":"dijkstra","t":"Algoritmo di Dijkstra","alias":["cammino minimo"],"d":"Algoritmo che trova il percorso di costo minimo da un nodo agli altri in un grafo con pesi non negativi.","vedi":["grafo"],"codice":"import heapq\ng = {\"A\": {\"B\": 1, \"C\": 4}, \"B\": {\"C\": 2}, \"C\": {}}\nd = {\"A\": 0}\ncoda = [(0, \"A\")]\nwhile coda:\n    costo, n = heapq.heappop(coda)\n    if costo > d[n]:\n        continue\n    for v, p in g[n].items():\n        if costo + p < d.get(v, float(\"inf\")):\n            d[v] = costo + p\n            heapq.heappush(coda, (d[v], v))\nprint(d)","esce":"{'A': 0, 'B': 1, 'C': 3}"}
+]},
+{"c":"velocita-di-fuga","t":"La velocità di fuga","voci":[
+{"id":"velocita-fuga","t":"Velocità di fuga","alias":["escape velocity"],"d":"Minima velocità con cui un corpo deve partire per allontanarsi per sempre da un pianeta senza altra spinta. Per la Terra è circa 11,2 km/s e non dipende dalla massa del corpo.","vedi":["energia-potenziale","conservazione-energia"],"codice":"from math import sqrt\nG = 6.674e-11\nM = 5.972e24\nR = 6.371e6\nprint(round(sqrt(2 * G * M / R) / 1000, 1), \"km/s\")","esce":"11.2 km/s","nota":"Il valore vale dalla superficie e trascurando l’atmosfera."},
+{"id":"energia-cinetica","t":"Energia cinetica","alias":["teorema dell’energia cinetica"],"d":"Energia che un corpo possiede perché è in movimento. Se la velocità raddoppia, l’energia cinetica diventa quattro volte più grande.","vedi":["conservazione-energia","lavoro"],"codice":"K = ½·m·v²"},
+{"id":"lavoro","t":"Lavoro","alias":["lavoro di una forza","joule"],"d":"Energia trasferita da una forza che agisce lungo uno spostamento. Per una forza costante parallela allo spostamento è il prodotto dei due valori.","vedi":["energia-cinetica"],"codice":"L = F·s"},
+{"id":"energia-potenziale","t":"Energia potenziale gravitazionale","alias":["mgh"],"d":"Energia che dipende dalla posizione di un corpo nel campo gravitazionale. Vicino alla superficie la sua variazione si calcola con m·g·h.","vedi":["conservazione-energia","gravitazione"],"codice":"U(r) = −G·M·m / r","nota":"Il segno meno dipende dalla scelta di porre uguale a zero l’energia a distanza infinita."},
+{"id":"conservazione-energia","t":"Conservazione dell’energia meccanica","alias":["energia meccanica"],"d":"Se agiscono solo forze conservative, come la gravità, la somma di energia cinetica e potenziale non cambia durante il moto.","vedi":["energia-cinetica","energia-potenziale"],"codice":"½·m·v² − G·M·m / r = costante"},
+{"id":"gravitazione","t":"Gravitazione universale","alias":["newton","costante g"],"d":"Legge di Newton per cui due masse si attraggono con una forza proporzionale al loro prodotto e inversamente proporzionale al quadrato della distanza.","vedi":["energia-potenziale","leggi-keplero"],"codice":"F = G·M·m / r²"},
+{"id":"serie-geometrica","t":"Serie geometrica","alias":["progressione geometrica","ragione"],"d":"Somma di infiniti termini in cui ognuno si ottiene dal precedente moltiplicandolo per lo stesso numero, la ragione. Se la ragione è compresa tra −1 e 1 la somma è finita.","vedi":["energia-potenziale"],"codice":"1 + q + q² + …  =  1 / (1 − q)\n\n1 + ½ + ¼ + …   =  2"},
+{"id":"schwarzschild","t":"Raggio di Schwarzschild","alias":["buco nero","orizzonte degli eventi"],"d":"Raggio sotto il quale una massa deve essere compressa per diventare un buco nero: da lì nemmeno la luce può uscire. Per la massa della Terra è circa 9 millimetri.","vedi":["velocita-fuga"],"codice":"r = 2·G·M / c²"}
+]},
+{"c":"orbite-keplero","t":"Da Keplero ai satelliti","voci":[
+{"id":"leggi-keplero","t":"Leggi di Keplero","alias":["prima legge","seconda legge","terza legge","legge delle aree"],"d":"Tre leggi sul moto dei pianeti. Le orbite sono ellissi con il Sole in un fuoco; il segmento Sole-pianeta copre aree uguali in tempi uguali; il quadrato del periodo è proporzionale al cubo del semiasse maggiore.","vedi":["ellisse","momento-angolare","gravitazione"],"codice":"T² = 4π²·a³ / (G·M)"},
+{"id":"ellisse","t":"Ellisse ed eccentricità","alias":["eccentricità","semiasse maggiore","fuoco"],"d":"L’ellisse è l’insieme dei punti per cui la somma delle distanze da due punti fissi, i fuochi, è costante. L’eccentricità misura quanto è schiacciata: vale 0 per la circonferenza e si avvicina a 1 per ellissi molto allungate.","vedi":["sezioni-coniche","perigeo"]},
+{"id":"sezioni-coniche","t":"Sezioni coniche","alias":["parabola","iperbole","coniche"],"d":"Curve ottenute tagliando un cono con un piano: circonferenza, ellisse, parabola e iperbole. Sono le possibili traiettorie di un corpo nel campo gravitazionale di un altro.","vedi":["ellisse","velocita-fuga"],"codice":"e = 0       circonferenza\n0 < e < 1   ellisse\ne = 1       parabola\ne > 1       iperbole"},
+{"id":"perigeo","t":"Perigeo e apogeo","alias":["punti apsidali","perielio","afelio"],"d":"Punti di un’orbita terrestre più vicino e più lontano dal centro della Terra. Al perigeo il satellite è più veloce, all’apogeo più lento.","vedi":["ellisse","momento-angolare"]},
+{"id":"momento-angolare","t":"Momento angolare","alias":["conservazione del momento angolare"],"d":"Grandezza che descrive il moto di rotazione attorno a un punto. Se la forza è sempre diretta verso quel punto si conserva: è il motivo della legge delle aree.","vedi":["leggi-keplero","perigeo"],"codice":"r·v = costante   (al perigeo e all’apogeo)"},
+{"id":"vis-viva","t":"Equazione di vis-viva","alias":["velocità orbitale"],"d":"Relazione che dà la velocità di un corpo in orbita conoscendo la distanza r dal centro e il semiasse maggiore a.","vedi":["conservazione-energia","ellisse"],"codice":"v² = G·M·(2/r − 1/a)"},
+{"id":"geostazionaria","t":"Orbita geostazionaria","alias":["leo","satellite"],"d":"Orbita circolare sopra l’equatore, a circa 35 786 km di quota, percorsa nello stesso tempo in cui la Terra ruota su sé stessa. Il satellite appare fermo nel cielo.","vedi":["leggi-keplero"]},
+{"id":"simulazione-numerica","t":"Simulazione numerica","alias":["integrazione numerica","simulazione"],"d":"Riproduzione di un fenomeno al computer, calcolandone l’evoluzione a piccoli passi di tempo. Permette di controllare le formule ricavate con la teoria.","vedi":["runge-kutta"]}
+]},
+{"c":"tesi-laser-silicio","t":"Laser e silicio","voci":[
+{"id":"semiconduttore","t":"Semiconduttore","alias":["silicio","drogaggio"],"d":"Materiale, come il silicio, che conduce la corrente meno di un metallo e più di un isolante. La sua conducibilità si può regolare aggiungendo impurità scelte: è il drogaggio.","vedi":["portatori"]},
+{"id":"portatori","t":"Elettroni e lacune","alias":["portatori di carica","portatori minoritari","portatori maggioritari"],"d":"Cariche che trasportano la corrente in un semiconduttore. Una lacuna è il posto lasciato libero da un elettrone e si comporta come una carica positiva. Quelle presenti in quantità minore si chiamano portatori minoritari.","vedi":["semiconduttore","ricombinazione"]},
+{"id":"generazione","t":"Generazione di coppie","alias":["coppie elettrone-lacuna","impulso laser"],"d":"Creazione di un elettrone libero e di una lacuna quando il semiconduttore assorbe energia, per esempio la luce di un impulso laser.","vedi":["ricombinazione","portatori"]},
+{"id":"ricombinazione","t":"Ricombinazione","alias":["shockley-read-hall","srh","auger"],"d":"Processo in cui un elettrone libero torna a occupare una lacuna e i due portatori scompaiono. Può avvenire nel volume o sulla superficie del materiale, spesso attraverso difetti: è il caso descritto dal modello Shockley-Read-Hall.","vedi":["tempo-di-vita","portatori"]},
+{"id":"tempo-di-vita","t":"Tempo di vita medio","alias":["lifetime"],"d":"Tempo che in media un portatore generato in eccesso trascorre libero prima di ricombinarsi.","vedi":["ricombinazione"]},
+{"id":"livello-iniezione","t":"Livello di iniezione","alias":["bassa iniezione","alta iniezione"],"d":"Quantità di portatori aggiunti, per esempio con la luce, rispetto a quelli già presenti. È basso se sono molti meno dei portatori maggioritari, alto se sono paragonabili o di più.","vedi":["portatori","generazione"]},
+{"id":"differenze-finite","t":"Metodo delle differenze finite","alias":["griglia","schema esplicito","schema implicito"],"d":"Metodo numerico che sostituisce le derivate di un’equazione con differenze fra i valori nei punti vicini di una griglia, trasformandola in calcoli eseguibili dal computer.","vedi":["equazione-diffusione","errore-troncamento"]},
+{"id":"equazione-diffusione","t":"Equazione della diffusione","alias":["diffusione"],"d":"Equazione che descrive come una quantità, per esempio la concentrazione dei portatori, si distribuisce nel tempo spostandosi dalle zone dove è maggiore a quelle dove è minore.","vedi":["differenze-finite","portatori"]}
+]}
+]}
+];
 const prendiArchivio=()=>fetch('data/glossario-archivio.json').then(r=>{if(!r.ok)throw 0;return r.json()});
-const NOMI={prima:'Prima',seconda:'Seconda',terza:'Terza',quarta:'Quarta',quinta:'Quinta'};
+const NOMI={prima:'Prima',seconda:'Seconda',terza:'Terza',quarta:'Quarta',quinta:'Quinta',articoli:'Pubblicazioni'};
 let classe=PAROLE[0].classe,unita=0,lettera='',ARCH=null,mostra=40;
 const TUTTE=PAROLE.flatMap(p=>p.unita.flatMap((u,i)=>u.voci.map(v=>({...v,cl:p.classe,u:i,ut:u.t})))),PERID=new Map(TUTTE.map(v=>[v.id,v])),PERNOME=new Map(TUTTE.flatMap(v=>[v.t,...v.alias].map(n=>[norma(n),'#'+v.id])));
-const scheda=(v,dove,sc)=>`<article class="voce${sc?' scelto':''}" id="${v.id}">${dove?`<p class="dove">Classe ${NOMI[v.cl].toLowerCase()} · ${h(v.ut)}</p>`:''}<h3><a href="#${v.id}">${h(v.t)}</a></h3><p>${h(v.d)}</p>${v.codice?`<div class="es"><div><small>Esempio</small><pre tabindex="0">${h(v.codice)}</pre></div><div><small>Risultato</small><pre>${h(v.esce)}</pre></div></div>`:''}${v.nota?`<p class="nota"><b>Attenzione.</b> ${h(v.nota)}</p>`:''}${v.vedi.length?`<p class="vedi">Vedi anche: ${v.vedi.map(x=>`<a href="#${x}">${h(PERID.get(x).t)}</a>`).join('')}</p>`:''}</article>`;
+const scheda=(v,dove,sc)=>`<article class="voce${sc?' scelto':''}" id="${v.id}">${dove?`<p class="dove">${v.cl==='articoli'?'Articolo':'Classe '+NOMI[v.cl].toLowerCase()} · ${h(v.ut)}</p>`:''}<h3><a href="#${v.id}">${h(v.t)}</a></h3><p>${h(v.d)}</p>${v.codice?`${v.dati?'<p class="sm">Tabella studenti: Ada (4A, 8,5), Alan (4B, 7), Grace (4A, 9).'+(v.dati===2?'<br>Tabella prestiti: «Il nome della rosa» a Grace, «1984» ad Ada.':'')+'</p>':''}<div class="es${v.esce?'':' solo'}"><div><small>Esempio</small><pre tabindex="0">${h(v.codice)}</pre></div>${v.esce?`<div><small>Risultato</small><pre tabindex="0">${h(v.esce)}</pre></div>`:''}</div>`:''}${v.nota?`<p class="nota"><b>Attenzione.</b> ${h(v.nota)}</p>`:''}${v.vedi.length?`<p class="vedi">Vedi anche: ${v.vedi.map(x=>`<a href="#${x}">${h(PERID.get(x).t)}</a>`).join('')}</p>`:''}</article>`;
 /* archivio: si carica solo quando serve; «vedi …» diventa un collegamento se la voce esiste */
 let MAPPA;async function archivio(){if(ARCH)return ARCH;const D=await prendiArchivio();const n=new Map();ARCH=D.map(d=>{let k='a-'+(slug(d.term)||'simbolo'),c=(n.get(k)||0)+1;n.set(k,c);return {t:d.term.trim(),d:d.definition,k:c>1?k+'-'+c:k,n:norma(d.term),nd:norma(d.definition)}});MAPPA=new Map();for(const a of ARCH)if(!MAPPA.has(a.n))MAPPA.set(a.n,'#'+a.k);return ARCH}
 const trova=(x,io)=>{const n=norma(x).replace(/^[:"“]+|[.:"”]+$/g,'').trim(),r=MAPPA.get(n);return r&&r!=='#'+io?r:null};
@@ -694,8 +447,8 @@ function rinvii(d,io){let o='',i=0;const re=/\bvedi(?: anche)?:?\s+([^.,;()\[\]]
 if(m[1]){const p=testo.split(/ (?:e|o|ed) /)[0];l=trova(testo,io)||(testo=p,trova(p,io))}else{const w=testo.split(' ');for(let k=0;k<w.length&&!l;k++){const t=w.slice(k).join(' ');l=trova(t,io);if(l){ini+=testo.length-t.length;testo=t}}}
 if(l){testo=testo.trimEnd();o+=h(d.slice(i,ini))+`<a href="${l}">${h(testo)}</a>`;i=ini+testo.length}}return o+h(d.slice(i))}
 const breve=(a,sc)=>`<article class="voce breve${sc?' scelto':''}" id="${a.k}"><h3><a href="#${a.k}">${h(a.t)}</a></h3><p>${rinvii(a.d,a.k)}</p></article>`;
-function disegna(sc){const P=PAROLE.find(p=>p.classe===classe);$('percorso').href=BASE+'percorso.html#'+classe;$('classi').innerHTML=PAROLE.length<2?`<button aria-pressed="true">Classe ${NOMI[classe].toLowerCase()}</button>`:PAROLE.map(p=>`<button data-c="${p.classe}" aria-pressed="${p.classe===classe}">${NOMI[p.classe]}</button>`).join('');
-$('unita').innerHTML=P.unita.map((u,i)=>`<button data-u="${i}" aria-pressed="${i===unita}">${h(u.t)}<span>${u.voci.length}</span></button>`).join('');$('voci').innerHTML=P.unita[unita].voci.map(v=>scheda({...v,cl:classe,ut:''},false,v.id===sc)).join('')}
+function disegna(sc){const P=PAROLE.find(p=>p.classe===classe);$('percorso').href=BASE+'percorso.html'+(classe==='articoli'?'':'#'+classe);$('classi').innerHTML=PAROLE.length<2?`<button aria-pressed="true">Classe ${NOMI[classe].toLowerCase()}</button>`:PAROLE.map(p=>`<button data-c="${p.classe}" aria-pressed="${p.classe===classe}">${NOMI[p.classe]}</button>`).join('');
+$('unita').innerHTML=P.unita.map((u,i)=>`<button data-u="${i}" aria-pressed="${i===unita}">${h(u.t)}<span>${u.voci.length}</span></button>`).join('');$('voci').innerHTML=(classe==='articoli'?`<p class="leggi"><a href="${BASE}pubblicazioni.html#${P.unita[unita].c}">Vai all’articolo</a></p>`:'')+P.unita[unita].voci.map(v=>scheda({...v,cl:classe,ut:''},false,v.id===sc)).join('')}
 $('classi').onclick=e=>{const b=e.target.closest('[data-c]');if(b){classe=b.dataset.c;unita=0;disegna()}};
 $('unita').onclick=e=>{const b=e.target.closest('[data-u]');if(b){unita=+b.dataset.u;disegna();$('unita').children[unita].focus({preventScroll:true});if(innerWidth<821)$('voci').scrollIntoView()}};
 const lett=a=>/^[a-z]/.test(a.n)?a.n[0].toUpperCase():'#';
@@ -713,8 +466,8 @@ const C=P.filter(x=>x[0]>2);P=P.filter(x=>x[0]<3);let A=[],err='';try{A=(await a
 if(A.some(x=>x[0]<4)||P.length||C.length)A=A.filter(x=>x[0]<(q.length>3?5:4));A.sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n,'it'));const N=P.length+A.length+C.length;$('risT').textContent=N?N===1?'1 voce trovata':N.toLocaleString('it-IT')+' voci trovate':'Nessuna voce trovata';let m=20;
 const dis=()=>{$('risV').innerHTML=(N?'':'<p>Prova con una parola più breve o al singolare.</p>')+(P.length?`<div>${P.map(x=>scheda(x[1],true)).join('')}</div>`:'')+(A.length?`<div class="gr">${P.length?'<h2>Nell’archivio generale</h2>':''}<div>${A.slice(0,m).map(x=>breve(x[1])).join('')}</div>${A.length>m?`<button class="altri" id="altriR">Mostra altre voci (${A.length-m})</button>`:''}</div>`:'')+(C.length?`<p class="vedi gr">${P.length||A.length?'Ne parlano anche':'Se ne parla in'}: ${C.map(x=>`<a href="#${x[1].id}">${h(x[1].t)}</a>`).join('')}</p>`:'')+err;if($('altriR'))$('altriR').onclick=()=>{m+=40;dis()}};dis()}
 $('q').oninput=cerca;
-async function vai(){let k='';try{k=decodeURIComponent(location.hash.slice(1))}catch{}const v=PERID.get(k),p=PAROLE.find(x=>x.classe===k);if(!v&&!p&&!k.startsWith('a-'))return;$('q').value='';giro++;$('casa').hidden=false;$('ris').hidden=true;$('risV').innerHTML='';
-if(p){classe=k;unita=0;return disegna()}if(v){classe=v.cl;unita=v.u;disegna(k);$('elenco').querySelector('.scelto')?.classList.remove('scelto');return $(k).scrollIntoView()}
+async function vai(){let k='';try{k=decodeURIComponent(location.hash.slice(1))}catch{}const v=PERID.get(k),p=PAROLE.find(x=>x.classe===k),A=PAROLE.find(x=>x.classe==='articoli'),ia=A?A.unita.findIndex(u=>u.c===k):-1;if(!v&&!p&&ia<0&&!k.startsWith('a-'))return;$('q').value='';giro++;$('casa').hidden=false;$('ris').hidden=true;$('risV').innerHTML='';
+if(p){classe=k;unita=0;return disegna()}if(ia>=0){classe='articoli';unita=ia;return disegna()}if(v){classe=v.cl;unita=v.u;disegna(k);$('elenco').querySelector('.scelto')?.classList.remove('scelto');return $(k).scrollIntoView()}
 try{const a=(await archivio()).find(x=>x.k===k);if(a){disegna();lettera=lett(a);mostra=40;await alfabeto(k);$(k).scrollIntoView()}}catch{lettera='A';alfabeto()}}
 /* lo stesso collegamento si può premere due volte */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();vai()}});
