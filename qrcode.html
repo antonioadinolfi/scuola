@@ -9,56 +9,65 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* stessi caratteri e colori di homepage e «Il mio percorso» */
-:root{color-scheme:light dark;--navy:#0d1b2e;--gold:#c8963e;--bg:light-dark(#f7f4ef,#0f1622);--paper:light-dark(#fff,#172233);--ink:light-dark(#171717,#ece8e1);--muted:light-dark(#5a5a5a,#a9b0bb);--line:light-dark(rgba(0,0,0,.14),rgba(255,255,255,.16));--bordo:light-dark(#8d8d8d,#7d8796);--link:light-dark(#24356a,#b9c4ea);--tint:light-dark(#efe9df,#1f2c40);--rosso:light-dark(#a3261b,#ffb1a6);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',Consolas,monospace}
+:root{color-scheme:light dark;--navy:#0d1b2e;--gold:#c8963e;--bg:light-dark(#f7f4ef,#0f1622);--paper:light-dark(#fff,#172233);--ink:light-dark(#171717,#ece8e1);--muted:light-dark(#5a5a5a,#a9b0bb);--line:light-dark(rgba(0,0,0,.14),rgba(255,255,255,.16));--bordo:light-dark(#8d8d8d,#7d8796);--link:light-dark(#24356a,#b9c4ea);--tint:light-dark(#efe9df,#1f2c40);--rosso:light-dark(#a3261b,#ffb1a6);--scelto:light-dark(#0d1b2e,#ece8e1);--suscelto:light-dark(#fff,#0d1b2e);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',Consolas,monospace}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}a{color:var(--link);text-underline-offset:4px}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1220px,calc(100% - 64px));margin:auto}
 header{background:var(--paper);border-bottom:1px solid var(--line)}.head{min-height:84px;display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap}.head a{color:var(--ink);text-decoration:none}.id{display:flex;align-items:center;gap:13px}.id img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}.id b{display:block;font:400 23px/1.15 var(--serif)}.id span span{font-size:14px;color:var(--muted)}
 .head nav{display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:500}.head nav a{padding:10px 0;border-bottom:2px solid transparent}.head nav a:hover{border-color:var(--gold)}
-.hero{padding:38px 0 6px}h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}h1{font-size:clamp(36px,5vw,54px);line-height:1.08;margin:0 0 8px}.hero p{margin:0;color:var(--muted);font-size:18px;max-width:62ch}
-.layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:48px;padding-block:28px 60px;align-items:start}
-h2{font-size:25px;line-height:1.2;margin:0}
-fieldset{border:0;margin:0;padding:0}legend,label.t{display:block;padding:0;font-weight:600;margin-bottom:7px}
-.tipi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tipi label{position:relative;display:block;cursor:pointer;background:var(--paper);border:1px solid var(--bordo);border-radius:5px;padding:14px}.tipi input{position:absolute;opacity:0}.tipi b{display:block;line-height:1.25;margin-top:10px}.tipi small{display:block;font-size:14px;line-height:1.4;color:var(--muted);margin-top:2px}.tipi svg{display:block;height:34px;width:auto;fill:currentColor}.tipi label:hover{border-color:var(--gold)}.tipi label:has(:checked){background:var(--tint);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tipi label:has(:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
-.campo{margin-top:22px}.nota{margin:7px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
-textarea,select,input[type=text]{width:100%;font:16px/1.5 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--bordo);border-radius:5px;min-height:46px;padding:9px 12px}textarea{display:block;min-height:138px;resize:vertical;font-family:var(--mono);font-size:15px}
-.due{display:grid;grid-template-columns:1fr 1fr;gap:14px}.spunta{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin-top:12px}.spunta input{width:20px;height:20px;accent-color:var(--gold);margin:0}
-button{font:600 15px var(--sans);min-height:44px;border-radius:5px;padding:8px 16px;cursor:pointer;border:1px solid var(--bordo);background:var(--paper);color:var(--ink)}button:hover{border-color:var(--gold)}button.oro{background:var(--gold);border-color:var(--gold);color:var(--navy)}button.oro:hover{background:#e8b96a}
-.barra{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;min-height:44px;margin-bottom:14px}.barra div{display:flex;gap:10px;flex-wrap:wrap}
-#codici{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}#codici.barre{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
-.codice{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}.foglio{background:#fff;display:grid;place-items:center;padding:14px;min-height:170px;flex:1}.foglio svg{display:block;max-width:100%;height:auto}.barre .foglio svg{max-height:260px}
-.sotto{padding:14px 16px 16px;border-top:1px solid var(--line)}.testo{font:14px/1.45 var(--mono);overflow-wrap:anywhere;max-height:62px;overflow:auto;margin:0}.sotto .nota{font-size:14px}.azioni{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.errore{background:var(--paper);border:1px solid var(--line);box-shadow:inset 4px 0 var(--rosso);border-radius:5px;padding:14px 18px}.errore b{color:var(--rosso)}.errore p{margin:4px 0 0}
-.vuoto{border:1px dashed var(--bordo);border-radius:5px;padding:44px 24px;text-align:center;color:var(--muted)}.vuoto p{margin:0 0 14px}
+.hero{padding:34px 0 24px}h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}h1{font-size:clamp(36px,5vw,54px);line-height:1.08;margin:0 0 6px}.hero p{margin:0;color:var(--muted);font-size:18px}
+main{padding-bottom:56px}
+/* banco di lavoro: a sinistra si scrive, a destra il codice */
+.banco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto auto 1fr;grid-template-areas:"tipi palco" "scrivi palco" "opzioni palco";background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tipi{grid-area:tipi;display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-bottom:1px solid var(--line)}.tipi label{position:relative;display:flex;align-items:center;gap:14px;cursor:pointer;padding:18px 24px;box-shadow:inset 0 3px transparent}.tipi label+label{border-left:1px solid var(--line)}.tipi svg{height:32px;width:38px;flex:none;fill:currentColor}.tipi b{display:block;font-size:17px;line-height:1.25}.tipi small{display:block;font-size:14px;line-height:1.35;color:var(--muted)}.tipi label:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}.tipi label:has(:checked){background:var(--paper);box-shadow:inset 0 3px var(--gold);margin-bottom:-1px}
+.tipi input,.seg input{position:absolute;opacity:0;pointer-events:none}.tipi label:has(:focus-visible),.seg label:has(:focus-visible){outline:2px solid var(--gold);outline-offset:-3px}
+.scrivi{grid-area:scrivi;padding:26px 28px 0}.opzioni{grid-area:opzioni;padding:22px 28px 28px;display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;align-content:start}
+.t,legend{display:block;padding:0;font-weight:600;margin-bottom:7px}fieldset{border:0;margin:0;padding:0}.nota{margin:7px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.campo{margin-bottom:22px}textarea,select,input[type=text]{width:100%;font:16px/1.5 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--bordo);border-radius:5px;min-height:46px;padding:9px 12px}textarea{display:block;height:132px;min-height:92px;resize:vertical;font-family:var(--mono);line-height:1.6;padding:12px 14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--bordo);border-radius:5px;overflow:hidden}.seg label{position:relative;cursor:pointer;min-height:44px;display:grid;place-items:center;font-size:15px;font-weight:500;padding:4px}.seg label+label{border-left:1px solid var(--line)}.seg label:hover{background:var(--tint)}.seg label:has(:checked){background:var(--scelto);color:var(--suscelto);font-weight:600}
+.spunta{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;align-self:end}.spunta input{width:20px;height:20px;accent-color:var(--gold);margin:0;flex:none}
+/* palco blu */
+.palco{grid-area:palco;background:var(--navy);color:#fff;padding:26px 32px 28px;display:flex;flex-direction:column;min-height:590px;border-left:1px solid var(--line)}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;min-height:44px;flex-wrap:wrap}.testa h2{font-size:25px;line-height:1.2;margin:0}
+.scena{flex:1;display:grid;place-items:center;padding:18px 0;min-height:318px}.foglio{background:#fff;border-radius:6px;padding:8px;max-width:100%}.foglio svg{display:block;width:auto;height:auto;max-width:100%;max-height:300px}.qr .foglio svg{width:300px;height:300px}
+.didascalia{text-align:center;min-height:52px}.barre .didascalia{min-height:26px}.testo{font:15px/1.5 var(--mono);overflow-wrap:anywhere;max-height:68px;overflow:auto;margin:0}.palco .nota{color:#c3cbd7;margin-top:4px}
+.errore{max-width:400px;text-align:center}.errore b{display:block;font:400 25px/1.25 var(--serif)}.errore p{margin:8px 0 0;color:#dfe4eb}
+.palco button{font:600 16px var(--sans);min-height:48px;border-radius:5px;padding:10px 20px;cursor:pointer;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff}.palco button:hover{border-color:var(--gold);background:#1a2c47}.palco button.oro{background:var(--gold);border-color:var(--gold);color:var(--navy)}.palco button.oro:hover{background:#e8b96a}
+.azioni{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-top:16px}.palco .testa button{min-height:44px;font-size:15px;padding:6px 14px}
+.fila{display:flex;gap:10px;overflow-x:auto;padding:4px 3px 8px;margin:0 -3px}.palco .fila button{flex:none;width:96px;min-height:0;padding:6px;border-width:2px;border-color:transparent;background:#1a2c47;font:12px/1.3 var(--mono)}.palco .fila button:hover{border-color:rgba(255,255,255,.5)}.palco .fila [aria-pressed=true]{border-color:var(--gold)!important}.fila i{display:grid;place-items:center;height:52px;background:#fff;border-radius:3px;margin-bottom:5px;font:400 28px var(--serif);color:#a3261b;overflow:hidden}.fila svg{max-width:100%;max-height:48px;width:auto;height:auto}.fila span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qr .nome{grid-column:1/-1}#carta{display:none}textarea,.testo,.fila{font-variant-ligatures:none}
 footer{background:var(--navy);color:rgba(255,255,255,.82);padding:22px 0;font-size:15px}footer a{color:#fff}
-@media(max-width:900px){.layout{grid-template-columns:1fr;gap:34px}}
-@media(max-width:780px){.wrap{width:calc(100% - 36px)}.head{padding-block:12px 4px}.largo,.id img{display:none}.head nav{column-gap:20px;font-size:15px}.hero{padding-top:26px}.layout{padding-block:20px 40px}#codici,#codici.barre{grid-template-columns:1fr}}
-@media print{header,.hero,.modulo,.barra,footer,.azioni,.errore,.sotto .nota{display:none!important}:root{color-scheme:light}body{background:#fff}.wrap{width:100%}.layout{display:block;padding:0}#codici,#codici.barre{display:block}.codice{display:inline-flex;width:47%;margin:0 1% 14px;break-inside:avoid;vertical-align:top}.testo{max-height:none;overflow:visible}}
-textarea,.testo{font-variant-ligatures:none}
+@media(max-width:900px){.banco{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"tipi" "scrivi" "palco" "opzioni"}.palco{min-height:0;border:0}.opzioni{padding-top:26px}}
+@media(max-width:780px){.wrap{width:calc(100% - 36px)}.head{padding-block:12px 4px}.largo,.id img{display:none}.head nav{column-gap:20px;font-size:15px}.hero{padding:24px 0 18px}.hero p{font-size:17px}main.wrap{width:100%;padding:0}.banco{border-radius:0;border-inline:0}.tipi label{padding:14px 18px;gap:11px}.tipi svg{width:32px;height:27px}.tipi b{font-size:16px}.scrivi{padding:20px 18px 24px}.palco{padding:18px 18px 22px}.opzioni{padding:24px 18px 34px}.scena{min-height:0}.qr .foglio svg{width:240px;height:240px}}
+@media(max-width:560px){.tipi small{display:none}.opzioni{grid-template-columns:1fr}.azioni{grid-template-columns:1fr 1fr}.azioni .oro{grid-column:1/-1}}
+@media print{body>*:not(#carta){display:none!important}:root{color-scheme:light}body{background:#fff}#carta{display:block}#carta div{display:inline-block;width:47%;margin:0 1% 18px;break-inside:avoid;vertical-align:top;text-align:center}#carta svg{max-width:100%;height:auto;max-height:260px}.qr#carta svg{width:220px}#carta p{font:12px/1.4 var(--mono);overflow-wrap:anywhere;margin:4px 0 0}}
 </style></head><body>
 <header><div class="wrap head"><a class="id" href="index.html"><img src="immagini/foto_adinolfi.jpg" alt="" width="46" height="46"><span><b>Antonio Adinolfi</b><span>QR code e codici a barre</span></span></a><nav aria-label="Navigazione principale"><a href="index.html">Prima pagina</a><a href="percorso.html">Il mio percorso</a><a class="largo" href="glossario.html">Glossario</a><a href="pubblicazioni.html">Pubblicazioni</a></nav></div></header>
-<section class="hero"><div class="wrap"><h1>QR code e codici a barre</h1><p>Scrivi un link, un testo o un numero e scarica il codice pronto da stampare. Quello che scrivi resta nel tuo browser.</p></div></section>
-<main class="wrap layout">
-<form class="modulo" aria-label="Impostazioni del codice" onsubmit="return false">
-<fieldset><legend>Che codice ti serve?</legend><div class="tipi">
-<label><input type="radio" name="tipo" value="qr" checked><svg viewBox="0 0 21 21" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 0h2v2H9zM10 4h2v3h-2zM8 9h3v2H8zM0 9h3v2H0zM5 8h2v3H5zM13 9h2v3h-2zM17 8h4v2h-4zM10 13h3v2h-3zM15 14h2v2h-2zM19 13h2v4h-2zM9 17h2v4H9zM13 17h3v2h-3zM17 19h4v2h-4z"/></svg><b>QR code</b><small>A due dimensioni. Per link e testi.</small></label>
-<label><input type="radio" name="tipo" value="barre"><svg viewBox="0 0 34 21" aria-hidden="true"><path d="M0 0h2v21H0zM3 0h1v21H3zM6 0h3v21H6zM10 0h1v21h-1zM13 0h2v21h-2zM17 0h1v21h-1zM19 0h3v21h-3zM24 0h1v21h-1zM26 0h2v21h-2zM30 0h1v21h-1zM32 0h2v21h-2z"/></svg><b>Codice a barre</b><small>A una dimensione. Per numeri e sigle.</small></label>
-</div></fieldset>
+<section class="hero"><div class="wrap"><h1>QR code e codici a barre</h1><p>Scrivi, controlla, scarica. Quello che scrivi resta nel tuo browser.</p></div></section>
+<main class="wrap"><form class="banco qr" id="banco" onsubmit="return false">
+<div class="tipi" role="radiogroup" aria-label="Tipo di codice"><label><input type="radio" name="tipo" value="qr" checked><svg viewBox="0 0 21 21" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 0h2v2H9zM10 4h2v3h-2zM8 9h3v2H8zM0 9h3v2H0zM5 8h2v3H5zM13 9h2v3h-2zM17 8h4v2h-4zM10 13h3v2h-3zM15 14h2v2h-2zM19 13h2v4h-2zM9 17h2v4H9zM13 17h3v2h-3zM17 19h4v2h-4z"/></svg><span><b>QR code</b><small>2D, per link e testi</small></span></label><label><input type="radio" name="tipo" value="barre"><svg viewBox="0 0 34 21" aria-hidden="true"><path d="M0 0h2v21H0zM3 0h1v21H3zM6 0h3v21H6zM10 0h1v21h-1zM13 0h2v21h-2zM17 0h1v21h-1zM19 0h3v21h-3zM24 0h1v21h-1zM26 0h2v21h-2zM30 0h1v21h-1zM32 0h2v21h-2z"/></svg><span><b>Codice a barre</b><small>1D, per numeri e sigle</small></span></label></div>
+<div class="scrivi">
 <div class="campo" data-per="barre" hidden><label class="t" for="formato">Formato delle barre</label><select id="formato"><option value="CODE128">Code 128: lettere, numeri e simboli</option><option value="CODE39">Code 39: lettere maiuscole e numeri</option><option value="EAN13">EAN-13: prodotti in vendita, 13 cifre</option><option value="EAN8">EAN-8: prodotti piccoli, 8 cifre</option></select><p class="nota" id="spiega"></p></div>
-<div class="campo"><label class="t" for="testi" id="etichetta">Link o testo, uno per riga</label><textarea id="testi" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="conta"></textarea><p class="nota" id="conta"></p></div>
-<div class="campo due" data-per="qr"><div><label class="t" for="grandezza">Grandezza</label><select id="grandezza"><option value="300">Piccola</option><option value="600" selected>Media</option><option value="1200">Grande</option></select></div><div><label class="t" for="livello">Resistenza ai danni</label><select id="livello"><option value="L">Bassa (7%)</option><option value="M" selected>Media (15%)</option><option value="Q">Alta (25%)</option><option value="H">Massima (30%)</option></select></div></div>
-<div data-per="barre" hidden><div class="campo due"><div><label class="t" for="spessore">Grandezza</label><select id="spessore"><option value="2">Piccola</option><option value="3" selected>Media</option><option value="5">Grande</option></select></div><div><label class="t" for="altezza">Altezza barre</label><select id="altezza"><option value="25">Bassa</option><option value="45" selected>Media</option><option value="70">Alta</option></select></div></div><label class="spunta"><input type="checkbox" id="scritta" checked>Scrivi il testo sotto le barre</label></div>
-<div class="campo"><label class="t" for="nome">Nome dei file</label><input type="text" id="nome" value="codice" autocomplete="off"></div>
-</form>
-<section aria-labelledby="tr"><div class="barra"><h2 id="tr">I tuoi codici</h2><div id="comandi" hidden><button type="button" id="stampa">Stampa</button><button type="button" id="pulisci">Pulisci</button></div></div>
-<div class="vuoto" id="vuoto"><p>I codici compaiono qui mentre scrivi.</p><button type="button" id="esempio">Mostra un esempio</button></div>
-<div id="codici" aria-live="polite"></div></section>
-</main>
+<label class="t" for="testi" id="etichetta">Link o testo</label><textarea id="testi" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="conta"></textarea><p class="nota" id="conta">Per più codici insieme, vai a capo: uno per riga.</p>
+</div>
+<section class="palco" aria-labelledby="tr"><div class="testa"><h2 id="tr"></h2><button type="button" id="stampa">Stampa tutti</button></div>
+<div class="scena" id="scena"></div><div class="didascalia" id="didascalia"></div>
+<div class="fila" id="fila" role="group" aria-label="Scegli il codice da vedere"></div>
+<div class="azioni" id="azioni"><button type="button" class="oro" id="png">Scarica PNG</button><button type="button" id="svg">SVG</button><button type="button" id="una">Stampa</button></div></section>
+<div class="opzioni">
+<div data-per="qr"><fieldset><legend>Grandezza</legend><div class="seg"><label><input type="radio" name="grandezza" value="300">Piccola</label><label><input type="radio" name="grandezza" value="600" checked>Media</label><label><input type="radio" name="grandezza" value="1200">Grande</label></div></fieldset></div>
+<div data-per="qr"><label class="t" for="livello">Resistenza ai danni</label><select id="livello"><option value="L">Bassa (7%)</option><option value="M" selected>Media (15%)</option><option value="Q">Alta (25%)</option><option value="H">Massima (30%)</option></select></div>
+<div data-per="barre" hidden><fieldset><legend>Grandezza</legend><div class="seg"><label><input type="radio" name="spessore" value="2">Piccola</label><label><input type="radio" name="spessore" value="3" checked>Media</label><label><input type="radio" name="spessore" value="5">Grande</label></div></fieldset></div>
+<div data-per="barre" hidden><fieldset><legend>Altezza barre</legend><div class="seg"><label><input type="radio" name="altezza" value="25">Bassa</label><label><input type="radio" name="altezza" value="45" checked>Media</label><label><input type="radio" name="altezza" value="70">Alta</label></div></fieldset></div>
+<div class="nome"><label class="t" for="nome">Nome del file</label><input type="text" id="nome" value="codice" autocomplete="off"></div>
+<label class="spunta" data-per="barre" hidden><input type="checkbox" id="scritta" checked>Testo sotto le barre</label>
+</div></form></main>
 <footer><div class="wrap">© 2026 Antonio Adinolfi · Layout realizzato con il supporto dell’IA · <a href="privacy.html">Informativa privacy</a></div></footer>
+<div id="carta" aria-hidden="true"></div>
 <script src="codici/qrcode.js"></script>
 <script src="codici/jsbarcode.js"></script>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8']; /* lettere accentate ed emoji */
-const tipo=()=>document.querySelector('[name=tipo]:checked').value;
+const val=n=>document.querySelector(`[name=${n}]:checked`).value,tipo=()=>val('tipo');
 const FORMATI={
  CODE128:{nota:'Il più versatile: etichette, inventario, tessere. Niente lettere accentate.',es:'PC-LAB-07\nCORTESE 2026',ph:'PC-LAB-07'},
  CODE39:{nota:'Accetta A–Z, cifre, spazio e i simboli - . $ / + %. Le minuscole diventano maiuscole.',es:'AULA 12\nARMADIO-3',ph:'AULA 12'},
@@ -78,41 +87,56 @@ function prepara(t,f){
  return {v:c.slice(0,n-1)+k,nota:c.length<n?`Cifra di controllo aggiunta: ${k}`:''}}
 /* QR: margine bianco di 4 moduli, come chiede lo standard; pixel interi per modulo, così resta nitido */
 function faiQR(t){const q=qrcode(0,$('livello').value);q.addData(t);q.make();
- const n=q.getModuleCount(),m=4,lato=n+2*m,p=Math.max(2,Math.round($('grandezza').value/lato));let d='';
+ const n=q.getModuleCount(),m=4,lato=n+2*m,p=Math.max(2,Math.round(val('grandezza')/lato));let d='';
  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c)){let k=c;while(k<n&&q.isDark(r,k))k++;d+=`M${c+m} ${r+m}h${k-c}v1h${c-k}z`;c=k}
  const s=document.createElementNS(NS,'svg');s.setAttribute('xmlns',NS);s.setAttribute('viewBox',`0 0 ${lato} ${lato}`);s.setAttribute('width',lato*p);s.setAttribute('height',lato*p);s.setAttribute('shape-rendering','crispEdges');
  s.innerHTML=`<path fill="#fff" d="M0 0h${lato}v${lato}H0z"/><path fill="#000" d="${d}"/>`;return s}
-function faiBarre(v,f){const u=+$('spessore').value,s=document.createElementNS(NS,'svg');
- JsBarcode(s,v,{format:f,width:u,height:u*$('altezza').value,margin:11*u,fontSize:11*u,textMargin:2*u,font:'monospace',displayValue:$('scritta').checked,background:'#ffffff',lineColor:'#000000'});
+function faiBarre(v,f){const u=+val('spessore'),s=document.createElementNS(NS,'svg');
+ JsBarcode(s,v,{format:f,width:u,height:u*val('altezza'),margin:11*u,fontSize:11*u,textMargin:2*u,font:'monospace',displayValue:$('scritta').checked,background:'#ffffff',lineColor:'#000000'});
  const w=parseFloat(s.getAttribute('width')),h=parseFloat(s.getAttribute('height'));s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('viewBox',`0 0 ${w} ${h}`);return s}
 function salva(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const nomeFile=(i,tot,est)=>(($('nome').value||'').replace(/[\\/:*?"<>|]+/g,'-').trim()||'codice')+(tot>1?'_'+(i+1):'')+'.'+est;
 const blobSVG=s=>new Blob([new XMLSerializer().serializeToString(s)],{type:'image/svg+xml'});
 async function salvaPNG(s,nome){const w=+s.getAttribute('width'),h=+s.getAttribute('height'),u=URL.createObjectURL(blobSVG(s)),im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>salva(b,nome))}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+/* codici: uno per riga; scelto: quello mostrato grande; vuoto: si vede un esempio */
+let codici=[],scelto=0,vuoto=true;
+const righe=t=>t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 function disegna(){
- const barre=tipo()==='barre',f=barre?$('formato').value:'qr',righe=$('testi').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),box=$('codici');
- box.className=barre?'barre':'';$('vuoto').hidden=righe.length>0;$('comandi').hidden=!righe.length;
- $('conta').textContent=righe.length>1?`${righe.length} righe, ${righe.length} codici.`:'Ogni riga diventa un codice.';
- box.replaceChildren(...righe.map((t,i)=>{
-  let r=prepara(t,f),s;
-  if(!r.err)try{s=barre?faiBarre(r.v,f):faiQR(r.v)}catch{r={err:barre?'Questo testo non si può trasformare in barre.':'Testo troppo lungo per un QR code: accorcialo o abbassa la resistenza ai danni.'}}
-  if(r.err){const e=el('article','errore');e.append(el('b','',`Riga ${i+1}: `+(t.length>60?t.slice(0,60)+'…':t)),el('p','',r.err));return e}
-  s.setAttribute('role','img');s.setAttribute('aria-label',(barre?'Codice a barre: ':'QR code: ')+r.v);
-  const a=el('article','codice'),g=el('div','foglio'),b=el('div','sotto'),z=el('div','azioni'),p=el('button','oro','Scarica PNG'),v=el('button','','Scarica SVG');
-  p.type=v.type='button';p.title='Immagine per documenti e presentazioni';v.title='Disegno che si ingrandisce senza perdere qualità';
-  p.onclick=()=>salvaPNG(s,nomeFile(i,righe.length,'png'));v.onclick=()=>salva(blobSVG(s),nomeFile(i,righe.length,'svg'));
-  g.append(s);z.append(p,v);b.append(el('p','testo',r.v));if(r.nota)b.append(el('p','nota',r.nota));
-  b.append(z);a.append(g,b);return a}))}
+ const barre=tipo()==='barre',f=barre?$('formato').value:'qr';let t=righe($('testi').value);vuoto=!t.length;
+ if(vuoto)t=[barre?FORMATI[f].ph:'https://antonioadinolfiscuola.it/'];
+ codici=t.map(x=>{const r={t:x,...prepara(x,f)};
+  if(!r.err)try{r.s=barre?faiBarre(r.v,f):faiQR(r.v);r.s.setAttribute('role','img');r.s.setAttribute('aria-label',(barre?'Codice a barre: ':'QR code: ')+r.v)}catch{r.err=barre?'Questo testo non si può trasformare in barre.':'Testo troppo lungo per un QR code: accorcialo o abbassa la resistenza ai danni.'}
+  return r});
+ scelto=Math.min(scelto,codici.length-1);
+ const buoni=codici.filter(c=>c.s);$('stampa').hidden=buoni.length<2;
+ $('carta').className=tipo();$('carta').replaceChildren(...buoni.map(foglietto));
+ $('fila').hidden=codici.length<2;
+ $('fila').replaceChildren(...codici.map((c,i)=>{const b=el('button'),q=el('i');b.type='button';c.s?q.append(c.s.cloneNode(true)):q.textContent='!';b.append(q,el('span','',c.t));b.setAttribute('aria-label',`Codice ${i+1}: ${c.t}${c.err?', da correggere':''}`);b.onclick=()=>{scelto=i;mostra()};return b}));
+ mostra()}
+function foglietto(c){const d=el('div');d.append(c.s.cloneNode(true));if(tipo()==='qr'||!$('scritta').checked)d.append(el('p','',c.v));return d}
+function mostra(){const c=codici[scelto],n=codici.length;
+ $('tr').textContent=vuoto?'Un esempio':n>1?`Codice ${scelto+1} di ${n}`:'Il tuo codice';
+ [...$('fila').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===scelto);if(i===scelto&&n>1)$('fila').scrollLeft=b.offsetLeft-$('fila').offsetLeft-120});
+ const e=el('div',c.err?'errore':'foglio');if(c.err){e.setAttribute('role','alert');e.append(el('b','','Da correggere'),el('p','',c.err))}else e.append(c.s);
+ $('scena').replaceChildren(e);
+ const d=tipo()==='barre'&&c.s&&$('scritta').checked?[]:[el('p','testo',c.v||(c.t.length>80?c.t.slice(0,80)+'…':c.t))];if(vuoto)d.push(el('p','nota','Scrivi il tuo testo e il codice cambia subito.'));else if(c.nota)d.push(el('p','nota',c.nota));
+ $('didascalia').replaceChildren(...d);$('azioni').hidden=vuoto||!!c.err}
 function cambia(){const b=tipo()==='barre',F=FORMATI[$('formato').value];
- document.querySelectorAll('[data-per]').forEach(e=>e.hidden=e.dataset.per!==tipo());
- $('etichetta').textContent=b?'Testo o numero, uno per riga':'Link o testo, uno per riga';$('testi').placeholder=b?F.ph:'https://antonioadinolfiscuola.it/';$('spiega').textContent=F.nota;disegna()}
-let attesa;$('testi').addEventListener('input',()=>{clearTimeout(attesa);attesa=setTimeout(disegna,200)});
-['grandezza','livello','spessore','altezza','scritta'].forEach(i=>$(i).addEventListener('change',disegna));
-document.querySelectorAll('[name=tipo]').forEach(r=>r.addEventListener('change',()=>{history.replaceState(null,'',tipo()==='barre'?'#barre':'#qr');cambia()}));
+ $('banco').className='banco '+tipo();document.querySelectorAll('[data-per]').forEach(e=>e.hidden=e.dataset.per!==tipo());
+ $('etichetta').textContent=b?'Testo o numero':'Link o testo';$('testi').placeholder=b?F.ph:'https://…';$('spiega').textContent=F.nota;disegna()}
+/* il codice grande segue la riga in cui si sta scrivendo */
+const rigaAttiva=()=>Math.max(0,righe($('testi').value.slice(0,$('testi').selectionStart)+'·').length-1);
+let attesa;$('testi').addEventListener('input',()=>{clearTimeout(attesa);attesa=setTimeout(()=>{scelto=rigaAttiva();disegna()},180)});
+['click','keyup'].forEach(e=>$('testi').addEventListener(e,()=>{const r=rigaAttiva();if(!vuoto&&r!==scelto&&r<codici.length){scelto=r;mostra()}}));
+document.querySelectorAll('.opzioni input:not(#nome),#livello').forEach(x=>x.addEventListener('change',disegna));
+document.querySelectorAll('[name=tipo]').forEach(r=>r.addEventListener('change',()=>{history.replaceState(null,'','#'+tipo());cambia()}));
 $('formato').addEventListener('change',cambia);
-$('esempio').onclick=()=>{$('testi').value=tipo()==='barre'?FORMATI[$('formato').value].es:'https://antonioadinolfiscuola.it/';disegna();$('testi').focus()};
-$('pulisci').onclick=()=>{$('testi').value='';disegna();$('testi').focus()};$('stampa').onclick=()=>print();
+$('png').onclick=()=>salvaPNG(codici[scelto].s,nomeFile(scelto,codici.length,'png'));
+$('svg').onclick=()=>salva(blobSVG(codici[scelto].s),nomeFile(scelto,codici.length,'svg'));
+$('stampa').onclick=()=>print();
+$('una').onclick=()=>{$('carta').replaceChildren(foglietto(codici[scelto]));print()};
+addEventListener('afterprint',()=>$('carta').replaceChildren(...codici.filter(c=>c.s).map(foglietto)));
 /* qrcode.html#barre apre direttamente i codici a barre */
 const apri=()=>{if(location.hash==='#barre'||location.hash==='#qr')document.querySelector(`[value=${location.hash.slice(1)}]`).checked=true;cambia()};
 addEventListener('hashchange',apri);apri();
