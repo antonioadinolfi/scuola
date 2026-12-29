@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T00:33:52+00:00",
+  "updatedAt": "2026-12-29T09:16:03+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -46,6 +46,12 @@
       "source": "Liceo Cortese",
       "items": [
         {
+          "title": "Iscrizioni classi prime a.s. 2027/28",
+          "link": "https://www.liceoscientificocortese.edu.it/2026/12/28/iscrizioni-classi-prime-a-s-2025-26/",
+          "pubDate": "Mon, 28 Dec 2026 05:23:29 +0000",
+          "description": "Si comunica che le domande di iscrizione all’anno scolastico 2026/2027 possono essere presentate dal 12 gennaio al 16 febbraio 2027. Le iscrizioni dovranno esse…"
+        },
+        {
           "title": "Buon Natale e Felice Anno Nuovo",
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/23/buon-natale-e-felice-anno-nuovo/",
           "pubDate": "Wed, 23 Dec 2026 21:51:34 +0000",
@@ -74,12 +80,6 @@
           "link": "https://www.liceoscientificocortese.edu.it/2026/12/18/ci-casco-o-scelgo-pressioni-desideri-e-comportamenti-a-rischio/",
           "pubDate": "Fri, 18 Dec 2026 11:00:59 +0000",
           "description": "Il 14 e il 16 Dicembre 2026 si sono svolte, presso l’aula magna del Liceo Scientifico ”N. Cortese” di Maddaloni, due giornate dedicate all’informazione, alla ri…"
-        },
-        {
-          "title": "RobiCor con la 1Bcr",
-          "link": "https://www.liceoscientificocortese.edu.it/2026/12/17/robicor-con-la-1bcr/",
-          "pubDate": "Thu, 17 Dec 2026 19:29:35 +0000",
-          "description": "La classe 1B Coding e Robotica si è cimentata nella prima fase della gara interna RobiCor. La gara è stata divisa in due parti: la prima, appena svolta, è stata…"
         }
       ]
     },
@@ -87,46 +87,52 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
-          "title": "Supplenze docenti 2026/27: ecco gli interpelli con presa di servizio dal 7 gennaio",
-          "link": "https://www.orizzontescuola.it/scuole-alla-ricerca-di-docenti-tramite-interpello-ecco-gli-avvisi-in-aggiornamento/",
-          "pubDate": "Mon, 28 Dec 2026 21:53:03 +0000",
-          "description": "Supplenze docenti: gli interpelli dell'anno scolastico 2026/27. Numerose scuola alla ricerca di insegnanti, anche per supplenze al 30 giugno e 31 agosto. L'arti…"
+          "title": "Genitori autorevoli, non amici dei figli. La psicologa: «Il bambino ha necessità di sentirsi amato anche quando viene rimproverato»",
+          "link": "https://www.orizzontescuola.it/genitori-autorevoli-non-amici-dei-figli-la-psicologa-il-bambino-ha-necessita-di-sentirsi-amato-anche-quando-viene-rimproverato/",
+          "pubDate": "Tue, 29 Dec 2026 09:12:19 +0000",
+          "description": "Sostenere i figli nelle difficoltà non significa rinunciare alle regole o assumere il ruolo di amici. Bambini e adolescenti hanno bisogno di figure adulte capac…"
         },
         {
-          "title": "Supplenze docenti 2026, bollettini natalizi da GPS: attenzione alla data della presa di servizio [AGGIORNATO]",
-          "link": "https://www.orizzontescuola.it/supplenze-docenti-ecco-i-bollettini-nomine-al-31-agosto-o-30-giugno-2027-in-aggiornamento/",
-          "pubDate": "Mon, 28 Dec 2026 21:37:36 +0000",
-          "description": "Supplenze docenti a.s. 2026/27: proseguono i bollettini dalle GPS, anche se i turni sono sempre meno numerosi. L'articolo Supplenze docenti 2026, bollettini nat…"
+          "title": "Carta Docente nel 2027 aumenterà importo: da 383 a circa 435 euro. Più fondi dal Decreto Milleproroghe. Cosa prevede la BOZZA",
+          "link": "https://www.orizzontescuola.it/carta-docente-nel-2027-aumentera-importo-da-383-a-circa-435-euro-piu-fondi-dal-decreto-milleproroghe-cosa-prevede-la-bozza/",
+          "pubDate": "Tue, 29 Dec 2026 08:59:45 +0000",
+          "description": "Il Governo ha stanziato 55 milioni di euro aggiuntivi per la Carta del docente relativi all’anno 2027, inserendo la misura nel decreto Milleproroghe approvato d…"
         },
         {
-          "title": "Assunzioni da GPS prima fascia, contratto a tempo determinato, anno di prova e lezione simulata. Attenzione alla rinuncia: si rischia di perdere anche le supplenze",
-          "link": "https://www.orizzontescuola.it/assunzioni-da-gps-prima-fascia-contratto-a-tempo-determinato-anno-di-prova-e-lezione-simulata-attenzione-alla-rinuncia-si-rischia-di-perdere-anche-le-supplenze/",
-          "pubDate": "Mon, 28 Dec 2026 20:51:45 +0000",
-          "description": "Il funzionamento è stato illustrato da Chiara Cozzetto, rappresentante della segreteria nazionale ANIEF, durante la diretta di Orizzonte Scuola del 16 dicembre,…"
+          "title": "Libri digitali, lo sconto del 50% slitta al 2028/2029. Sasso (FNV): “Si scarica il conto sulle famiglie che anche l’anno prossimo continueranno a pagare i libri a prezzo pieno”",
+          "link": "https://www.orizzontescuola.it/libri-digitali-lo-sconto-del-50-slitta-al-2028-2029-sasso-fnv-si-scarica-il-conto-sulle-famiglie-che-anche-lanno-prossimo-continueranno-a-pagare-i-libri-a-prezzo-pieno/",
+          "pubDate": "Tue, 29 Dec 2026 08:41:36 +0000",
+          "description": "Rossano Sasso non condivide il rinvio dello sconto sui libri digitali. L'articolo Libri digitali, lo sconto del 50% slitta al 2028/2029. Sasso (FNV): “Si scaric…"
         },
         {
-          "title": "Riforma istituti tecnici, Grafica e comunicazione: come cambiano le discipline e le ore delle classi A010, A065, A061 e A041",
-          "link": "https://www.orizzontescuola.it/riforma-istituti-tecnici-grafica-e-comunicazione-come-cambiano-le-discipline-e-le-ore-delle-classi-a010-a065-a061-e-a041/",
-          "pubDate": "Mon, 28 Dec 2026 20:20:48 +0000",
-          "description": "Le indicazioni sono state fornite da Patrizia Basilli, rappresentante della Gilda degli Insegnanti, durante la diretta di Orizzonte Scuola del 18 dicembre dedic…"
+          "title": "Saper leggere il numero 7 non significa aver capito che cosa sia il sette. Perché la matematica in prima primaria deve partire dal gioco e dall’esperienza",
+          "link": "https://www.orizzontescuola.it/saper-leggere-il-numero-7-non-significa-aver-capito-che-cosa-sia-il-sette-perche-la-matematica-in-prima-primaria-deve-partire-dal-gioco-e-dallesperienza/",
+          "pubDate": "Tue, 29 Dec 2026 08:37:30 +0000",
+          "description": "Quando un bambino varca per la prima volta la porta della scuola primaria, di matematica ne sa già parecchio, anche se non lo sa. Ha confrontato quantità (“lui…"
         },
         {
-          "title": "Garante per l’infanzia, cambia l’organizzazione dell’Ufficio: le regole su consigliere, esperti e dirigenti. In vigore dal 12 gennaio",
-          "link": "https://www.orizzontescuola.it/garante-per-linfanzia-cambia-lorganizzazione-dellufficio-le-regole-su-consigliere-esperti-e-dirigenti-in-vigore-dal-12-gennaio/",
-          "pubDate": "Mon, 28 Dec 2026 19:22:54 +0000",
-          "description": "Dal 12 gennaio 2027 l'Ufficio dell'Autorità garante per l'infanzia e l'adolescenza avrà nuove regole di organizzazione. L'articolo Garante per l’infanzia, cambi…"
+          "title": "Scuola chiusa per Natale, i ladri entrano da una porta finestra: spariti 5 computer. La scoperta dei collaboratori scolastici",
+          "link": "https://www.orizzontescuola.it/scuola-chiusa-per-natale-i-ladri-entrano-da-una-porta-finestra-spariti-5-computer-la-scoperta-dei-collaboratori-scolastici/",
+          "pubDate": "Tue, 29 Dec 2026 08:25:05 +0000",
+          "description": "La scuola era chiusa per le vacanze di Natale, e qualcuno ne ha approfittato: da un istituto superiore della provincia di Treviso sono spariti 5 computer. L'art…"
         },
         {
-          "title": "Sufficienza in latino e greco ma ben 6 debiti formativi. Alunno bocciato fa ricorso, ma il TAR dice no: per i giudici non contano solo le materie d’indirizzo",
-          "link": "https://www.orizzontescuola.it/sufficienza-in-latino-e-greco-ma-sei-debiti-formativi-alunno-bocciao-fa-ricorso-ma-il-tar-dice-no-per-i-giudici-non-contano-solo-le-materie-dindirizzo/",
-          "pubDate": "Mon, 28 Dec 2026 19:21:59 +0000",
-          "description": "Un liceo classico non può promuovere uno studente con sei insufficienze nemmeno se le materie di indirizzo risultano sufficienti, perché la legge impone il sei…"
+          "title": "Concorso docenti 2027: la domanda va presentata solo per una regione in cui ci sono posti. Ma l’assunzione potrebbe avvenire anche in quella “preferita”",
+          "link": "https://www.orizzontescuola.it/concorso-docenti-2027-la-domanda-va-presentata-solo-per-una-regione-in-cui-ci-sono-posti-ma-lassunzione-potrebbe-avvenire-anche-in-quella-preferita/",
+          "pubDate": "Tue, 29 Dec 2026 08:24:07 +0000",
+          "description": "Concorso docenti 2027: in quale regione si può presentare domanda? Ci sono dei vincoli? Dove si svolgeranno le prove? Dove avverrà l'assunzione? La domanda scad…"
         }
       ]
     },
     {
       "source": "Agenda Digitale",
       "items": [
+        {
+          "title": "Smartphone vietati, AI in classe: il paradosso della scuola italiana",
+          "link": "https://www.agendadigitale.eu/scuola-digitale/smartphone-vietati-ai-in-classe-il-paradosso-della-scuola-italiana/",
+          "pubDate": "Tue, 29 Dec 2026 07:29:00 +0000",
+          "description": "Dal 2025 lo smartphone è vietato in tutte le scuole, anche a fini didattici, mentre il Ministero finanzia la formazione sull'intelligenza artificiale e ne speri…"
+        },
         {
           "title": "Prima elementare nell’era dell’AI: cosa dovrà imparare chi inizia oggi",
           "link": "https://www.agendadigitale.eu/scuola-digitale/prima-elementare-nellera-dellai-cosa-dovra-imparare-chi-inizia-oggi/",
@@ -156,12 +162,6 @@
           "link": "https://www.agendadigitale.eu/scuola-digitale/a-scuola-con-i-robot-cosi-bambini-di-lingue-diverse-imparano-insieme/",
           "pubDate": "Fri, 18 Dec 2026 08:19:00 +0000",
           "description": "Al Lycée Français Jean Giono di Torino, bambini di età e lingue diverse sperimentano la robotica educativa attraverso il sostegno tra pari e l’osservazione dei…"
-        },
-        {
-          "title": "Curriculum personalizzato con l’AI: il rischio nascosto dietro la scuola su misura",
-          "link": "https://www.agendadigitale.eu/scuola-digitale/curriculum-personalizzato-con-lai-il-rischio-nascosto-dietro-la-scuola-su-misura/",
-          "pubDate": "Wed, 16 Dec 2026 11:07:57 +0000",
-          "description": "L’intelligenza artificiale può adattare contenuti e ritmi alle esigenze di ogni studente, ma una scuola senza un curriculum comune rischia di frammentare le con…"
         }
       ]
     }
