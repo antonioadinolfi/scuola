@@ -23,7 +23,7 @@ d.innerHTML=`<form><h2 id="per-t">Chiedi il PDF</h2><p class="art"></p>
 <label class="trap" aria-hidden="true">Sito<input name="sito" tabindex="-1" autocomplete="off"></label>
 <label class="si"><input type="checkbox" name="impegno" required><span>Lo uso solo per questo motivo, non lo ripubblico e non lo inoltro.</span></label>
 <div class="tasti"><button class="oro">Invia e scarica</button><button type="button" class="chiudi">Chiudi</button></div>
-<p class="esito" role="status"></p><p class="nota">I dati servono solo all’autore per tenere traccia dei permessi.</p></form>`;
+<p class="esito" role="status"></p><p class="nota">I dati servono solo all’autore per tenere traccia dei permessi. <a href="/privacy.html" target="_blank">Informativa privacy</a></p></form>`;
 document.body.append(d);
 const f=d.querySelector('form'),art=d.querySelector('.art'),es=d.querySelector('.esito'),ok=d.querySelector('.oro');
 const dico=(t,male)=>{es.textContent=t;es.classList.toggle('male',!!male)};
