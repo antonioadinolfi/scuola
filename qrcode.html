@@ -1,111 +1,121 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Generatore QR Code del sito del Prof. Antonio Adinolfi: crea QR Code da uno o più link direttamente nel browser.">
-  <title>Generatore QR Code | Prof. Antonio Adinolfi</title>
-  <link rel="stylesheet" href="design-system.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    .qr-page{max-width:1180px;margin:0 auto;padding:3rem 1.5rem 4rem}
-    .qr-hero{background:linear-gradient(135deg,var(--color-primary,#123c78),var(--color-primary-light,#2563eb));color:#fff;border-radius:18px;padding:2rem;margin-bottom:1.25rem}
-    .qr-eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;opacity:.8;font-weight:700}
-    .qr-hero h1{margin:.35rem 0 .5rem;font-family:var(--serif,Georgia,serif);font-size:clamp(2rem,4vw,3rem);font-weight:400}
-    .qr-hero p{margin:0;max-width:760px;opacity:.92;line-height:1.6}
-    .qr-card{background:#fff;border:1px solid var(--border,#dbe4ef);border-radius:15px;padding:1.4rem;margin-bottom:1.2rem;box-shadow:var(--shadow,0 3px 12px rgba(22,50,75,.06))}
-    .qr-card h2{margin-top:0;color:var(--color-primary,#123c78);font-size:1.2rem}
-    .qr-small{font-size:.82rem;color:var(--text-muted,#64748b);line-height:1.5}
-    #links{width:100%;min-height:190px;resize:vertical;border:1px solid #cbd5e1;border-radius:10px;padding:13px;font:14px/1.5 Consolas,monospace;background:#fff;color:#172033}
-    .qr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-    .qr-field label{display:block;font-size:.78rem;font-weight:700;margin-bottom:5px;color:#172033}
-    .qr-field input,.qr-field select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff}
-    .qr-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-    .qr-btn{border:0;border-radius:9px;padding:11px 15px;font-weight:800;cursor:pointer}
-    .qr-primary{background:var(--color-primary-light,#2563eb);color:#fff}.qr-green{background:#16834b;color:#fff}.qr-gray{background:#eef2f7;color:#172033}
-    .qr-status{margin-top:12px;padding:10px;border-radius:9px;background:#f8fafc;border:1px solid #dbe4ef;font-size:.82rem}
-    .qr-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px}
-    .qr-result{border:1px solid #dbe4ef;border-radius:14px;padding:14px;background:#fff;text-align:center}
-    .qr-box{min-height:220px;display:flex;align-items:center;justify-content:center;margin:8px 0}
-    .qr-box canvas,.qr-box img{max-width:100%;height:auto}
-    .qr-url{font-size:11px;color:#64748b;word-break:break-all;text-align:left;background:#f8fafc;padding:8px;border-radius:8px;max-height:72px;overflow:auto}
-    .qr-result .qr-actions{justify-content:center}
-    .qr-empty{color:#64748b;font-size:.85rem}
-    .qr-back{display:inline-block;margin-bottom:1rem;text-decoration:none}
-    @media(max-width:750px){.qr-grid{grid-template-columns:1fr}.qr-page{padding-top:2rem}}
-  </style>
-</head>
-<body>
-<a href="index.html" class="qr-back">← Torna al sito</a>
-<main class="qr-page">
-  <header class="qr-hero">
-    <div class="qr-eyebrow">Strumento pubblico · Informatica</div>
-    <h1>▣ Generatore QR Code</h1>
-    <p>Trasforma uno o più link in QR Code pronti da condividere. La generazione avviene direttamente nel browser: il testo degli URL non viene inviato a un server.</p>
-  </header>
-
-  <section class="qr-card">
-    <h2>1. Inserisci i link</h2>
-    <p class="qr-small">Inserisci un URL per riga. Vengono creati QR Code separati per ogni link.</p>
-    <textarea id="links" aria-label="Elenco dei link" placeholder="https://www.antonioadinolfiscuola.it/&#10;https://example.com/materiale.pdf&#10;https://forms.google.com/..."></textarea>
-    <div class="qr-grid">
-      <div class="qr-field"><label for="size">Dimensione QR</label><select id="size"><option value="180">180 × 180</option><option value="220" selected>220 × 220</option><option value="300">300 × 300</option><option value="400">400 × 400</option></select></div>
-      <div class="qr-field"><label for="margin">Margine</label><select id="margin"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select></div>
-      <div class="qr-field"><label for="projectName">Nome file</label><input id="projectName" value="QR-Link" autocomplete="off"></div>
-    </div>
-    <div class="qr-actions">
-      <button class="qr-btn qr-primary" id="generate">▣ Genera QR</button>
-      <button class="qr-btn qr-gray" id="clear">Pulisci</button>
-    </div>
-    <div class="qr-status">Link inseriti: <strong id="count">0</strong></div>
-  </section>
-
-  <section class="qr-card">
-    <h2>2. QR Code generati</h2>
-    <div id="results" class="qr-results"></div>
-    <div id="empty" class="qr-empty">Nessun QR generato.</div>
-  </section>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d1b2e">
+<title>QR code e codici a barre | Prof. Antonio Adinolfi</title>
+<meta name="description" content="Crea gratis QR code e codici a barre da link, testi e numeri. Tutto avviene nel browser: nessun dato viene inviato.">
+<meta name="author" content="Antonio Adinolfi">
+<link rel="canonical" href="https://antonioadinolfiscuola.it/qrcode.html">
+<link rel="icon" type="image/png" href="immagini/logo_liceo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* stessi caratteri e colori di homepage e «Il mio percorso» */
+:root{color-scheme:light dark;--navy:#0d1b2e;--gold:#c8963e;--bg:light-dark(#f7f4ef,#0f1622);--paper:light-dark(#fff,#172233);--ink:light-dark(#171717,#ece8e1);--muted:light-dark(#5a5a5a,#a9b0bb);--line:light-dark(rgba(0,0,0,.14),rgba(255,255,255,.16));--bordo:light-dark(#8d8d8d,#7d8796);--link:light-dark(#24356a,#b9c4ea);--tint:light-dark(#efe9df,#1f2c40);--rosso:light-dark(#a3261b,#ffb1a6);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',Consolas,monospace}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}a{color:var(--link);text-underline-offset:4px}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1220px,calc(100% - 64px));margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.head{min-height:84px;display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap}.head a{color:var(--ink);text-decoration:none}.id{display:flex;align-items:center;gap:13px}.id img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}.id b{display:block;font:400 23px/1.15 var(--serif)}.id span span{font-size:14px;color:var(--muted)}
+.head nav{display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:500}.head nav a{padding:10px 0;border-bottom:2px solid transparent}.head nav a:hover{border-color:var(--gold)}
+.hero{padding:38px 0 6px}h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}h1{font-size:clamp(36px,5vw,54px);line-height:1.08;margin:0 0 8px}.hero p{margin:0;color:var(--muted);font-size:18px;max-width:62ch}
+.layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:48px;padding-block:28px 60px;align-items:start}
+h2{font-size:25px;line-height:1.2;margin:0}
+fieldset{border:0;margin:0;padding:0}legend,label.t{display:block;padding:0;font-weight:600;margin-bottom:7px}
+.tipi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tipi label{position:relative;display:block;cursor:pointer;background:var(--paper);border:1px solid var(--bordo);border-radius:5px;padding:14px}.tipi input{position:absolute;opacity:0}.tipi b{display:block;line-height:1.25;margin-top:10px}.tipi small{display:block;font-size:14px;line-height:1.4;color:var(--muted);margin-top:2px}.tipi svg{display:block;height:34px;width:auto;fill:currentColor}.tipi label:hover{border-color:var(--gold)}.tipi label:has(:checked){background:var(--tint);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tipi label:has(:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.campo{margin-top:22px}.nota{margin:7px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+textarea,select,input[type=text]{width:100%;font:16px/1.5 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--bordo);border-radius:5px;min-height:46px;padding:9px 12px}textarea{display:block;min-height:138px;resize:vertical;font-family:var(--mono);font-size:15px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:14px}.spunta{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin-top:12px}.spunta input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+button{font:600 15px var(--sans);min-height:44px;border-radius:5px;padding:8px 16px;cursor:pointer;border:1px solid var(--bordo);background:var(--paper);color:var(--ink)}button:hover{border-color:var(--gold)}button.oro{background:var(--gold);border-color:var(--gold);color:var(--navy)}button.oro:hover{background:#e8b96a}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;min-height:44px;margin-bottom:14px}.barra div{display:flex;gap:10px;flex-wrap:wrap}
+#codici{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}#codici.barre{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.codice{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}.foglio{background:#fff;display:grid;place-items:center;padding:14px;min-height:170px;flex:1}.foglio svg{display:block;max-width:100%;height:auto}.barre .foglio svg{max-height:260px}
+.sotto{padding:14px 16px 16px;border-top:1px solid var(--line)}.testo{font:14px/1.45 var(--mono);overflow-wrap:anywhere;max-height:62px;overflow:auto;margin:0}.sotto .nota{font-size:14px}.azioni{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.errore{background:var(--paper);border:1px solid var(--line);box-shadow:inset 4px 0 var(--rosso);border-radius:5px;padding:14px 18px}.errore b{color:var(--rosso)}.errore p{margin:4px 0 0}
+.vuoto{border:1px dashed var(--bordo);border-radius:5px;padding:44px 24px;text-align:center;color:var(--muted)}.vuoto p{margin:0 0 14px}
+footer{background:var(--navy);color:rgba(255,255,255,.82);padding:22px 0;font-size:15px}footer a{color:#fff}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:34px}}
+@media(max-width:780px){.wrap{width:calc(100% - 36px)}.head{padding-block:12px 4px}.largo,.id img{display:none}.head nav{column-gap:20px;font-size:15px}.hero{padding-top:26px}.layout{padding-block:20px 40px}#codici,#codici.barre{grid-template-columns:1fr}}
+@media print{header,.hero,.modulo,.barra,footer,.azioni,.errore,.sotto .nota{display:none!important}:root{color-scheme:light}body{background:#fff}.wrap{width:100%}.layout{display:block;padding:0}#codici,#codici.barre{display:block}.codice{display:inline-flex;width:47%;margin:0 1% 14px;break-inside:avoid;vertical-align:top}.testo{max-height:none;overflow:visible}}
+textarea,.testo{font-variant-ligatures:none}
+</style></head><body>
+<header><div class="wrap head"><a class="id" href="index.html"><img src="immagini/foto_adinolfi.jpg" alt="" width="46" height="46"><span><b>Antonio Adinolfi</b><span>QR code e codici a barre</span></span></a><nav aria-label="Navigazione principale"><a href="index.html">Prima pagina</a><a href="percorso.html">Il mio percorso</a><a class="largo" href="glossario.html">Glossario</a><a href="pubblicazioni.html">Pubblicazioni</a></nav></div></header>
+<section class="hero"><div class="wrap"><h1>QR code e codici a barre</h1><p>Scrivi un link, un testo o un numero e scarica il codice pronto da stampare. Quello che scrivi resta nel tuo browser.</p></div></section>
+<main class="wrap layout">
+<form class="modulo" aria-label="Impostazioni del codice" onsubmit="return false">
+<fieldset><legend>Che codice ti serve?</legend><div class="tipi">
+<label><input type="radio" name="tipo" value="qr" checked><svg viewBox="0 0 21 21" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 0h2v2H9zM10 4h2v3h-2zM8 9h3v2H8zM0 9h3v2H0zM5 8h2v3H5zM13 9h2v3h-2zM17 8h4v2h-4zM10 13h3v2h-3zM15 14h2v2h-2zM19 13h2v4h-2zM9 17h2v4H9zM13 17h3v2h-3zM17 19h4v2h-4z"/></svg><b>QR code</b><small>A due dimensioni. Per link e testi.</small></label>
+<label><input type="radio" name="tipo" value="barre"><svg viewBox="0 0 34 21" aria-hidden="true"><path d="M0 0h2v21H0zM3 0h1v21H3zM6 0h3v21H6zM10 0h1v21h-1zM13 0h2v21h-2zM17 0h1v21h-1zM19 0h3v21h-3zM24 0h1v21h-1zM26 0h2v21h-2zM30 0h1v21h-1zM32 0h2v21h-2z"/></svg><b>Codice a barre</b><small>A una dimensione. Per numeri e sigle.</small></label>
+</div></fieldset>
+<div class="campo" data-per="barre" hidden><label class="t" for="formato">Formato delle barre</label><select id="formato"><option value="CODE128">Code 128: lettere, numeri e simboli</option><option value="CODE39">Code 39: lettere maiuscole e numeri</option><option value="EAN13">EAN-13: prodotti in vendita, 13 cifre</option><option value="EAN8">EAN-8: prodotti piccoli, 8 cifre</option></select><p class="nota" id="spiega"></p></div>
+<div class="campo"><label class="t" for="testi" id="etichetta">Link o testo, uno per riga</label><textarea id="testi" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="conta"></textarea><p class="nota" id="conta"></p></div>
+<div class="campo due" data-per="qr"><div><label class="t" for="grandezza">Grandezza</label><select id="grandezza"><option value="300">Piccola</option><option value="600" selected>Media</option><option value="1200">Grande</option></select></div><div><label class="t" for="livello">Resistenza ai danni</label><select id="livello"><option value="L">Bassa (7%)</option><option value="M" selected>Media (15%)</option><option value="Q">Alta (25%)</option><option value="H">Massima (30%)</option></select></div></div>
+<div data-per="barre" hidden><div class="campo due"><div><label class="t" for="spessore">Grandezza</label><select id="spessore"><option value="2">Piccola</option><option value="3" selected>Media</option><option value="5">Grande</option></select></div><div><label class="t" for="altezza">Altezza barre</label><select id="altezza"><option value="25">Bassa</option><option value="45" selected>Media</option><option value="70">Alta</option></select></div></div><label class="spunta"><input type="checkbox" id="scritta" checked>Scrivi il testo sotto le barre</label></div>
+<div class="campo"><label class="t" for="nome">Nome dei file</label><input type="text" id="nome" value="codice" autocomplete="off"></div>
+</form>
+<section aria-labelledby="tr"><div class="barra"><h2 id="tr">I tuoi codici</h2><div id="comandi" hidden><button type="button" id="stampa">Stampa</button><button type="button" id="pulisci">Pulisci</button></div></div>
+<div class="vuoto" id="vuoto"><p>I codici compaiono qui mentre scrivi.</p><button type="button" id="esempio">Mostra un esempio</button></div>
+<div id="codici" aria-live="polite"></div></section>
 </main>
-
+<footer><div class="wrap">© 2026 Antonio Adinolfi · Layout realizzato con il supporto dell’IA · <a href="privacy.html">Informativa privacy</a></div></footer>
+<script src="codici/qrcode.js"></script>
+<script src="codici/jsbarcode.js"></script>
 <script>
-const $ = id => document.getElementById(id);
-function getLinks(){ return $('links').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean); }
-function validUrl(value){ try{const u=new URL(value); return u.protocol==='http:' || u.protocol==='https:';}catch(e){return false;} }
-function updateCount(){ $('count').textContent=getLinks().length; }
-function safeFileName(value){ return (value || 'QR-Link').replace(/[\\/:*?"<>|]+/g,'-').trim() || 'QR-Link'; }
-function track(name, params){ if(window.siteAnalytics && typeof window.siteAnalytics.track==='function') window.siteAnalytics.track(name,params); }
-function downloadQR(card,index){
-  const canvas=card.querySelector('canvas'), img=card.querySelector('img');
-  const href=canvas ? canvas.toDataURL('image/png') : (img ? img.src : null);
-  if(!href) return;
-  const a=document.createElement('a'); a.href=href; a.download=`${safeFileName($('projectName').value)}_${index+1}.png`;
-  document.body.appendChild(a); a.click(); a.remove();
-  track('qrcode_download',{qr_size:Number($('size').value),qr_index:index+1});
-}
-function generate(){
-  const links=getLinks();
-  if(!links.length){alert('Inserisci almeno un link.');return;}
-  const invalid=links.filter(x=>!validUrl(x));
-  if(invalid.length){alert('URL non validi:\n\n'+invalid.join('\n'));return;}
-  const size=Number($('size').value), margin=Number($('margin').value);
-  $('results').innerHTML=''; $('empty').style.display='none';
-  links.forEach((url,index)=>{
-    const card=document.createElement('article'); card.className='qr-result';
-    const title=document.createElement('h3'); title.textContent=`QR ${index+1}`;
-    const qr=document.createElement('div'); qr.className='qr-box';
-    const box=document.createElement('div'); box.className='qr-url'; box.textContent=url;
-    const actions=document.createElement('div'); actions.className='qr-actions';
-    const download=document.createElement('button'); download.className='qr-btn qr-green'; download.textContent='⬇ Scarica PNG'; download.onclick=()=>downloadQR(card,index);
-    const open=document.createElement('button'); open.className='qr-btn qr-gray'; open.textContent='↗ Apri link'; open.onclick=()=>{window.open(url,'_blank','noopener'); track('qrcode_open_link');};
-    actions.append(download,open); card.append(title,qr,box,actions); $('results').appendChild(card);
-    new QRCode(qr,{text:url,width:size,height:size,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
-    qr.style.padding=`${margin*2}px`;
-  });
-  track('qrcode_generate',{qr_count:links.length,qr_size:size});
-}
-$('generate').onclick=generate;
-$('clear').onclick=()=>{$('links').value='';$('results').innerHTML='';$('empty').style.display='block';updateCount();};
-$('links').addEventListener('input',updateCount); updateCount(); track('qrcode_open');
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8']; /* lettere accentate ed emoji */
+const tipo=()=>document.querySelector('[name=tipo]:checked').value;
+const FORMATI={
+ CODE128:{nota:'Il più versatile: etichette, inventario, tessere. Niente lettere accentate.',es:'PC-LAB-07\nCORTESE 2026',ph:'PC-LAB-07'},
+ CODE39:{nota:'Accetta A–Z, cifre, spazio e i simboli - . $ / + %. Le minuscole diventano maiuscole.',es:'AULA 12\nARMADIO-3',ph:'AULA 12'},
+ EAN13:{nota:'Scrivi 12 cifre: la tredicesima, di controllo, si calcola da sola. Per vendere un prodotto il numero va richiesto a GS1.',es:'978880612345',ph:'978880612345'},
+ EAN8:{nota:'Scrivi 7 cifre: l’ottava, di controllo, si calcola da sola. Per vendere un prodotto il numero va richiesto a GS1.',es:'1234567',ph:'1234567'}};
+/* cifra di controllo EAN: da destra, pesi 3 e 1 */
+const controllo=s=>(10-[...s].reverse().reduce((t,c,i)=>t+c*(i%2?1:3),0)%10)%10;
+/* restituisce {v: valore da codificare, nota} oppure {err} */
+function prepara(t,f){
+ if(f==='qr')return {v:t,nota:/^(www\.|[a-z0-9-]+(\.[a-z0-9-]+)*\.(it|com|org|net|eu|edu)(\/|$))/i.test(t)?'Per un link aggiungi https:// all’inizio: così ogni telefono lo apre.':''};
+ if(f==='CODE128'){const x=[...t].find(c=>c<' '||c>'~');return x?{err:`Il carattere «${x}» non è ammesso nel Code 128. Toglilo oppure usa il QR code.`}:{v:t,nota:t.length>25?'Testo lungo: le barre diventano larghe e difficili da leggere. Qui conviene il QR code.':''}}
+ if(f==='CODE39'){const v=t.toUpperCase(),x=[...v].find(c=>!/[0-9A-Z\-. $\/+%]/.test(c));return x?{err:`Il carattere «${x}» non è ammesso nel Code 39. Prova il Code 128 oppure il QR code.`}:{v,nota:v.length>18?'Testo lungo: le barre diventano larghe e difficili da leggere. Il Code 128 occupa meno spazio.':''}}
+ const n=f==='EAN13'?13:8,c=t.replace(/[\s-]/g,'');
+ if(!/^\d+$/.test(c)||(c.length!==n&&c.length!==n-1))return {err:`Servono ${n-1} cifre, oppure ${n} con quella di controllo${/^\d+$/.test(c)?`: qui sono ${c.length}`:''}.`};
+ const k=controllo(c.slice(0,n-1));
+ if(c.length===n&&+c[n-1]!==k)return {err:`L’ultima cifra non torna: per questo numero deve essere ${k}, non ${c[n-1]}.`};
+ return {v:c.slice(0,n-1)+k,nota:c.length<n?`Cifra di controllo aggiunta: ${k}`:''}}
+/* QR: margine bianco di 4 moduli, come chiede lo standard; pixel interi per modulo, così resta nitido */
+function faiQR(t){const q=qrcode(0,$('livello').value);q.addData(t);q.make();
+ const n=q.getModuleCount(),m=4,lato=n+2*m,p=Math.max(2,Math.round($('grandezza').value/lato));let d='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c)){let k=c;while(k<n&&q.isDark(r,k))k++;d+=`M${c+m} ${r+m}h${k-c}v1h${c-k}z`;c=k}
+ const s=document.createElementNS(NS,'svg');s.setAttribute('xmlns',NS);s.setAttribute('viewBox',`0 0 ${lato} ${lato}`);s.setAttribute('width',lato*p);s.setAttribute('height',lato*p);s.setAttribute('shape-rendering','crispEdges');
+ s.innerHTML=`<path fill="#fff" d="M0 0h${lato}v${lato}H0z"/><path fill="#000" d="${d}"/>`;return s}
+function faiBarre(v,f){const u=+$('spessore').value,s=document.createElementNS(NS,'svg');
+ JsBarcode(s,v,{format:f,width:u,height:u*$('altezza').value,margin:11*u,fontSize:11*u,textMargin:2*u,font:'monospace',displayValue:$('scritta').checked,background:'#ffffff',lineColor:'#000000'});
+ const w=parseFloat(s.getAttribute('width')),h=parseFloat(s.getAttribute('height'));s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('viewBox',`0 0 ${w} ${h}`);return s}
+function salva(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const nomeFile=(i,tot,est)=>(($('nome').value||'').replace(/[\\/:*?"<>|]+/g,'-').trim()||'codice')+(tot>1?'_'+(i+1):'')+'.'+est;
+const blobSVG=s=>new Blob([new XMLSerializer().serializeToString(s)],{type:'image/svg+xml'});
+async function salvaPNG(s,nome){const w=+s.getAttribute('width'),h=+s.getAttribute('height'),u=URL.createObjectURL(blobSVG(s)),im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>salva(b,nome))}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function disegna(){
+ const barre=tipo()==='barre',f=barre?$('formato').value:'qr',righe=$('testi').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),box=$('codici');
+ box.className=barre?'barre':'';$('vuoto').hidden=righe.length>0;$('comandi').hidden=!righe.length;
+ $('conta').textContent=righe.length>1?`${righe.length} righe, ${righe.length} codici.`:'Ogni riga diventa un codice.';
+ box.replaceChildren(...righe.map((t,i)=>{
+  let r=prepara(t,f),s;
+  if(!r.err)try{s=barre?faiBarre(r.v,f):faiQR(r.v)}catch{r={err:barre?'Questo testo non si può trasformare in barre.':'Testo troppo lungo per un QR code: accorcialo o abbassa la resistenza ai danni.'}}
+  if(r.err){const e=el('article','errore');e.append(el('b','',`Riga ${i+1}: `+(t.length>60?t.slice(0,60)+'…':t)),el('p','',r.err));return e}
+  s.setAttribute('role','img');s.setAttribute('aria-label',(barre?'Codice a barre: ':'QR code: ')+r.v);
+  const a=el('article','codice'),g=el('div','foglio'),b=el('div','sotto'),z=el('div','azioni'),p=el('button','oro','Scarica PNG'),v=el('button','','Scarica SVG');
+  p.type=v.type='button';p.title='Immagine per documenti e presentazioni';v.title='Disegno che si ingrandisce senza perdere qualità';
+  p.onclick=()=>salvaPNG(s,nomeFile(i,righe.length,'png'));v.onclick=()=>salva(blobSVG(s),nomeFile(i,righe.length,'svg'));
+  g.append(s);z.append(p,v);b.append(el('p','testo',r.v));if(r.nota)b.append(el('p','nota',r.nota));
+  b.append(z);a.append(g,b);return a}))}
+function cambia(){const b=tipo()==='barre',F=FORMATI[$('formato').value];
+ document.querySelectorAll('[data-per]').forEach(e=>e.hidden=e.dataset.per!==tipo());
+ $('etichetta').textContent=b?'Testo o numero, uno per riga':'Link o testo, uno per riga';$('testi').placeholder=b?F.ph:'https://antonioadinolfiscuola.it/';$('spiega').textContent=F.nota;disegna()}
+let attesa;$('testi').addEventListener('input',()=>{clearTimeout(attesa);attesa=setTimeout(disegna,200)});
+['grandezza','livello','spessore','altezza','scritta'].forEach(i=>$(i).addEventListener('change',disegna));
+document.querySelectorAll('[name=tipo]').forEach(r=>r.addEventListener('change',()=>{history.replaceState(null,'',tipo()==='barre'?'#barre':'#qr');cambia()}));
+$('formato').addEventListener('change',cambia);
+$('esempio').onclick=()=>{$('testi').value=tipo()==='barre'?FORMATI[$('formato').value].es:'https://antonioadinolfiscuola.it/';disegna();$('testi').focus()};
+$('pulisci').onclick=()=>{$('testi').value='';disegna();$('testi').focus()};$('stampa').onclick=()=>print();
+/* qrcode.html#barre apre direttamente i codici a barre */
+const apri=()=>{if(location.hash==='#barre'||location.hash==='#qr')document.querySelector(`[value=${location.hash.slice(1)}]`).checked=true;cambia()};
+addEventListener('hashchange',apri);apri();
 </script>
-</body>
-</html>
+<script src="pwa-register.js"></script>
+</body></html>
