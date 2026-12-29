@@ -48,7 +48,7 @@ const alt=i=>Array.isArray(R.h)?R.h[i-1]:R.h,P=[];
 for(let i=1;i<=R.n;i++){const d=document.createElement('div');d.className='p';d.style.aspectRatio=L+'/'+alt(i);d.style.setProperty('--r',L/alt(i));d.innerHTML='<span>'+i+'</span>';d.dataset.i=i;$('m').append(d);P[i]=d}
 const chiave=new TextEncoder().encode(id);
 async function mostra(i){const d=P[i];if(!d||d.stato)return;d.stato=1;try{
-const r=await fetch(id+'/'+i+'.dat');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());for(let k=0;k<b.length;k++)b[k]^=chiave[k%chiave.length];
+const r=await fetch(id+'/'+i+'.dat?v=2');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());for(let k=0;k<b.length;k++)b[k]^=chiave[k%chiave.length];
 const im=await createImageBitmap(new Blob([b],{type:'image/webp'}));if(!d.stato){im.close();return}
 const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.setAttribute('role','img');c.setAttribute('aria-label','Pagina '+i+' di '+R.n);c.getContext('2d').drawImage(im,0,0);im.close();d.replaceChildren(c)}
 catch{d.stato=0;d.innerHTML='<span>Pagina '+i+' non caricata: controlla la connessione.</span>'}}
@@ -66,6 +66,6 @@ for(const t of ['contextmenu','dragstart'])addEventListener(t,e=>e.preventDefaul
 segna(1)}
 if(!R)document.querySelector('.com').hidden=true;
 </script>
-<script src="permesso.js"></script>
+<script src="richiesta.js"></script>
 </body>
 </html>
