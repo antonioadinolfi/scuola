@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:47:17+00:00",
+  "updatedAt": "2026-12-29T18:11:50+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -87,6 +87,12 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "Posti aggiuntivi ATA, ritardi nelle nomine. CISL Scuola chiede incontro urgente al Ministero: “Dovevano già essere attivati”",
+          "link": "https://www.orizzontescuola.it/posti-aggiuntivi-ata-ritardi-nelle-nomine-cisl-scuola-chiede-incontro-urgente-al-ministero-dovevano-gia-essere-attivati/",
+          "pubDate": "Tue, 29 Dec 2026 17:55:28 +0000",
+          "description": "La CISL Scuola denuncia i ritardi nell’attivazione dei posti aggiuntivi di personale ATA previsti dal D.M. 185 del 15 settembre 2026. Con una lettera del 28 dic…"
+        },
+        {
           "title": "Bullismo e disagio giovanile, in Piemonte torna il progetto “Gruppo Noi”: adesioni entro il 31 dicembre",
           "link": "https://www.orizzontescuola.it/bullismo-e-disagio-giovanile-in-piemonte-torna-il-progetto-gruppo-noi-adesioni-entro-il-31-dicembre/",
           "pubDate": "Tue, 29 Dec 2026 17:39:18 +0000",
@@ -115,12 +121,6 @@
           "link": "https://www.orizzontescuola.it/come-cambiera-linsegnamento-con-lia-quali-competenze-professionali-sono-a-rischio-perdita-cosa-ne-pensa-il-world-economic-forum/",
           "pubDate": "Tue, 29 Dec 2026 16:48:31 +0000",
           "description": "È quanto emerge dal Future of Jobs Report 2027, pubblicato a dicembre 2026. L'articolo Come cambierà l’insegnamento con l’IA? Quali competenze professionali son…"
-        },
-        {
-          "title": "Borse di studio 2026/2027, da 150 a 500 euro per libri, trasporti e cultura: chi può averle, cosa decidono le Regioni e quando arrivano i pagamenti. DECRETO",
-          "link": "https://www.orizzontescuola.it/borse-di-studio-2026-2027-da-150-a-500-euro-per-libri-trasporti-e-cultura-chi-puo-averle-cosa-decidono-le-regioni-e-quando-arrivano-i-pagamenti-decreto/",
-          "pubDate": "Tue, 29 Dec 2026 16:40:05 +0000",
-          "description": "Il Ministero dell'Istruzione e del Merito ha ripartito tra le Regioni 39,7 milioni di euro per le borse di studio 2026/2027, destinate a studentesse e studenti…"
         }
       ]
     },
