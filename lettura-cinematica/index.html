@@ -34,4 +34,4 @@ filter.onchange=()=>{side.scrollTop=0;jump(data.findIndex(a=>filter.value==-1||f
 toggle.onclick=()=>{side.hidden=!side.hidden;toggle.setAttribute('aria-expanded',!side.hidden);draw()}
 function scale(v){z=Math.max(75,Math.min(300,v));fig.style.width=.96*z+'%';fig.style.maxWidth=10.8*z+'px';zoom.textContent=z+'%';if(sel>=0&&!side.hidden)jump(sel)}
 plus.onclick=()=>scale(z+25);minus.onclick=()=>scale(z-25);zoom.onclick=()=>scale(100);draw()
-</script><script src="../articoli/richiesta.js"></script></html>
+</script><script src="../articoli/richiesta.js?v=2"></script></html>

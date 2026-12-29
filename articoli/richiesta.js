@@ -2,7 +2,7 @@
    Il modulo parla con un programma Google Apps Script dell'autore, che registra la richiesta e restituisce il PDF.
    Finché SERVIZIO è vuoto i pulsanti restano nascosti. */
 (()=>{'use strict';
-const SERVIZIO='';
+const SERVIZIO='https://script.google.com/macros/s/AKfycbyGcsD3iRK1Q8zZ90gxzOTbH2SFZdA-TF32NPJgkRKDMH4E47DCdeRDLoD07IdYm8G0/exec';
 const st=document.createElement('style');
 if(!SERVIZIO){st.textContent='[data-chiedi]{display:none!important}';document.head.append(st);return}
 st.textContent=`
