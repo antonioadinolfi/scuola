@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T19:45:40+00:00",
+  "updatedAt": "2027-01-01T01:16:38+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -87,6 +87,18 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "Intelligenza artificiale, Mattarella: “La persona umana prima del profitto. Un messaggio di auguri scritto dall’IA sarebbe stato un falso perché privo di anima”.",
+          "link": "https://www.orizzontescuola.it/intelligenza-artificiale-mattarella-la-persona-umana-prima-del-profitto-un-messaggio-di-auguri-scritto-dallia-sarebbe-stato-un-falso-perche-privo-di-anima/",
+          "pubDate": "Thu, 31 Dec 2026 19:51:55 +0000",
+          "description": "L'intelligenza artificiale al centro di diversi passaggi del tradizionale discorso di fine anno del presidente della Repubblica, Sergio Mattarella. Il Capo dell…"
+        },
+        {
+          "title": "Mattarella ai giovani: “Il mondo ha bisogno del vostro pensiero critico, della vostra creatività, persino del vostro diritto di sbagliare”. Un insulto sui social può pesare per anni",
+          "link": "https://www.orizzontescuola.it/mattarella-ai-giovani-il-mondo-ha-bisogno-del-vostro-pensiero-critico-della-vostra-creativita-persino-del-vostro-diritto-di-sbagliare-un-insulto-sui-social-puo-pesare-per-anni/",
+          "pubDate": "Thu, 31 Dec 2026 19:48:55 +0000",
+          "description": "Il presidente della Repubblica, Sergio Mattarella, nel tradizionale messaggio di fine anno, rivolge particolare attenzione alle nuove generazioni, richiamando i…"
+        },
+        {
           "title": "Infortunio durante l’ora di ginnastica, la scuola vince la causa contro lo studente: niente risarcimento da 15mila euro. Il giudice: “Evento del tutto occasionale e imprevedibile”",
           "link": "https://www.orizzontescuola.it/infortunio-durante-lora-di-ginnastica-la-scuola-vince-la-causa-contro-lo-studente-niente-risarcimento-da-15mila-euro-il-giudice-evento-del-tutto-occasionale-e-imprevedibile/",
           "pubDate": "Thu, 31 Dec 2026 18:17:54 +0000",
@@ -109,18 +121,6 @@
           "link": "https://www.orizzontescuola.it/milleproroghe-operatore-scolastico-ata-e-funzionario-rinviati-al-2028-29-proroga-per-i-963-ata-in-comando-e-gli-incarichi-pnrr/",
           "pubDate": "Thu, 31 Dec 2026 17:19:43 +0000",
           "description": "Il decreto Milleproroghe arriva in Gazzetta Ufficiale. L'articolo 5 conferma il rinvio all'anno scolastico 2028/2029 dei nuovi ordinamenti professionali del per…"
-        },
-        {
-          "title": "“Mamma, ho paura della professoressa”. Come devono comportarsi i genitori quando il figlio riferisce difficoltà con un insegnante?",
-          "link": "https://www.orizzontescuola.it/mamma-ho-paura-della-professoressa-come-devono-comportarsi-i-genitori-quando-il-figlio-riferisce-difficolta-con-un-insegnante/",
-          "pubDate": "Thu, 31 Dec 2026 17:12:25 +0000",
-          "description": "È il suggerimento di Elisabetta Rita Pasqualetto, psicologa e psicoterapeuta, esperta di disagio psicologico, adolescenza e relazioni familiari, durante Scuola…"
-        },
-        {
-          "title": "Posti aggiuntivi supplenze ATA fino al 30 giugno 2027: ecco la distribuzione per provincia. Il numero maggiore ai Collaboratori scolastici [AGGIORNATO]",
-          "link": "https://www.orizzontescuola.it/posti-aggiuntivi-supplenze-ata-fino-al-30-giugno-ecco-in-quali-province-il-numero-maggiore-ai-collaboratori-scolastici/",
-          "pubDate": "Thu, 31 Dec 2026 16:53:25 +0000",
-          "description": "Personale ATA: il DM 185/2026 Personale ATA a.s.2026/27 assegna agli Uffici scolastici regionali delle regioni che hanno adottato autonomamente i piani di dimen…"
         }
       ]
     },
