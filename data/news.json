@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T17:59:05+00:00",
+  "updatedAt": "2027-01-01T23:28:20+00:00",
   "feeds": [
     {
       "source": "CNR",
@@ -87,6 +87,24 @@
       "source": "Orizzonte Scuola",
       "items": [
         {
+          "title": "“Glielo dia”, dice Galimberti: perché secondo il filosofo negare il cellulare in quarta elementare isola i bambini dalla classe",
+          "link": "https://www.orizzontescuola.it/glielo-dia-dice-galimberti-perche-secondo-il-filosofo-negare-il-cellulare-in-quarta-elementare-isola-i-bambini-dalla-classe/",
+          "pubDate": "Fri, 01 Jan 2027 19:48:02 +0000",
+          "description": "Intervenuto nel programma Lezioni private di Luca Sommi per approfondire il tema della paura e dell'angoscia, il filosofo Umberto Galimberti ha analizzato il mo…"
+        },
+        {
+          "title": "Perché leggere ai bambini è “un dono magico”: le tre dimensioni della lettura condivisa spiegate da Alberto Pellai",
+          "link": "https://www.orizzontescuola.it/perche-leggere-ai-bambini-e-un-dono-magico-le-tre-dimensioni-della-lettura-condivisa-spiegate-da-alberto-pellai/",
+          "pubDate": "Fri, 01 Jan 2027 18:51:33 +0000",
+          "description": "Sfogliare un albo illustrato insieme a un bambino non è soltanto un piacevole passatempo prima della nanna, ma uno degli strumenti più efficaci per accompagnarn…"
+        },
+        {
+          "title": "Ansia scolastica, come devono collaborare scuola e famiglia? La psicologa: “Ognuno con il proprio ruolo”",
+          "link": "https://www.orizzontescuola.it/ansia-scolastica-come-devono-collaborare-scuola-e-famiglia-la-psicologa-ognuno-con-il-proprio-ruolo/",
+          "pubDate": "Fri, 01 Jan 2027 18:12:28 +0000",
+          "description": "A evidenziarlo è stata Elisabetta Rita Pasqualetto, psicologa e psicoterapeuta, esperta di disagio psicologico, adolescenza e relazioni familiari, durante Scuol…"
+        },
+        {
           "title": "Borse di studio INPS per università e specializzazione 2024/25, domande dal 26 gennaio al 25 febbraio",
           "link": "https://www.orizzontescuola.it/borse-di-studio-inps-per-universita-e-specializzazione-2024-25-domande-dal-26-gennaio-al-25-febbraio/",
           "pubDate": "Fri, 01 Jan 2027 17:08:01 +0000",
@@ -103,24 +121,6 @@
           "link": "https://www.orizzontescuola.it/minori-piu-di-1-su-4-a-rischio-poverta-o-esclusione-sociale-il-report-unicef/",
           "pubDate": "Fri, 01 Jan 2027 15:32:39 +0000",
           "description": "In Italia più di un minore su quattro vive a rischio di povertà o di esclusione sociale. Sono circa 2,4 milioni tra bambini e ragazzi, un po' meno dell'anno pre…"
-        },
-        {
-          "title": "“Abbiamo fatto un guaio enorme”, Nicola Gratteri contro le serie TV violente imitate dai ragazzi: “Si dia spazio a figure positive come docenti, poliziotti o sacerdoti”",
-          "link": "https://www.orizzontescuola.it/abbiamo-fatto-un-guaio-enorme-nicola-gratteri-contro-le-serie-tv-violente-imitate-dai-ragazzi-si-dia-spazio-a-figure-positive-come-docenti-poliziotti-o-sacerdoti/",
-          "pubDate": "Fri, 01 Jan 2027 14:16:12 +0000",
-          "description": "Nel corso della puntata di Lezioni private condotta da Luca Sommi e dedicata al tema della paura, il procuratore Nicola Gratteri ha tracciato un quadro ampio e…"
-        },
-        {
-          "title": "“Il docente di oggi non è più un modello”, lo sfogo di Filippo Caccamo su stipendi bassi, perdita di autorevolezza e ragazzi che vogliono solo essere ricchi",
-          "link": "https://www.orizzontescuola.it/il-docente-di-oggi-non-e-piu-un-modello-lo-sfogo-di-filippo-caccamo-su-stipendi-bassi-perdita-di-autorevolezza-e-ragazzi-che-vogliono-solo-essere-ricchi/",
-          "pubDate": "Fri, 01 Jan 2027 13:44:41 +0000",
-          "description": "Durante un'intervista al podcast Il Caffettino, l'ex docente di lettere, Filippo Caccamo (oggi attore comico) ha tracciato un quadro critico della situazione at…"
-        },
-        {
-          "title": "“Meno nozioni e più pensiero”, la sfida di Franco Lorenzoni contro la didattica trasmissiva: “La fretta uccide la curiosità”",
-          "link": "https://www.orizzontescuola.it/meno-nozioni-e-piu-pensiero-la-sfida-di-franco-lorenzoni-contro-la-didattica-trasmissiva-la-fretta-uccide-la-curiosita/",
-          "pubDate": "Fri, 01 Jan 2027 13:00:45 +0000",
-          "description": "Mettere da parte la fretta di completare il programma per restituire tempo al pensiero e al dialogo: è l’impostazione pedagogica portata avanti dal maestro ed e…"
         }
       ]
     },
