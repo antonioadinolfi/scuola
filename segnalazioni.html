@@ -7,16 +7,16 @@
 <meta name="author" content="Antonio Adinolfi">
 <link rel="canonical" href="https://antonioadinolfiscuola.it/segnalazioni.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Segnalazioni del Prof. | Antonio Adinolfi">
+<meta property="og:title" content="Segnalazioni e discussioni | Antonio Adinolfi">
 <meta property="og:description" content="Articoli su intelligenza artificiale, scuola e società segnalati e commentati da Antonio Adinolfi, docente di Informatica, con spunti per la classe.">
 <meta property="og:url" content="https://antonioadinolfiscuola.it/segnalazioni.html">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Antonio Adinolfi – Informatica, scuola e intelligenza artificiale">
 <meta property="og:image" content="https://antonioadinolfiscuola.it/immagini/foto_adinolfi.jpg">
 <meta property="og:image:alt" content="Antonio Adinolfi">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://antonioadinolfiscuola.it/#autore","name":"Antonio Adinolfi","jobTitle":"Docente di Informatica","url":"https://antonioadinolfiscuola.it/#chisono","image":"https://antonioadinolfiscuola.it/immagini/foto_adinolfi.jpg"},{"@type":"WebSite","@id":"https://antonioadinolfiscuola.it/#sito","url":"https://antonioadinolfiscuola.it/","name":"Antonio Adinolfi – Informatica, scuola e intelligenza artificiale","inLanguage":"it","author":{"@id":"https://antonioadinolfiscuola.it/#autore"}},{"@type":"CollectionPage","url":"https://antonioadinolfiscuola.it/segnalazioni.html","name":"Segnalazioni del Prof. | Antonio Adinolfi","description":"Articoli su intelligenza artificiale, scuola e società segnalati e commentati da Antonio Adinolfi, docente di Informatica, con spunti per la classe.","author":{"@id":"https://antonioadinolfiscuola.it/#autore"},"isPartOf":{"@id":"https://antonioadinolfiscuola.it/#sito"},"inLanguage":"it"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://antonioadinolfiscuola.it/#autore","name":"Antonio Adinolfi","jobTitle":"Docente di Informatica","url":"https://antonioadinolfiscuola.it/#chisono","image":"https://antonioadinolfiscuola.it/immagini/foto_adinolfi.jpg"},{"@type":"WebSite","@id":"https://antonioadinolfiscuola.it/#sito","url":"https://antonioadinolfiscuola.it/","name":"Antonio Adinolfi – Informatica, scuola e intelligenza artificiale","inLanguage":"it","author":{"@id":"https://antonioadinolfiscuola.it/#autore"}},{"@type":"CollectionPage","url":"https://antonioadinolfiscuola.it/segnalazioni.html","name":"Segnalazioni e discussioni | Antonio Adinolfi","description":"Articoli su intelligenza artificiale, scuola e società segnalati e commentati da Antonio Adinolfi, docente di Informatica, con spunti per la classe.","author":{"@id":"https://antonioadinolfiscuola.it/#autore"},"isPartOf":{"@id":"https://antonioadinolfiscuola.it/#sito"},"inLanguage":"it"}]}</script>
 <meta name="theme-color" content="#0d1b2e">
-<title>Segnalazioni del Prof. | Antonio Adinolfi</title>
+<title>Segnalazioni e discussioni | Antonio Adinolfi</title>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="design-system.css">
 <style>
@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',sys
 
 a{color:var(--link)}h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
 
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:max(1336px,min(82vw,1600px));margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 
 .serif{font-family:'Source Serif 4',Georgia,serif}.sm{font-size:14px;color:var(--muted)}
 
@@ -69,7 +69,7 @@ h1{font-size:clamp(38px,6vw,60px);margin:38px 0 8px}.intro{margin:0;color:var(--
 <a href="#main" class="skip-link">Vai al contenuto principale</a>
 <header class="mast"><div class="wrap"><img src="immagini/foto_adinolfi.jpg" alt="" width="48" height="48"><div><b>Antonio Adinolfi</b><span class="sm">Segnalazioni</span></div>
 <nav aria-label="Navigazione principale"><a href="index.html">Prima pagina</a><a href="percorso.html">Il mio percorso</a><a href="segnalazioni.html" aria-current="page">Segnalazioni</a><a href="pubblicazioni.html">Pubblicazioni</a></nav></div></header>
-<main class="wrap" id="main"><h1>Segnalazioni del Prof.</h1><p class="intro">Articoli letti in rete che vale la pena discutere, con il mio commento e, quando serve, uno spunto per la classe.</p>
+<main class="wrap" id="main"><h1>Segnalazioni e discussioni</h1><p class="intro">Articoli scritti da altri, con il mio commento e, quando serve, una domanda da discutere in classe.</p>
 <div class="lay"><div id="segs"><p class="sm">Caricamento…</p></div><aside class="temi" aria-label="Filtra per tema"><h2>Temi</h2><div id="temi"></div></aside></div></main>
 <footer><div class="wrap"><span>I commenti sono di Antonio Adinolfi, con licenza CC BY-NC-SA 4.0. Gli articoli segnalati appartengono ai rispettivi editori. · <a href="privacy.html">Privacy</a></span></div></footer>
 
@@ -81,7 +81,7 @@ const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','ag
 const fdIso=s=>{if(!s)return '';const p=s.split('-').map(Number);return p.length===2?MESI[p[1]-1][0].toUpperCase()+MESI[p[1]-1].slice(1)+' '+p[0]:p[2]+' '+MESI[p[1]-1]+' '+p[0]};
 const $=i=>document.getElementById(i);let S=[],tema='Tutte';
 const draw=()=>{$('temi').innerHTML=['Tutte',...new Set(S.map(s=>s.tema))].map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===tema}">${esc(t)}<span>${t==='Tutte'?S.length:S.filter(s=>s.tema===t).length}</span></button>`).join('');
-$('segs').innerHTML=S.filter(s=>tema==='Tutte'||s.tema===tema).map(s=>`<article class="seg" id="${esc(s.id)}"><div class="sm">${esc(s.tema)}${s.data?' · '+esc(fdIso(s.data)):''}</div><h2><a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.titolo)}</a></h2><p class="serif">${esc(s.commento)}</p>${s.classe?`<p class="cl2 serif"><b>Spunto per la classe</b>${esc(s.classe)}</p>`:''}<div class="act"><a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">Leggi l’articolo su ${esc(s.fonte)}</a><button type="button" data-c="${esc(s.id)}">Copia il link</button></div></article>`).join('')};
+$('segs').innerHTML=S.filter(s=>tema==='Tutte'||s.tema===tema).map(s=>`<article class="seg" id="${esc(s.id)}"><div class="sm">${esc(s.tema)}${s.data?' · '+esc(fdIso(s.data)):''}</div><h2><a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.titolo)}</a></h2><p class="serif">${esc(s.commento)}</p>${s.classe?`<p class="cl2 serif"><b>Da discutere</b>${esc(s.classe)}</p>`:''}<div class="act"><a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">Leggi l’articolo su ${esc(s.fonte)}</a><button type="button" data-c="${esc(s.id)}">Copia il link</button></div></article>`).join('')};
 $('temi').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tema=b.dataset.t;draw();$('temi').querySelector(`[aria-pressed=true]`).focus()}});
 $('segs').addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await navigator.clipboard.writeText(location.origin+location.pathname+'#'+b.dataset.c);b.textContent='Link copiato'}catch{b.textContent='Copia non riuscita'}setTimeout(()=>b.textContent='Copia il link',2000)});
 const vai=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(!S.some(s=>s.id===h))return;if(tema!=='Tutte'){tema='Tutte';draw()}$(h).scrollIntoView()};

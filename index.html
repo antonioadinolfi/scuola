@@ -40,7 +40,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:max(1336px,min(82vw,1600px));margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 .band{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
 .bh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
 .bh h2{font-size:clamp(28px,3.4vw,38px)}.bh a{font-weight:600;font-size:15px}
@@ -104,6 +104,11 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}:focus-visible{outline:2px s
 .pick a.t{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:19px;line-height:1.3;color:var(--ink);text-decoration:none}.pick a.t:hover{text-decoration:underline}
 .pick .src{font-size:14px;color:var(--muted);margin:4px 0 10px}
 .pick{display:flex;flex-direction:column;align-items:start}.pick .cm{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;margin:0}.pick .go{margin-top:10px;font-weight:600;font-size:15px}
+/* le segnalazioni hanno fondo blu e schede: non si confondono con la didattica */
+#segnalazioni{background:light-dark(var(--navy),#1e3250);color:#fff;border:0}
+#segnalazioni .bh{border-color:var(--gold);margin-bottom:14px}#segnalazioni .bh a{color:#fff}#segnalazioni .sotto{margin:0 0 22px;font-size:17px;color:rgba(255,255,255,.85)}
+#segnalazioni .pick{background:var(--paper);color:var(--ink);border-radius:8px;padding:20px}#segnalazioni .picks{gap:20px}
+.pick .src{margin:0 0 6px}.pick .lab{font-size:14px;font-weight:700;margin:16px 0 4px}.pick .cm{-webkit-line-clamp:4}.pick .q{margin:0;font-size:16px;font-style:italic}.pick .go{margin-top:auto;padding-top:16px}
 @media(max-width:900px){.picks,.rass{grid-template-columns:1fr}}
 
 /* classi */
@@ -142,14 +147,14 @@ footer a{color:#fff}footer img{height:34px;background:#fff;border-radius:4px;pad
   <div class="ed"><b>Docente di Informatica</b>Coordinatore del Dipartimento<br>Ingegnere elettronico</div>
 </div></header>
 <nav class="secnav" aria-label="Sezioni"><div class="wrap">
-  <a href="#prima">Prima pagina</a><a href="#dalprof">Dal Prof.</a><a href="#segnalazioni" id="navSegn" hidden>Segnalazioni</a><a href="#rassegna">Rassegna</a><a href="#classi">Per le classi</a><a href="#pubblicazioni">Pubblicazioni</a><a href="#chisono">Chi sono</a>
+  <a href="#prima">Prima pagina</a><a href="#dalprof">Didattica</a><a href="#classi">Per le classi</a><a href="#segnalazioni" id="navSegn" hidden>Segnalazioni</a><a href="#rassegna">Rassegna</a><a href="#pubblicazioni">Pubblicazioni</a><a href="#chisono">Chi sono</a>
 </div></nav>
 
 <main id="main">
 <section class="wrap front" id="prima" aria-label="Prima pagina">
   <article class="lead" id="lead">
     <div class="art"><svg id="netart" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
-    <p class="kick">In evidenza · Dal Prof.</p>
+    <p class="kick">In evidenza · Didattica</p>
     <h2><a id="leadLink" href="corso-intelligenza-artificiale/">Online il corso interattivo di intelligenza artificiale per le quinte</a></h2>
     <p class="serif" id="leadText"></p>
     <p class="sm" id="leadMeta"></p>
@@ -162,20 +167,10 @@ footer a{color:#fff}footer img{height:34px;background:#fff;border-radius:4px;pad
 </section>
 
 <section class="band" id="dalprof"><span class="anchor" id="progetti"></span><div class="wrap">
-  <div class="bh"><h2>Dal Prof.</h2></div>
+  <div class="bh"><h2>Didattica e progetti</h2><span class="sm">Corsi, lezioni e ricerche che realizzo io</span></div>
   <div class="chips" id="chips" role="group" aria-label="Filtra per rubrica"></div>
   <div class="cards" id="posts"></div>
-  <button class="more" id="morePosts" hidden>Mostra tutti gli articoli</button>
-</div></section>
-
-<section class="band" id="segnalazioni" hidden><div class="wrap">
-  <div class="bh"><h2>Segnalazioni del Prof.</h2><a href="segnalazioni.html">Tutte le segnalazioni →</a></div>
-  <div class="picks" id="picks"></div>
-</div></section>
-
-<section class="band" id="rassegna"><span class="anchor" id="notizie"></span><div class="wrap">
-  <div class="bh"><h2>Rassegna scuola, scienza e tecnologia</h2><span class="sm" id="rassAgg"></span></div>
-  <div class="rass" id="rass"><p class="sm">Caricamento…</p></div>
+  <button class="more" id="morePosts" hidden>Mostra tutti</button>
 </div></section>
 
 <section class="band" id="classi"><span class="anchor" id="didattica"></span><span class="anchor" id="strumenti"></span><span class="anchor" id="laboratori"></span><div class="wrap">
@@ -188,6 +183,17 @@ footer a{color:#fff}footer img{height:34px;background:#fff;border-radius:4px;pad
     <a class="cl" href="percorso.html#quinta"><b>Quinte</b><span>Intelligenza artificiale · Octave</span></a>
   </div>
   <div class="labs"><span class="sm">Con account @lscortese.com:</span><a href="laboratorio-python/index.html">Laboratorio Python</a><a href="classe_sql.html">Laboratorio SQL</a><a href="panquiz.html">PanQuiz</a><span class="sm">Liberi:</span><a href="glossario.html">Glossario</a><a href="qrcode.html">QR code e codici a barre</a></div>
+</div></section>
+
+<section class="band" id="segnalazioni" hidden><div class="wrap">
+  <div class="bh"><h2>Segnalazioni e discussioni</h2><a href="segnalazioni.html">Tutte le segnalazioni →</a></div>
+  <p class="sotto">Articoli scritti da altri, con il mio commento e una domanda da discutere.</p>
+  <div class="picks" id="picks"></div>
+</div></section>
+
+<section class="band" id="rassegna"><span class="anchor" id="notizie"></span><div class="wrap">
+  <div class="bh"><h2>Rassegna scuola, scienza e tecnologia</h2><span class="sm" id="rassAgg"></span></div>
+  <div class="rass" id="rass"><p class="sm">Caricamento…</p></div>
 </div></section>
 
 <section class="band" id="pubblicazioni"><div class="wrap">
@@ -265,7 +271,7 @@ getJSON('data/articoli.json').then(J=>{
   chips.innerHTML=tags.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
   const draw=()=>{const F=A.filter(a=>cur==='Tutte'||a.rubrica===cur);
     document.getElementById('posts').innerHTML=F.slice(0,all?F.length:4).map(a=>`<article class="card"><span class="tag">${esc(a.rubrica)}${a.data?' · '+esc(fdIso(a.data)):''}</span><h3><a href="${esc(safeUrl(a.link))}">${esc(a.titolo)}</a></h3><p class="serif">${esc(a.sommario)}</p></article>`).join('');
-    more.hidden=F.length<=4;more.textContent=all?'Mostra meno':'Mostra tutti gli articoli ('+F.length+')';
+    more.hidden=F.length<=4;more.textContent=all?'Mostra meno':'Mostra tutti ('+F.length+')';
     chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===cur))};
   chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.t;all=false;draw()}});
   more.addEventListener('click',()=>{all=!all;draw()});draw();
@@ -275,7 +281,7 @@ getJSON('data/articoli.json').then(J=>{
 getJSON('data/segnalazioni.json').then(J=>{
   const S=(J.segnalazioni||[]).filter(s=>s&&s.titolo&&String(s.commento||'').trim());
   if(!S.length)return;
-  document.getElementById('picks').innerHTML=S.slice(0,3).map(s=>{const u='segnalazioni.html#'+encodeURIComponent(s.id||'');return `<article class="pick"><a class="t" href="${esc(u)}">${esc(s.titolo)}</a><div class="src">${esc(s.fonte)}${s.data?' · '+esc(fdIso(s.data)):''}</div><p class="cm serif">${esc(s.commento)}</p><a class="go" href="${esc(u)}">Leggi il commento</a></article>`}).join('');
+  document.getElementById('picks').innerHTML=S.slice(0,3).map(s=>{const u='segnalazioni.html#'+encodeURIComponent(s.id||'');return `<article class="pick"><div class="src">Da <b>${esc(s.fonte)}</b>${s.data?' · '+esc(fdIso(s.data)):''}</div><a class="t" href="${esc(u)}">${esc(s.titolo)}</a><div class="lab">Il mio commento</div><p class="cm serif">${esc(s.commento)}</p>${s.classe?`<div class="lab">Da discutere</div><p class="q serif">${esc(s.classe)}</p>`:''}<a class="go" href="${esc(u)}">Leggi tutto</a></article>`}).join('');
   document.getElementById('segnalazioni').hidden=false;document.getElementById('navSegn').hidden=false;
 }).catch(()=>{});
 
