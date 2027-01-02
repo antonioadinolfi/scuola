@@ -5,7 +5,7 @@
       "rubrica": "IA e scuola",
       "titolo": "Online il corso interattivo di intelligenza artificiale per le quinte",
       "link": "corso-intelligenza-artificiale/",
-      "sommario": "Quattro lezioni sul capitolo 8 del libro di testo: storia dell'IA, big data, machine learning e reti neurali, con simulazioni, esercizi a correzione automatica e test finale.",
+      "sommario": "Quattro lezioni sul capitolo 8 del libro di testo: storia dell'IA, big data, machine learning e reti neurali, con simulazioni, esercizi a correzione automatica e test finale. Con account @lscortese.com.",
       "data": "2026-11",
       "evidenza": true
     },
@@ -13,7 +13,7 @@
       "rubrica": "Didattica dell'informatica",
       "titolo": "Il corso «Introduzione a Python» per le seconde",
       "link": "corso-python-base/",
-      "sommario": "Dal primo print() ai programmi che decidono: quattro lezioni con codice nel browser.",
+      "sommario": "Dal primo print() ai programmi che decidono: quattro lezioni con codice nel browser. Con account @lscortese.com.",
       "data": "2026-11"
     },
     {
@@ -21,13 +21,6 @@
       "titolo": "Adaptive Learning 5.0: il contributo per DIDAMATICA 2026",
       "link": "pubblicazioni.html",
       "sommario": "Un'architettura a retroazione per la personalizzazione etica della didattica.",
-      "data": ""
-    },
-    {
-      "rubrica": "IA e scuola",
-      "titolo": "Vibe coding: il corso per docenti",
-      "link": "corso-vibe-coding/app/#lab",
-      "sommario": "Costruire strumenti didattici dialogando con l'intelligenza artificiale.",
       "data": ""
     },
     {
@@ -41,7 +34,7 @@
       "rubrica": "Didattica dell'informatica",
       "titolo": "Python a oggetti per le quarte",
       "link": "corso-python-oop/",
-      "sommario": "Sei lezioni guidate con diagrammi UML, esercizi verificati e test.",
+      "sommario": "Sei lezioni guidate con diagrammi UML, esercizi verificati e test. Con account @lscortese.com.",
       "data": ""
     },
     {
