@@ -12,6 +12,16 @@
       "classe": "Lavoro, intelligenza, ambiente: scegli uno dei tre temi e cerca un dato con fonte verificabile che confermi o smentisca l'articolo."
     },
     {
+      "id": "riemann-e-poi",
+      "titolo": "Riemann. E poi?",
+      "link": "https://maddmaths.simai.eu/divulgazione/codogno-il-non-praticante/riemann-e-poi/",
+      "fonte": "MaddMaths! (Maurizio Codogno)",
+      "data": "2026-12-07",
+      "tema": "Matematica e IA",
+      "commento": "Codogno non si ferma alla notizia, cioè la dimostrazione dell'ipotesi di Riemann ottenuta con l'aiuto dell'intelligenza artificiale, e si chiede che cosa resti da fare ai matematici. La sua risposta è cautamente ottimista: il mestiere cambia, ma non scompare. Per chi insegna informatica c'è un motivo in più per leggerlo: un programma può controllare che ogni passaggio sia corretto, ma capire perché una dimostrazione funziona è un'altra cosa.",
+      "classe": "Se un computer certifica che una dimostrazione è corretta, ma nessuno riesce ancora a spiegarla per intero, possiamo dire di «sapere» che il teorema è vero?"
+    },
+    {
       "id": "caricare-documenti-ia",
       "titolo": "Docenti, attenzione a caricare fotografie, registrazioni audio e documenti sull’intelligenza artificiale. Cosa dice il Ministero",
       "link": "https://www.orizzontescuola.it/docenti-attenzione-a-caricare-fotografie-registrazioni-audio-e-documenti-sullintelligenza-artificiale-cosa-dice-il-ministero/",
