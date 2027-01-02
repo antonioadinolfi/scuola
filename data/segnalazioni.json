@@ -1,26 +1,45 @@
 {
-  "_istruzioni": "Segnalazioni commentate della homepage, dalla più recente. Una segnalazione compare solo quando il campo 'commento' è compilato; se nessuna ha un commento, la sezione resta nascosta.",
+  "_istruzioni": "Segnalazioni del Prof., dalla più recente: le prime tre compaiono in homepage, tutte in segnalazioni.html. Una segnalazione compare solo se 'commento' è compilato. 'id' è il nome usato nel link diretto (segnalazioni.html#id): minuscole e trattini, unico, da non cambiare dopo la pubblicazione. 'classe' (spunto per la classe) può restare vuoto. 'data' nel formato AAAA-MM-GG.",
   "segnalazioni": [
     {
-      "titolo": "Shadow AI a scuola: i rischi nascosti dei tutor artificiali",
-      "link": "https://www.agendadigitale.eu/scuola-digitale/shadow-ai-a-scuola-i-rischi-nascosti-dei-tutor-artificiali/",
-      "fonte": "Agenda Digitale",
-      "data": "2026-12-01",
-      "commento": ""
+      "id": "cenone-ia-lavoro",
+      "titolo": "Manuale di autodifesa quando durante il cenone un parente dirà: “Le macchine ci ruberanno il lavoro”",
+      "link": "https://www.ilfoglio.it/il-foglio-ai/2026/12/25/news/manuale-di-autodifesa-quando-durante-il-cenone-un-parente-dira-le-macchine-ci-ruberanno-il-lavoro--417309",
+      "fonte": "Il Foglio AI",
+      "data": "2026-12-25",
+      "tema": "IA e società",
+      "commento": "Il tono è leggero, ma l'invito è serio: invece di schierarsi pro o contro l'intelligenza artificiale, chiedersi quando è utile, quando fa danni e chi ne decide le regole. Mi interessa soprattutto il passaggio sullo studio: la stessa macchina può pensare al posto nostro oppure costringerci a pensare meglio. Un limite: l'articolo non porta dati, quindi va preso come spunto per discutere, non come fonte.",
+      "classe": "Lavoro, intelligenza, ambiente: scegli uno dei tre temi e cerca un dato con fonte verificabile che confermi o smentisca l'articolo."
     },
     {
+      "id": "caricare-documenti-ia",
       "titolo": "Docenti, attenzione a caricare fotografie, registrazioni audio e documenti sull’intelligenza artificiale. Cosa dice il Ministero",
       "link": "https://www.orizzontescuola.it/docenti-attenzione-a-caricare-fotografie-registrazioni-audio-e-documenti-sullintelligenza-artificiale-cosa-dice-il-ministero/",
       "fonte": "Orizzonte Scuola",
       "data": "2026-12-06",
-      "commento": ""
+      "tema": "Privacy e norme",
+      "commento": "Da leggere prima di caricare qualunque file in un chatbot. Il controllo sui dati personali non riguarda solo ciò che scriviamo: un nome su un quaderno fotografato, una voce registrata o i metadati di un documento bastano a rendere riconoscibile uno studente.",
+      "classe": "Quali informazioni contiene una foto oltre all'immagine? Apri le proprietà di un file e fai l'elenco dei metadati."
     },
     {
+      "id": "shadow-ai",
+      "titolo": "Shadow AI a scuola: i rischi nascosti dei tutor artificiali",
+      "link": "https://www.agendadigitale.eu/scuola-digitale/shadow-ai-a-scuola-i-rischi-nascosti-dei-tutor-artificiali/",
+      "fonte": "Agenda Digitale",
+      "data": "2026-12-01",
+      "tema": "IA e scuola",
+      "commento": "Mentre si scrivono le regole, molti studenti usano già per conto loro app commerciali che la scuola non conosce. Parlarne apertamente in classe mi sembra più utile che far finta di niente.",
+      "classe": ""
+    },
+    {
+      "id": "insegnare-a-fare-domande",
       "titolo": "Se l’AI sa rispondere a tutto, la scuola deve insegnare a fare domande",
       "link": "https://www.agendadigitale.eu/scuola-digitale/se-lai-sa-rispondere-a-tutto-la-scuola-deve-insegnare-a-fare-domande/",
       "fonte": "Agenda Digitale",
       "data": "2026-11-26",
-      "commento": ""
+      "tema": "IA e scuola",
+      "commento": "Se la risposta arriva subito, il valore si sposta sulla domanda e sulla verifica. È un'idea familiare a chi programma: un problema posto male non lo risolve nessun codice.",
+      "classe": "Poni a un chatbot la stessa domanda in tre modi diversi e confronta le risposte: che cosa è cambiato, e perché?"
     }
   ]
 }

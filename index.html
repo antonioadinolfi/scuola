@@ -103,7 +103,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}:focus-visible{outline:2px s
 .picks,.rass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .pick a.t{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:19px;line-height:1.3;color:var(--ink);text-decoration:none}.pick a.t:hover{text-decoration:underline}
 .pick .src{font-size:14px;color:var(--muted);margin:4px 0 10px}
-.pick .cm{border-left:3px solid var(--gold);padding:10px 14px;background:var(--tint);font-size:16px;border-radius:0 6px 6px 0;margin:0}
+.pick{display:flex;flex-direction:column;align-items:start}.pick .cm{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;margin:0}.pick .go{margin-top:10px;font-weight:600;font-size:15px}
 @media(max-width:900px){.picks,.rass{grid-template-columns:1fr}}
 
 /* classi */
@@ -169,7 +169,7 @@ footer a{color:#fff}footer img{height:34px;background:#fff;border-radius:4px;pad
 </div></section>
 
 <section class="band" id="segnalazioni" hidden><div class="wrap">
-  <div class="bh"><h2>Segnalazioni del Prof.</h2></div>
+  <div class="bh"><h2>Segnalazioni del Prof.</h2><a href="segnalazioni.html">Tutte le segnalazioni →</a></div>
   <div class="picks" id="picks"></div>
 </div></section>
 
@@ -275,7 +275,7 @@ getJSON('data/articoli.json').then(J=>{
 getJSON('data/segnalazioni.json').then(J=>{
   const S=(J.segnalazioni||[]).filter(s=>s&&s.titolo&&String(s.commento||'').trim());
   if(!S.length)return;
-  document.getElementById('picks').innerHTML=S.slice(0,6).map(s=>`<article class="pick"><a class="t" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.titolo)}</a><div class="src">${esc(s.fonte)}${s.data?' · '+esc(fdIso(s.data)):''}</div><p class="cm serif">${esc(s.commento)}</p></article>`).join('');
+  document.getElementById('picks').innerHTML=S.slice(0,3).map(s=>{const u='segnalazioni.html#'+encodeURIComponent(s.id||'');return `<article class="pick"><a class="t" href="${esc(u)}">${esc(s.titolo)}</a><div class="src">${esc(s.fonte)}${s.data?' · '+esc(fdIso(s.data)):''}</div><p class="cm serif">${esc(s.commento)}</p><a class="go" href="${esc(u)}">Leggi il commento</a></article>`}).join('');
   document.getElementById('segnalazioni').hidden=false;document.getElementById('navSegn').hidden=false;
 }).catch(()=>{});
 
