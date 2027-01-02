@@ -3,10 +3,10 @@
   "articoli": [
     {
       "rubrica": "IA e scuola",
-      "titolo": "Online il corso interattivo di intelligenza artificiale per le quinte",
-      "link": "corso-intelligenza-artificiale/",
-      "sommario": "Quattro lezioni sul capitolo 8 del libro di testo: storia dell'IA, big data, machine learning e reti neurali, con simulazioni, esercizi a correzione automatica e test finale. Con account @lscortese.com.",
-      "data": "2026-11",
+      "titolo": "Dentro l’intelligenza artificiale: il corso aperto a tutti",
+      "link": "intelligenza-artificiale/",
+      "sommario": "Quattro capitoli di schermate brevi, ognuna con una simulazione da provare: da ELIZA alle reti neurali, fino a come un chatbot sceglie la parola successiva. Gratuito e senza registrazione.",
+      "data": "2027-01",
       "evidenza": true
     },
     {

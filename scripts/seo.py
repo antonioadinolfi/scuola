@@ -5,7 +5,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://antonioadinolfiscuola.it/'
-PUBLIC = ["index.html","pubblicazioni.html","segnalazioni.html","glossario.html"]
+PUBLIC = ["index.html","pubblicazioni.html","segnalazioni.html","glossario.html","intelligenza-artificiale/index.html"]
 urls = set()
 for path in PUBLIC:
     file = ROOT / path
